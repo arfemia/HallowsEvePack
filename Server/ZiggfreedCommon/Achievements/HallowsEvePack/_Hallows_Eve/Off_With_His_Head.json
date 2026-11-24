@@ -6,7 +6,7 @@
     "who lands the killing blow; a head that flies back to him unharmed counts for nobody. The",
     "description's number comes from the criterion's Amount through @amount.",
     "",
-    "Each year's copy pays favor with the Hallowed and MMO Skill Tree's Mmo_Xp row in Claim, to collect",
+    "Each year's copy pays favor with the Hallowed and MMO Skill Tree's XP row in Claim, to collect",
     "on the achievements page; the row's own Requires, the hytale:mod_installed gate, leaves it out on",
     "a server without that mod. It carries no hallowed tag, so The Hallowed never waits on it."
   ],
@@ -32,7 +32,7 @@
   "Rewards": {
     "Claim": [
       { "Kind": "Reputation", "Params": { "Reputation": "Hallows_Eve_Hallowed", "Amount": 250 } },
-      { "Kind": "Mmo_Xp", "Params": { "Skill": "DEFENSE", "Amount": "2000" },
+      { "Kind": "Track", "Params": { "Track": "Defense", "Price": "Achievement", "Level": 50 },
         "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } }
     ]
   }

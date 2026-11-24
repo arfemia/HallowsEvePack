@@ -16,7 +16,7 @@
     "counts, three to a batch of cookies. Listing.MainLine false keeps it off the story's gold bar.",
     "",
     "It pays Christmas Coins and favor on Santa's Nice List and Festival Favor on its own Rewards. The",
-    "Mmo_Xp row is MMO Skill Tree's: Crafting XP for the baking, waiting to be collected with the rest. Its",
+    "XP row is MMO Skill Tree's: Crafting XP for the baking, waiting to be collected with the rest. Its",
     "own Requires, the hytale:mod_installed gate, leaves it out on a server without that mod, unpaid and",
     "unshown, and the rest still pays. Its words come from the keys its id spells, in christmas.mmo.lang."
   ],
@@ -42,7 +42,7 @@
       { "Kind": "Currency", "Params": { "Currency": "Christmas_Coins", "Amount": "20" } },
       { "Kind": "Reputation", "Params": { "Reputation": "Christmas_Nice_List", "Amount": 100 } },
       { "Kind": "Reputation", "Params": { "Reputation": "Seasons_Of_Orbis_Festival", "Amount": 50 } },
-      { "Kind": "Mmo_Xp", "Params": { "Skill": "CRAFTING", "Amount": "2500" },
+      { "Kind": "Track", "Params": { "Track": "Crafting", "Price": "Quest", "Level": 50 },
         "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } }
     ]
   }

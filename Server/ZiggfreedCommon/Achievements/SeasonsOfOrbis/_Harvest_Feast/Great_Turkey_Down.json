@@ -12,8 +12,8 @@
     "",
     "It inherits the yearly occurrence from Harvest_Feast_Achievement_Base, and the full_table tag counts",
     "it toward The Full Table. Each year's copy pays Harvest Coins, a Wishbone for another way in, and MMO",
-    "Skill Tree's Mmo_Xp row, Defense XP for the fight, all waiting on the achievements page until the",
-    "player collects them. The Mmo_Xp row's own Requires, the hytale:mod_installed gate, leaves it out on",
+    "Skill Tree's XP row, Defense XP for the fight, all waiting on the achievements page until the",
+    "player collects them. The XP row's own Requires, the hytale:mod_installed gate, leaves it out on",
     "a server without that mod, unpaid and unshown, and the rest still pays. The _Harvest_Feast folder",
     "makes the id harvest_feast_great_turkey_down."
   ],
@@ -33,7 +33,7 @@
     "Claim": [
       { "Kind": "Currency", "Params": { "Currency": "Harvest_Feast_Coins", "Amount": "25" } },
       { "Kind": "Item", "Params": { "Item": "Harvest_Feast_Wishbone", "Count": "1" } },
-      { "Kind": "Mmo_Xp", "Params": { "Skill": "DEFENSE", "Amount": "1500" },
+      { "Kind": "Track", "Params": { "Track": "Defense", "Price": "Achievement_Small", "Level": 50 },
         "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } }
     ]
   }

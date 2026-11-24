@@ -19,7 +19,7 @@
     "number of hours after the last one. Each daily pays through Hallows_Eve_Daily_Pay, so retuning",
     "that pay is one edit there; the favor rows are this file's own, and Amount is how much.",
     "",
-    "The Mmo_Xp row is MMO Skill Tree's: Defense XP for the fight, paid only where that mod runs. Its",
+    "The XP row is MMO Skill Tree's: Defense XP for the fight, paid only where that mod runs. Its",
     "own Requires, the hytale:mod_installed gate, leaves the row out on a server without it, unpaid and",
     "unshown, and the rest of the quest pays."
   ],
@@ -56,7 +56,7 @@
       { "Kind": "Reputation", "Params": { "Reputation": "Hallows_Eve_Old_Jack", "Amount": 150 } },
       { "Kind": "Reputation", "Params": { "Reputation": "Hallows_Eve_Hallowed", "Amount": 10 } },
       { "Kind": "Reputation", "Params": { "Reputation": "Seasons_Of_Orbis_Festival", "Amount": 40 } },
-      { "Kind": "Mmo_Xp", "Params": { "Skill": "DEFENSE", "Amount": "1500" },
+      { "Kind": "Track", "Params": { "Track": "Defense", "Price": "Daily", "MaxLevel": 50 },
         "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } }
     ]
   }

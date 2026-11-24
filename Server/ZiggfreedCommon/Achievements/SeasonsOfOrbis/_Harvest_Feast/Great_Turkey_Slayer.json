@@ -12,7 +12,7 @@
     "the chain kills_harvest_feast_great_turkey. Rewards.Auto pays the title Harvest_Feast_Great_Turkey_Slayer",
     "(Titles/SeasonsOfOrbis/) the moment it is earned: a title is the one thing an achievement pays",
     "without waiting to be collected. Rewards.Claim waits on the achievements page: Harvest Coins and MMO",
-    "Skill Tree's Mmo_Xp row, Defense XP for the fights. The Mmo_Xp row's own Requires, the",
+    "Skill Tree's XP row, Defense XP for the fights. The XP row's own Requires, the",
     "hytale:mod_installed gate, leaves it out on a server without that mod, unpaid and unshown, and the",
     "coins still pay. The _Harvest_Feast folder makes the id harvest_feast_great_turkey_slayer."
   ],
@@ -40,7 +40,7 @@
     ],
     "Claim": [
       { "Kind": "Currency", "Params": { "Currency": "Harvest_Feast_Coins", "Amount": "120" } },
-      { "Kind": "Mmo_Xp", "Params": { "Skill": "DEFENSE", "Amount": "5000" },
+      { "Kind": "Track", "Params": { "Track": "Defense", "Price": "Achievement_Large", "Level": 50 },
         "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } }
     ]
   }

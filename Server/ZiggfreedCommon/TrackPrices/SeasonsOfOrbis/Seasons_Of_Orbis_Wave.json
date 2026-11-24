@@ -1,0 +1,5 @@
+{
+  "$Comment": "What one cleared wave of a season's endless run pays in XP (the restless graveyard on a full moon): a minute of play in the skill the run trains, at the player's own level there, priced no higher than level 50, since the seasons are for every level. The run banks it once per wave, so ten waves pay it ten times, and a Voidtaken wave banks Seasons_Of_Orbis_Boss_Wave instead. The dungeon pays the first run each day in full and later ones half, and that halving reaches these minutes too. Retune it on the XP Prices screen, or by this id in mods/ziggfreedcommon/track-prices.json.",
+  "Minutes": 1,
+  "MaxLevel": 50
+}

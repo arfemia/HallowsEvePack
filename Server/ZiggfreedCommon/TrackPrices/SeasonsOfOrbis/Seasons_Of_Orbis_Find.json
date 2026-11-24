@@ -1,0 +1,5 @@
+{
+  "$Comment": "What opening a season's find pays in XP (cracking a Cursed Geode, which breaking rock turns up on Hallow's Eve): a quarter of a minute of play in the skill the find comes from, at the player's own level there, priced no higher than level 50, since the seasons are for every level. It pays on every find opened, so it stays small beside what the work that turned it up pays. Retune it on the XP Prices screen, or by this id in mods/ziggfreedcommon/track-prices.json.",
+  "Minutes": 0.25,
+  "MaxLevel": 50
+}

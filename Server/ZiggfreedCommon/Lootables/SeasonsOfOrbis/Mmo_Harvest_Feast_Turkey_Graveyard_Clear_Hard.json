@@ -5,10 +5,12 @@
     "rolls for each member present at a hard clear), on a server running MMO Skill Tree: the hard twin of",
     "Mmo_Harvest_Feast_Turkey_Graveyard_Clear.",
     "",
-    "ContributesTo folds this roll into that table without touching its file, so the table's own pay is",
-    "tuned there alone. Requires takes this file out on a server without MMO Skill Tree, so the table pays",
-    "exactly what its own file says there; always write it with Min 1. A roll with no Chance always pays,",
-    "and Amount is XP before any boost. The dungeon pays the table in full on the first hard clear each day",
+    "ContributesTo folds this roll into that table without touching its file, so the table's own pay is tuned",
+    "there alone. Requires takes this file out on a server without MMO Skill Tree, so the table pays exactly",
+    "what its own file says there; always write it with Min 1. A roll with no Chance always pays. Its XP is",
+    "CommonLib's Dungeon_Clear_Hard price, forty minutes of play in Defense at the player's own level there,",
+    "priced no higher than level 50 (the reward's MaxLevel), since the seasons are for every level. Retune it",
+    "on the XP Prices screen, never here. The dungeon pays the table in full on the first hard clear each day",
     "and half on later ones, and that halving reaches this roll too."
   ],
   "Name": "Mmo_Harvest_Feast_Turkey_Graveyard_Clear_Hard",
@@ -22,7 +24,7 @@
     {
       "Grants": {
         "Rewards": [
-          { "Kind": "Mmo_Xp", "Params": { "Skill": "DEFENSE", "Amount": "2500" } }
+          { "Kind": "Track", "Params": { "Track": "Defense", "Price": "Dungeon_Clear_Hard", "MaxLevel": 50 } }
         ]
       }
     }

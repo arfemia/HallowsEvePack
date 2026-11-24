@@ -1,0 +1,5 @@
+{
+  "$Comment": "What a season boss's Claims pay in XP on the hard way in (the Headless Horseman's hard ride, the Great Turkey's hard way in): twenty minutes of play in the skill the fight trains, at the player's own level there, priced no higher than level 50, since the seasons are for every level. The boss's hard daily Claim and his hard Boss Kill Claim each read it, paid on the first hard win of the day; the normal way in pays CommonLib's Spoils row, ten minutes. Retune it on the XP Prices screen, or by this id in mods/ziggfreedcommon/track-prices.json.",
+  "Minutes": 20,
+  "MaxLevel": 50
+}

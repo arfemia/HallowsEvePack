@@ -1,5 +1,5 @@
 {
-  "$Comment": "The second rung of the Headless Horseman's ladder: bring him down ten times during one season. The description's number comes from the criterion's Amount through @amount. Each year's copy pays favor with the Hallowed and MMO Skill Tree's Mmo_Xp row in Claim, to collect on the achievements page; the row's own Requires, the hytale:mod_installed gate, leaves it out on a server without that mod. It carries no hallowed tag on purpose: The Hallowed counts only the ladder's first rung, The Horseman Falls, so this rung and Horseman's Bane stay a ladder of their own.",
+  "$Comment": "The second rung of the Headless Horseman's ladder: bring him down ten times during one season. The description's number comes from the criterion's Amount through @amount. Each year's copy pays favor with the Hallowed and MMO Skill Tree's XP row in Claim, to collect on the achievements page; the row's own Requires, the hytale:mod_installed gate, leaves it out on a server without that mod. It carries no hallowed tag on purpose: The Hallowed counts only the ladder's first rung, The Horseman Falls, so this rung and Horseman's Bane stay a ladder of their own.",
   "Parent": "Hallows_Eve_Hallowed_Base",
   "Text": {
     "TitleKey": "achievement.hallows_eve_horseman_hunter.title",
@@ -23,7 +23,7 @@
   "Rewards": {
     "Claim": [
       { "Kind": "Reputation", "Params": { "Reputation": "Hallows_Eve_Hallowed", "Amount": 500 } },
-      { "Kind": "Mmo_Xp", "Params": { "Skill": "DEFENSE", "Amount": "3000" },
+      { "Kind": "Track", "Params": { "Track": "Defense", "Price": "Achievement", "Level": 50 },
         "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } }
     ]
   }

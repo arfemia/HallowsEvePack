@@ -20,7 +20,7 @@
     "and the Hollow Lantern, which asks for it. Its Listing puts it on the hallows_eve_old_jack ladder",
     "at Tier 7, after The Rider and before the Hollow Lantern; the Parent makes it a main quest.",
     "",
-    "The Mmo_Xp row is MMO Skill Tree's: Defense XP for the fight, paid only where that mod runs. Its",
+    "The XP row is MMO Skill Tree's: Defense XP for the fight, paid only where that mod runs. Its",
     "own Requires, the hytale:mod_installed gate, leaves the row out on a server without it, unpaid and",
     "unshown, and the rest of the quest pays."
   ],
@@ -74,7 +74,7 @@
       { "Kind": "Reputation", "Params": { "Reputation": "Hallows_Eve_Old_Jack", "Amount": 300 } },
       { "Kind": "Reputation", "Params": { "Reputation": "Hallows_Eve_Hallowed", "Amount": 300 } },
       { "Kind": "Reputation", "Params": { "Reputation": "Seasons_Of_Orbis_Festival", "Amount": 200 } },
-      { "Kind": "Mmo_Xp", "Params": { "Skill": "DEFENSE", "Amount": "4000" },
+      { "Kind": "Track", "Params": { "Track": "Defense", "Price": "Quest_Finale", "Level": 50 },
         "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } }
     ]
   }

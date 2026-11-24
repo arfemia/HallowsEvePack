@@ -1,0 +1,5 @@
+{
+  "$Comment": "What one cleared boss wave of a season's endless run pays in XP (the Voidtaken Horseman, every fifth wave of the restless graveyard): five minutes of play in the skill the run trains, at the player's own level there, priced no higher than level 50, since the seasons are for every level. A wave of the dead between pays Seasons_Of_Orbis_Wave. The dungeon pays the first run each day in full and later ones half, and that halving reaches these minutes too. Retune it on the XP Prices screen, or by this id in mods/ziggfreedcommon/track-prices.json.",
+  "Minutes": 5,
+  "MaxLevel": 50
+}

@@ -1,5 +1,5 @@
 {
-  "$Comment": "The first rung of the Headless Horseman's ladder: bring him down once during one season, in his graveyard behind Old Jack. ENCOUNTER_DEFEATED names his fight's encounter script, never a creature, so it holds through his change of form, and MatchMode PREFIX lets his hard ride (Hallows_Eve_Headless_Horseman_Encounter_Hard) count too; every player the fight credits earns it at once, however many shared the kill. Each year's copy pays favor with the Hallowed and MMO Skill Tree's Mmo_Xp row in Claim, to collect on the achievements page; the row's own Requires, the hytale:mod_installed gate, leaves it out on a server without that mod. The chain kills_hallows_eve_horseman ties the three rungs together in the book.",
+  "$Comment": "The first rung of the Headless Horseman's ladder: bring him down once during one season, in his graveyard behind Old Jack. ENCOUNTER_DEFEATED names his fight's encounter script, never a creature, so it holds through his change of form, and MatchMode PREFIX lets his hard ride (Hallows_Eve_Headless_Horseman_Encounter_Hard) count too; every player the fight credits earns it at once, however many shared the kill. Each year's copy pays favor with the Hallowed and MMO Skill Tree's XP row in Claim, to collect on the achievements page; the row's own Requires, the hytale:mod_installed gate, leaves it out on a server without that mod. The chain kills_hallows_eve_horseman ties the three rungs together in the book.",
   "Parent": "Hallows_Eve_Hallowed_Base",
   "Text": {
     "TitleKey": "achievement.hallows_eve_horseman_down.title",
@@ -24,7 +24,7 @@
   "Rewards": {
     "Claim": [
       { "Kind": "Reputation", "Params": { "Reputation": "Hallows_Eve_Hallowed", "Amount": 250 } },
-      { "Kind": "Mmo_Xp", "Params": { "Skill": "DEFENSE", "Amount": "1000" },
+      { "Kind": "Track", "Params": { "Track": "Defense", "Price": "Achievement_Small", "Level": 50 },
         "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } }
     ]
   }

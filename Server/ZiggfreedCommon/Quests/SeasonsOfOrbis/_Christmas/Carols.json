@@ -16,7 +16,7 @@
     "carols kept. It pays through Christmas_Carols_Pay, with favor on Santa's Nice List and Festival Favor",
     "on its own Rewards. The achievement Carol Singer counts it.",
     "",
-    "The Mmo_Xp row is MMO Skill Tree's: Acrobatics XP for the walk about the temple, waiting to be",
+    "The XP row is MMO Skill Tree's: Acrobatics XP for the walk about the temple, waiting to be",
     "collected with the rest. The row's own Requires, the hytale:mod_installed gate, leaves it out on a",
     "server without that mod, unpaid and unshown, and the rest of the quest pays."
   ],
@@ -41,7 +41,7 @@
       { "Kind": "Lootable", "Params": { "Lootable": "Christmas_Carols_Pay" } },
       { "Kind": "Reputation", "Params": { "Reputation": "Christmas_Nice_List", "Amount": 150 } },
       { "Kind": "Reputation", "Params": { "Reputation": "Seasons_Of_Orbis_Festival", "Amount": 200 } },
-      { "Kind": "Mmo_Xp", "Params": { "Skill": "ACROBATICS", "Amount": "2500" },
+      { "Kind": "Track", "Params": { "Track": "Acrobatics", "Price": "Quest", "Level": 50 },
         "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } }
     ]
   }

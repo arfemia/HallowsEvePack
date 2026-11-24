@@ -21,7 +21,7 @@
     "year and counts for that year's run. The steps before it never come back. After it, Santa's lines say",
     "the story is done until next year and send the player to the dailies, the thieves and the stalls.",
     "",
-    "The Mmo_Xp row is MMO Skill Tree's: Crafting XP, the capstone's share, for the baking and the",
+    "The XP row is MMO Skill Tree's: Crafting XP, the capstone's share, for the baking and the",
     "wrapping, waiting to be collected with the rest. The row's own Requires, the hytale:mod_installed gate,",
     "leaves it out on a server without that mod, unpaid and unshown, and the rest of the quest pays."
   ],
@@ -73,7 +73,7 @@
       { "Kind": "Lootable", "Params": { "Lootable": "Christmas_Eve_Pay" } },
       { "Kind": "Reputation", "Params": { "Reputation": "Christmas_Nice_List", "Amount": 500 } },
       { "Kind": "Reputation", "Params": { "Reputation": "Seasons_Of_Orbis_Festival", "Amount": 400 } },
-      { "Kind": "Mmo_Xp", "Params": { "Skill": "CRAFTING", "Amount": "5000" },
+      { "Kind": "Track", "Params": { "Track": "Crafting", "Price": "Quest_Finale", "Level": 50 },
         "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } }
     ]
   }

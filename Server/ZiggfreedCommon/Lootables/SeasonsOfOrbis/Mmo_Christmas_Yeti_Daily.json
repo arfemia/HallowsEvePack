@@ -5,8 +5,10 @@
     "",
     "ContributesTo folds this roll into that table without touching its file, so the table's own pay is",
     "tuned there alone. Requires takes this file out on a server without MMO Skill Tree, so the table pays",
-    "exactly what its own file says there; always write it with Min 1. A roll with no Chance always pays,",
-    "and Amount is XP before any boost."
+    "exactly what its own file says there; always write it with Min 1. A roll with no Chance always pays.",
+    "Its XP is CommonLib's Spoils price, ten minutes of play in Defense at the player's own level there,",
+    "priced no higher than level 50 (the reward's MaxLevel), since the seasons are for every level. Retune",
+    "it on the XP Prices screen, never here."
   ],
   "Name": "Mmo_Christmas_Yeti_Daily",
   "ContributesTo": "Christmas_Yeti_Daily",
@@ -19,7 +21,7 @@
     {
       "Grants": {
         "Rewards": [
-          { "Kind": "Mmo_Xp", "Params": { "Skill": "DEFENSE", "Amount": "1500" } }
+          { "Kind": "Track", "Params": { "Track": "Defense", "Price": "Spoils", "MaxLevel": 50 } }
         ]
       }
     }

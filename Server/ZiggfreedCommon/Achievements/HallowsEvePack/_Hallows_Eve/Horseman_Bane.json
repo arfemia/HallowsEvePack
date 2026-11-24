@@ -6,7 +6,7 @@
     "Rewards.Auto pays what lands the moment it is earned: the title Hallows_Eve_Horseman_Bane (the",
     "Title reward kind). Every year's copy names the same title, so a second year unlocks nothing new.",
     "Rewards.Claim waits on the achievements page until the player collects it: favor with the",
-    "Hallowed, and MMO Skill Tree's Mmo_Xp row, whose own Requires (the hytale:mod_installed gate)",
+    "Hallowed, and MMO Skill Tree's XP row, whose own Requires (the hytale:mod_installed gate)",
     "leaves it out on a server without that mod.",
     "",
     "It carries no hallowed tag on purpose: The Hallowed counts only the ladder's first rung, The",
@@ -38,7 +38,7 @@
     ],
     "Claim": [
       { "Kind": "Reputation", "Params": { "Reputation": "Hallows_Eve_Hallowed", "Amount": 1000 } },
-      { "Kind": "Mmo_Xp", "Params": { "Skill": "DEFENSE", "Amount": "8000" },
+      { "Kind": "Track", "Params": { "Track": "Defense", "Price": "Achievement_Large", "Level": 50 },
         "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } }
     ]
   }

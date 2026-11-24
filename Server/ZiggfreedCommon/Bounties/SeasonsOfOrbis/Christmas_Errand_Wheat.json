@@ -9,7 +9,7 @@
     "It pays half a Christmas Board job, the same plain pay as his skill job: Christmas Coins, a little favor",
     "on Santa's Nice List and Festival Favor, waiting at the board until the player collects it.",
     "",
-    "The Mmo_Xp row (Harvesting XP, behind its own hytale:mod_installed gate) is there because every paying",
+    "The XP row (Harvesting XP, behind its own hytale:mod_installed gate) is there because every paying",
     "contract in the pack carries an MMO Skill Tree row, and it pays nothing with this pack's boards: the",
     "errand file loads on every server, but its slot is posted only where MMO Skill Tree is missing, and",
     "there the row's gate leaves it out. It pays only if a server owner's own board posts the errand where",
@@ -27,7 +27,7 @@
       { "Kind": "Currency", "Params": { "Currency": "Christmas_Coins", "Amount": "4" } },
       { "Kind": "Reputation", "Params": { "Reputation": "Christmas_Nice_List", "Amount": 12 } },
       { "Kind": "Reputation", "Params": { "Reputation": "Seasons_Of_Orbis_Festival", "Amount": 15 } },
-      { "Kind": "Mmo_Xp", "Params": { "Skill": "HARVESTING", "Amount": "750" },
+      { "Kind": "Track", "Params": { "Track": "Harvesting", "Price": "Board_Quick", "MaxLevel": 50 },
         "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } }
     ]
   }

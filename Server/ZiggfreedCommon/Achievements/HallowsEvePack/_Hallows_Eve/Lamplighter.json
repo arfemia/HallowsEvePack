@@ -9,7 +9,7 @@
     "",
     "Rewards.Auto pays what lands the moment it is earned: the title Hallows_Eve_Lamplighter (the Title",
     "reward kind). Every year's copy names the same title, so a second year unlocks nothing new.",
-    "Rewards.Claim waits on the achievements page until the player collects it: MMO Skill Tree's Mmo_Xp",
+    "Rewards.Claim waits on the achievements page until the player collects it: MMO Skill Tree's XP",
     "row, Artillery XP, whose own Requires (the hytale:mod_installed gate) leaves it out on a server",
     "without that mod. It carries no hallowed tag, so The Hallowed never waits on it."
   ],
@@ -39,7 +39,7 @@
       { "Kind": "Title", "Params": { "Title": "Hallows_Eve_Lamplighter" } }
     ],
     "Claim": [
-      { "Kind": "Mmo_Xp", "Params": { "Skill": "ARTILLERY", "Amount": "5000" },
+      { "Kind": "Track", "Params": { "Track": "Artillery", "Price": "Achievement_Large", "Level": 50 },
         "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } }
     ]
   }

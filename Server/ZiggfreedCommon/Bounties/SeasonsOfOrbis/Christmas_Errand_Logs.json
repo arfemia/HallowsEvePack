@@ -6,7 +6,7 @@
     "",
     "Christmas_Errand_Wheat.json explains the board, the slot that posts it only where MMO Skill Tree is",
     "missing, and the pay, which is the same here: Christmas Coins, favor on Santa's Nice List and Festival",
-    "Favor. Its Mmo_Xp row (Woodcutting XP) pays nothing with this pack's boards, as that file explains.",
+    "Favor. Its XP row (Woodcutting XP) pays nothing with this pack's boards, as that file explains.",
     "Its words are in christmas.mmo.lang."
   ],
   "Parent": "Christmas_Contract_Base",
@@ -20,7 +20,7 @@
       { "Kind": "Currency", "Params": { "Currency": "Christmas_Coins", "Amount": "4" } },
       { "Kind": "Reputation", "Params": { "Reputation": "Christmas_Nice_List", "Amount": 12 } },
       { "Kind": "Reputation", "Params": { "Reputation": "Seasons_Of_Orbis_Festival", "Amount": 15 } },
-      { "Kind": "Mmo_Xp", "Params": { "Skill": "WOODCUTTING", "Amount": "750" },
+      { "Kind": "Track", "Params": { "Track": "Woodcutting", "Price": "Board_Quick", "MaxLevel": 50 },
         "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } }
     ]
   }
