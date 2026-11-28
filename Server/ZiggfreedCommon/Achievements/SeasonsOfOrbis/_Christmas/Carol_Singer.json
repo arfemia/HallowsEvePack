@@ -13,7 +13,7 @@
   "Rewards": {
     "Claim": [
       { "Kind": "Currency", "Params": { "Currency": "Christmas_Coins", "Amount": "10" } },
-      { "Kind": "Track", "Params": { "Track": "Acrobatics", "Price": "Achievement", "Level": 50 },
+      { "Kind": "Track", "Params": { "Track": "Acrobatics", "Price": "Seasons_Of_Orbis_Achievement" },
         "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } }
     ]
   }

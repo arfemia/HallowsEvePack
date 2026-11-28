@@ -72,9 +72,9 @@
       { "Kind": "Lootable", "Params": { "Lootable": "Harvest_Feast_Feast_Pay" } },
       { "Kind": "Reputation", "Params": { "Reputation": "Harvest_Feast_Host", "Amount": 500 } },
       { "Kind": "Reputation", "Params": { "Reputation": "Seasons_Of_Orbis_Festival", "Amount": 400 } },
-      { "Kind": "Track", "Params": { "Track": "Crafting", "Price": "Quest_Finale", "Level": 50 },
+      { "Kind": "Track", "Params": { "Track": "Crafting", "Price": "Seasons_Of_Orbis_Quest_Finale" },
         "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } },
-      { "Kind": "Track", "Params": { "Track": "Harvesting", "Price": "Quest", "Level": 50 },
+      { "Kind": "Track", "Params": { "Track": "Harvesting", "Price": "Seasons_Of_Orbis_Quest" },
         "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } }
     ]
   }

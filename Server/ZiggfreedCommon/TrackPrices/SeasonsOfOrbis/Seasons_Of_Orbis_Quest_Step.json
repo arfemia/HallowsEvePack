@@ -1,0 +1,5 @@
+{
+  "$Comment": "A small one-off season step (a meeting, a present, a supper): 5 minutes of play. Priced at the player's own level, up to level 50, since the seasons are for every level; retune the minutes and the cap together on the XP Prices screen, or by this id in mods/ziggfreedcommon/track-prices.json.",
+  "Minutes": 5,
+  "MaxLevel": 50
+}

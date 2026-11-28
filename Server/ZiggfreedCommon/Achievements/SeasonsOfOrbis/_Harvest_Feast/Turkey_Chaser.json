@@ -16,7 +16,7 @@
   "Rewards": {
     "Claim": [
       { "Kind": "Currency", "Params": { "Currency": "Harvest_Feast_Coins", "Amount": "25" } },
-      { "Kind": "Track", "Params": { "Track": "Defense", "Price": "Achievement", "Level": 50 },
+      { "Kind": "Track", "Params": { "Track": "Defense", "Price": "Seasons_Of_Orbis_Achievement" },
         "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } }
     ]
   }
