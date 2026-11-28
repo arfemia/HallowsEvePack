@@ -2,7 +2,7 @@
 
 Yearly events for your Hytale server. Hallow's Eve runs from October 1 to November 12, Harvest Feast from November 20 to December 6, Christmas from December 2 to January 10, and every January 13 is Hytale's Anniversary.
 
-Each season brings a host to the Forgotten Temple with quests, a daily board, a shop and achievements: Old Jack for Hallow's Eve, Martha the Cook for Harvest Feast, Santa for Christmas. The pack needs Ziggfreed's CommonLib 2.5.3 or newer and RPG Stations 1.1.1 or newer, on a Hytale Update 7 server. MMO Skill Tree and Alec's Tamework are optional. Everything plays in nine languages.
+Each season brings a host to the Forgotten Temple with quests, a daily board, a shop and achievements: Old Jack for Hallow's Eve, Martha the Cook for Harvest Feast, Santa for Christmas. The pack needs Ziggfreed's CommonLib 3.0.0 or newer and RPG Stations 1.2.0 or newer, on a Hytale Update 7 server. [TO CONFIRM] MMO Skill Tree and Alec's Tamework are optional. Everything plays in nine languages.
 
 [![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/5NFdZsUxHZ) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/ziggfreed) [![Documentation](https://img.shields.io/badge/Docs-Read%20More-0ea5e9?style=for-the-badge)](https://mmo-skill-tree-docs.ziggfreed.com)
 
@@ -92,11 +92,11 @@ From 2027, the day Hytale came out gets a banner and an Almanac page. Be on the 
 
 ## With MMO Skill Tree
 
-Install MMO Skill Tree 1.7.2 or newer and every season trains your skills. Old Jack's quests, jobs and the season's achievements pay XP in the skill the work trains: Defense for the fights, Harvesting for the pumpkins, Mining for the geodes and Artillery for the bombs. The Horseman pays Defense XP for each day's first win and for clearing his graveyard. During Harvest Feast, Martha's quests and jobs pay Harvesting, Defense, Crafting and Acrobatics XP, her rank gifts add an XP boost, her board posts a Skill job every day, the Harvest Set adds Harvesting XP and Harvesting luck, and Harvesting XP runs a quarter higher for everyone while the feast does. At Christmas, Santa's and his helpers' quests and jobs pay XP in the skill the work trains, from Defense for the thieves to Building for decorating, and the Yeti pays Defense XP. Each helper posts a Crafting, Building or Woodcutting job every day, Woodcutting and Crafting XP run a quarter higher all Christmas and every skill does on Christmas Day and New Year's Eve, the Christmas Set adds Woodcutting XP and luck, and level 20 in a helper's trade opens their secret without the apprenticeship. Without it, the rest of each season plays the same.
+Install MMO Skill Tree 2.0 and every season trains your skills. Old Jack's quests, jobs and the season's achievements pay XP in the skill the work trains: Defense for the fights, Harvesting for the pumpkins, Mining for the geodes and Artillery for the bombs. The Horseman pays Defense XP for each day's first win and for clearing his graveyard. During Harvest Feast, Martha's quests and jobs pay Harvesting, Defense, Crafting and Acrobatics XP, her rank gifts add an XP boost, her board posts a Skill job every day, the Harvest Set adds Harvesting XP and Harvesting luck, and Harvesting XP runs a quarter higher for everyone while the feast does. At Christmas, Santa's and his helpers' quests and jobs pay XP in the skill the work trains, from Defense for the thieves to Building for decorating, and the Yeti pays Defense XP. Each helper posts a Crafting, Building or Woodcutting job every day, Woodcutting and Crafting XP run a quarter higher all Christmas and every skill does on Christmas Day and New Year's Eve, the Christmas Set adds Woodcutting XP and luck, and level 20 in a helper's trade opens their secret without the apprenticeship. Without it, the rest of each season plays the same.
 
 Add the [MMO Skill Bounty Pack](https://www.curseforge.com/hytale/mods/mmo-skill-tree-bounty-board-pack-rich-customizable) and its Daily board posts a haunt contract each day of Hallow's Eve.
 
-Add [MMO Mob Scaling](https://www.curseforge.com/hytale/mods/mmo-mob-scaling) and the Horseman grows with his graveyard's level, the same as his skeletons, so a stronger group meets a tougher Horseman.
+Add [MMO Mob Scaling](https://www.curseforge.com/hytale/mods/mmo-mob-scaling) and the creatures in his graveyard roll rarer for a stronger group, while the Horseman fights as the pack made him. [TO CONFIRM]
 
 ## With Alec's Tamework
 
@@ -115,7 +115,7 @@ Without Tamework the Reins never drop, and the Almanac leaves them out.
 
 ## Install
 
-1. Run your server on Hytale's Update 7, with Ziggfreed's CommonLib (2.5.3 or newer) and RPG Stations (1.1.1 or newer).
+1. Run your server on Hytale's Update 7, with Ziggfreed's CommonLib (3.0.0 or newer) and RPG Stations (1.2.0 or newer). [TO CONFIRM]
 2. Drop the Seasons of Orbis zip into your server's `Mods/` folder beside them.
 3. Start the server. While a season runs, its host is in the Forgotten Temple.
 
@@ -136,5 +136,7 @@ Without Tamework the Reins never drop, and the Almanac leaves them out.
 Questions or suggestions? Join the [Discord](https://discord.gg/5NFdZsUxHZ) or leave a comment.
 
 **Support Development:** [Ko-fi](https://ko-fi.com/ziggfreed)
+
+Made by Ziggfreed, by [Wintergreen Solutions LLC](https://wintergreen-solutions.com).
 
 _Seasons of Orbis is not affiliated with Hypixel Studios or Hytale._
