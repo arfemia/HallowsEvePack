@@ -42,7 +42,7 @@ quest.christmas_errand_wool.flavor = I need wool for the Christmas stockings. Br
 quest.christmas_errand_logs.title = Log Errand
 quest.christmas_errand_logs.flavor = Chop logs from any tree. The reindeer shed needs a fire tonight.
 quest.christmas_errand_wolves.title = Wolf Errand
-quest.christmas_errand_wolves.flavor = Wolves keep sniffing round my flock. Hunt a few in the forests or out in the snow.
+quest.christmas_errand_wolves.flavor_where =Wolves keep sniffing round my flock. Hunt a few across {0}.
 
 # ---- Steps ----
 objective.christmas.bring_tomas_wheat = Bring Tomas {0} Wheat

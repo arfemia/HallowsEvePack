@@ -5,6 +5,9 @@
     "(Targets); the wolves Trorks and Outlanders ride or keep stay out. They live out in the world, never in",
     "the Forgotten Temple.",
     "",
+    "The flavor line names where the wolves are found with the @found: text argument, read from the game's own",
+    "spawn assets, so the place is never typed into the words.",
+    "",
     "Christmas_Errand_Wheat.json explains the board, the slot that posts it only where MMO Skill Tree is",
     "missing, and the pay, which is the same here: Christmas Coins, favor on Santa's Nice List and Festival",
     "Favor. Its XP row (Defense XP) pays nothing with this pack's boards, as that file explains. Its",
@@ -12,6 +15,10 @@
   ],
   "Parent": "Christmas_Contract_Base",
   "Listing": { "Icon": "Weapon_Sword_Crude" },
+  "Text": {
+    "FlavorKey": "quest.christmas_errand_wolves.flavor_where",
+    "TextArgs": { "Flavor": [ "@found:Wolf_Black,Wolf_White" ] }
+  },
   "Boards": [ { "Board": "Christmas_Shepherd_Jobs", "Difficulty": "Christmas_Shepherd_Errand", "Weight": 1 } ],
   "Objectives": {
     "hunt_wolves": {
