@@ -14,7 +14,7 @@ quest.mmo_harvest_feast_daily_harvesting.flavor = There's more out in the fields
 quest.mmo_harvest_feast_daily_crafting.title = Crafting Job
 quest.mmo_harvest_feast_daily_crafting.flavor = The benches never cool down this week. Spend today making things; any bench will do.
 quest.mmo_harvest_feast_daily_archery.title = Archery Job
-quest.mmo_harvest_feast_daily_archery.flavor = Turkeys spook at a footstep. Hunt with a bow out in the Emerald Wilds, and the roast will thank you.
+quest.mmo_harvest_feast_daily_archery.flavor_where = Turkeys spook at a footstep. Hunt with a bow in {0}, and the roast will thank you.
 quest.mmo_harvest_feast_daily_woodcutting.title = Woodcutting Job
 quest.mmo_harvest_feast_daily_woodcutting.flavor = The ovens eat wood all week. Fell a few trees and keep the fires going.
 

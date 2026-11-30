@@ -128,7 +128,8 @@
       "IncludeOptions": [ "goodbye" ]
     },
     "presents": {
-      "TextKey": "dialogue.christmas_weaver.presents.text",
+      "TextKey": "dialogue.christmas_weaver.presents.text_where",
+      "TextArgs": [ "@found:Christmas_Present_Thief" ],
       "Options": [
         { "LabelKey": "dialogue.christmas_weaver.opt.thanks", "Style": "neutral", "Goto": "greeting" }
       ],

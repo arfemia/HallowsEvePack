@@ -56,7 +56,8 @@
       "IncludeOptions": [ "goodbye" ]
     },
     "turkeys": {
-      "TextKey": "dialogue.harvest_feast_shepherd.turkeys.text",
+      "TextKey": "dialogue.harvest_feast_shepherd.turkeys.text_where",
+      "TextArgs": [ "@found:Harvest_Feast_Turkey,Turkey" ],
       "Options": [
         { "LabelKey": "dialogue.harvest_feast_shepherd.opt.thanks", "Style": "neutral", "Goto": "greeting" }
       ],

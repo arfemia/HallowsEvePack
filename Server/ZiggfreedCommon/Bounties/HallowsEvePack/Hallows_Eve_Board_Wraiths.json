@@ -3,7 +3,8 @@
   "Parent": "Hallows_Eve_Contract_Base",
   "Text": {
     "TitleKey": "quest.hallows_eve_board_wraiths.title",
-    "FlavorKey": "quest.hallows_eve_board_wraiths.flavor"
+    "FlavorKey": "quest.hallows_eve_board_wraiths.flavor_where",
+    "TextArgs": { "Flavor": [ "@found:Hallows_Eve_Geode_Wraith" ] }
   },
   "Listing": { "Icon": "Weapon_Battleaxe_Scythe_Void" },
   "Objectives": {

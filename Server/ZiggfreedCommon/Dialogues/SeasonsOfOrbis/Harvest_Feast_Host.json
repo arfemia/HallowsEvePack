@@ -317,7 +317,8 @@
       "IncludeOptions": [ "feast_tail" ]
     },
     "turkeys_offer": {
-      "TextKey": "dialogue.harvest_feast_host.turkeys_offer.text",
+      "TextKey": "dialogue.harvest_feast_host.turkeys_offer.text_where",
+      "TextArgs": [ "@found:Harvest_Feast_Turkey,Turkey" ],
       "Options": [
         {
           "LabelKey": "dialogue.harvest_feast_host.turkeys_offer.opt.accept",
@@ -328,7 +329,8 @@
       "IncludeOptions": [ "feast_tail" ]
     },
     "turkeys_brief": {
-      "TextKey": "dialogue.harvest_feast_host.turkeys_brief.text",
+      "TextKey": "dialogue.harvest_feast_host.turkeys_brief.text_where",
+      "TextArgs": [ "@found:Harvest_Feast_Turkey,Turkey" ],
       "IncludeOptions": [ "feast_footer" ]
     },
     "turkeys_ready": {
@@ -431,7 +433,8 @@
       "IncludeOptions": [ "feast_footer" ]
     },
     "daily_turkeys_offer": {
-      "TextKey": "dialogue.harvest_feast_host.daily_turkeys_offer.text",
+      "TextKey": "dialogue.harvest_feast_host.daily_turkeys_offer.text_where",
+      "TextArgs": [ "@found:Harvest_Feast_Turkey,Turkey" ],
       "Options": [
         {
           "LabelKey": "dialogue.harvest_feast_host.daily_turkeys_offer.opt.accept",

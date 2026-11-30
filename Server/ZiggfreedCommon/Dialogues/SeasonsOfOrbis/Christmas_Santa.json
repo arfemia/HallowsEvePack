@@ -201,7 +201,8 @@
       "IncludeOptions": [ "santa_tail" ]
     },
     "first_words": {
-      "TextKey": "dialogue.christmas_santa.first_words.text",
+      "TextKey": "dialogue.christmas_santa.first_words.text_where",
+      "TextArgs": [ "@found:Christmas_Present_Thief" ],
       "Options": [
         {
           "LabelKey": "dialogue.christmas_santa.first_words.opt.hail",
@@ -214,7 +215,8 @@
       ]
     },
     "daily_word": {
-      "TextKey": "dialogue.christmas_santa.daily_word.text",
+      "TextKey": "dialogue.christmas_santa.daily_word.text_where",
+      "TextArgs": [ "@found:Christmas_Present_Thief" ],
       "IncludeOptions": [ "santa_footer" ]
     },
     "daily_word_story_done": {
@@ -234,7 +236,8 @@
       "IncludeOptions": [ "santa_tail" ]
     },
     "thieves_offer": {
-      "TextKey": "dialogue.christmas_santa.thieves_offer.text",
+      "TextKey": "dialogue.christmas_santa.thieves_offer.text_where",
+      "TextArgs": [ "@found:Christmas_Present_Thief" ],
       "Options": [
         {
           "LabelKey": "dialogue.christmas_santa.thieves_offer.opt.accept",
@@ -245,7 +248,8 @@
       "IncludeOptions": [ "santa_tail" ]
     },
     "thieves_brief": {
-      "TextKey": "dialogue.christmas_santa.thieves_brief.text",
+      "TextKey": "dialogue.christmas_santa.thieves_brief.text_where",
+      "TextArgs": [ "@found:Christmas_Present_Thief" ],
       "IncludeOptions": [ "santa_footer" ]
     },
     "thieves_ready": {
@@ -380,7 +384,8 @@
       "IncludeOptions": [ "santa_tail" ]
     },
     "about_thieves": {
-      "TextKey": "dialogue.christmas_santa.about_thieves.text",
+      "TextKey": "dialogue.christmas_santa.about_thieves.text_where",
+      "TextArgs": [ "@found:Christmas_Present_Thief" ],
       "IncludeOptions": [ "santa_tail" ]
     },
     "helpers": {

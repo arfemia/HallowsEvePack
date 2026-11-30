@@ -3,7 +3,8 @@
   "Parent": "Hallows_Eve_Contract_Base",
   "Text": {
     "TitleKey": "quest.hallows_eve_board_souls.title",
-    "FlavorKey": "quest.hallows_eve_board_souls.flavor"
+    "FlavorKey": "quest.hallows_eve_board_souls.flavor_where",
+    "TextArgs": { "Flavor": [ "@found:Hallows_Eve_Lost_Soul" ] }
   },
   "Listing": { "Icon": "Hallows_Eve_Ectoplasm" },
   "Objectives": {

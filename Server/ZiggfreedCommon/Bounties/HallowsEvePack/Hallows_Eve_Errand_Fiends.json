@@ -3,7 +3,8 @@
   "Parent": "Hallows_Eve_Contract_Base",
   "Text": {
     "TitleKey": "quest.hallows_eve_errand_fiends.title",
-    "FlavorKey": "quest.hallows_eve_errand_fiends.flavor"
+    "FlavorKey": "quest.hallows_eve_errand_fiends.flavor_where",
+    "TextArgs": { "Flavor": [ "@found:Hallows_Eve_Pumpkin_Fiend" ] }
   },
   "Listing": { "Icon": "Plant_Crop_Pumpkin_Item" },
   "Boards": [ { "Board": "Hallows_Eve_Errands", "Difficulty": "Hallows_Eve_Night", "Weight": 1 } ],

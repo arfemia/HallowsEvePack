@@ -17,6 +17,10 @@
   ],
   "Name": "Present_Thieves",
   "Parent": "Christmas_Quest_Base",
+  "Text": {
+    "FlavorKey": "quest.christmas_present_thieves.flavor_where",
+    "TextArgs": { "Flavor": [ "@found:Christmas_Present_Thief" ] }
+  },
   "Listing": {
     "Icon": "Christmas_Present",
     "Category": "main",
