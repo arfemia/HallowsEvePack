@@ -243,7 +243,8 @@
       "IncludeOptions": [ "jack_back" ]
     },
     "ghouls_offer": {
-      "TextKey": "dialogue.hallows_eve_old_jack.ghouls_offer.text",
+      "TextKey": "dialogue.hallows_eve_old_jack.ghouls_offer.text_where",
+      "TextArgs": [ "@found:Hallows_Eve_Hollow_Ghoul", "@when:Hallows_Eve_Hollow_Ghoul" ],
       "Options": [
         {
           "LabelKey": "dialogue.hallows_eve_old_jack.ghouls_offer.opt.accept",

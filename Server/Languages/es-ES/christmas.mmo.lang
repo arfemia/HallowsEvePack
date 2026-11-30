@@ -42,7 +42,6 @@ quest.christmas_errand_wool.flavor = Necesito lana para los calcetines de Navida
 quest.christmas_errand_logs.title = Recado de Troncos
 quest.christmas_errand_logs.flavor = Corta troncos de cualquier árbol. El establo de los renos necesita fuego esta noche.
 quest.christmas_errand_wolves.title = Recado de Lobos
-quest.christmas_errand_wolves.flavor = Unos lobos no paran de olfatear mi rebaño. Caza unos cuantos en los bosques o en la nieve.
 
 # ---- Steps ----
 objective.christmas.bring_tomas_wheat = Trae a Tomas {0} de Trigo

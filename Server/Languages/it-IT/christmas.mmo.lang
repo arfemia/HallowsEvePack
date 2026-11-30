@@ -42,7 +42,6 @@ quest.christmas_errand_wool.flavor = Mi serve lana per le calze di Natale. Porta
 quest.christmas_errand_logs.title = Commissione di Tronchi
 quest.christmas_errand_logs.flavor = Taglia tronchi da un albero qualsiasi. Stanotte la stalla delle renne ha bisogno di un fuoco.
 quest.christmas_errand_wolves.title = Commissione dei Lupi
-quest.christmas_errand_wolves.flavor = I lupi continuano ad annusare attorno al mio gregge. Caccia qualche lupo nei boschi o fuori nella neve.
 
 # ---- Steps ----
 objective.christmas.bring_tomas_wheat = Porta a Tomas {0} Grano

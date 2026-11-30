@@ -17,7 +17,7 @@
   "Listing": { "Icon": "Weapon_Sword_Crude" },
   "Text": {
     "FlavorKey": "quest.christmas_errand_wolves.flavor_where",
-    "TextArgs": { "Flavor": [ "@found:Wolf_Black,Wolf_White" ] }
+    "TextArgs": { "Flavor": [ "@found:Wolf_Black,Wolf_White", "@when:Wolf_Black,Wolf_White" ] }
   },
   "Boards": [ { "Board": "Christmas_Shepherd_Jobs", "Difficulty": "Christmas_Shepherd_Errand", "Weight": 1 } ],
   "Objectives": {

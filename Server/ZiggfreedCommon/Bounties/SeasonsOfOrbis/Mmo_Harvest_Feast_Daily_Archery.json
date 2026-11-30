@@ -3,7 +3,7 @@
   "Parent": "Mmo_Harvest_Feast_Skill_Contract_Base",
   "Text": {
     "FlavorKey": "quest.mmo_harvest_feast_daily_archery.flavor_where",
-    "TextArgs": { "Flavor": [ "@found:Harvest_Feast_Turkey,Turkey" ] }
+    "TextArgs": { "Flavor": [ "@found:Harvest_Feast_Turkey,Turkey", "@when:Harvest_Feast_Turkey,Turkey" ] }
   },
   "Listing": { "Icon": "Weapon_Shortbow_Crude" },
   "Objectives": {

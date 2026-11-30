@@ -3,7 +3,8 @@
   "Parent": "Hallows_Eve_Contract_Base",
   "Text": {
     "TitleKey": "quest.hallows_eve_board_skeletons.title",
-    "FlavorKey": "quest.hallows_eve_board_skeletons.flavor"
+    "FlavorKey": "quest.hallows_eve_board_skeletons.flavor_where",
+    "TextArgs": { "Flavor": [ "@found:Hallows_Eve_Jack_Skeleton*", "@when:Hallows_Eve_Jack_Skeleton*" ] }
   },
   "Listing": { "Icon": "Hallows_Eve_Jack_Helm" },
   "Objectives": {

@@ -14,7 +14,7 @@
   "Parent": "Christmas_Quest_Base",
   "Text": {
     "FlavorKey": "quest.christmas_daily_thieves.flavor_where",
-    "TextArgs": { "Flavor": [ "@found:Christmas_Present_Thief" ] }
+    "TextArgs": { "Flavor": [ "@found:Christmas_Present_Thief", "@when:Christmas_Present_Thief" ] }
   },
   "Listing": { "Icon": "Christmas_Present", "Category": "misc", "SortOrder": 110 },
   "Requires": { "Quests": [ "christmas_present_thieves" ] },

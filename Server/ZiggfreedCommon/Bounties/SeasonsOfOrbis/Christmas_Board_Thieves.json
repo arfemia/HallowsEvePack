@@ -3,7 +3,7 @@
   "Parent": "Christmas_Contract_Base",
   "Text": {
     "FlavorKey": "quest.christmas_board_thieves.flavor_where",
-    "TextArgs": { "Flavor": [ "@found:Christmas_Present_Thief" ] }
+    "TextArgs": { "Flavor": [ "@found:Christmas_Present_Thief", "@when:Christmas_Present_Thief" ] }
   },
   "Listing": { "Icon": "Christmas_Present" },
   "Boards": [ { "Board": "Christmas_Daily", "Difficulty": "Christmas_Outdoor", "Weight": 1 } ],

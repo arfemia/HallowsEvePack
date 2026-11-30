@@ -3,7 +3,8 @@
   "Parent": "Hallows_Eve_Contract_Base",
   "Text": {
     "TitleKey": "quest.hallows_eve_board_ghouls.title",
-    "FlavorKey": "quest.hallows_eve_board_ghouls.flavor"
+    "FlavorKey": "quest.hallows_eve_board_ghouls.flavor_where",
+    "TextArgs": { "Flavor": [ "@found:Hallows_Eve_Hollow_Ghoul", "@when:Hallows_Eve_Hollow_Ghoul" ] }
   },
   "Listing": { "Icon": "Deco_Bone_Skulls" },
   "Objectives": {

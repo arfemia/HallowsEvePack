@@ -42,7 +42,6 @@ quest.christmas_errand_wool.flavor = Gyapjú kell a karácsonyi zoknikhoz. Hozz 
 quest.christmas_errand_logs.title = Farönk-megbízás
 quest.christmas_errand_logs.flavor = Vágj farönköket bármelyik fából. A rénszarvasok istállójában ma este tűz kell.
 quest.christmas_errand_wolves.title = Farkasmegbízás
-quest.christmas_errand_wolves.flavor = Farkasok szaglásznak a nyájam körül. Vadássz le párat az erdőkben vagy kint a hóban.
 
 # ---- Steps ----
 objective.christmas.bring_tomas_wheat = Hozz Tomasnak {0} Búzát

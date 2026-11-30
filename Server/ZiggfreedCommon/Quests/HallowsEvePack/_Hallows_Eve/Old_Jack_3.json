@@ -4,7 +4,8 @@
   "Parent": "Hallows_Eve_Quest_Base",
   "Text": {
     "TitleKey": "quest.hallows_eve_old_jack_3.title",
-    "FlavorKey": "quest.hallows_eve_old_jack_3.flavor"
+    "FlavorKey": "quest.hallows_eve_old_jack_3.flavor_where",
+    "TextArgs": { "Flavor": [ "@found:Hallows_Eve_Hollow_Ghoul", "@when:Hallows_Eve_Hollow_Ghoul" ] }
   },
   "Listing": {
     "Icon": "Deco_Bone_Skulls",

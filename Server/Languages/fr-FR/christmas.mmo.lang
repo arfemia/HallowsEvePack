@@ -42,7 +42,6 @@ quest.christmas_errand_wool.flavor = Il me faut de la laine pour les chaussettes
 quest.christmas_errand_logs.title = Course des bûches
 quest.christmas_errand_logs.flavor = Coupe des bûches sur n'importe quel arbre. L'abri des rennes a besoin d'un feu ce soir.
 quest.christmas_errand_wolves.title = Course des loups
-quest.christmas_errand_wolves.flavor = Des loups rôdent sans cesse autour de mon troupeau. Chasses-en quelques-uns dans les forêts ou dans la neige.
 
 # ---- Steps ----
 objective.christmas.bring_tomas_wheat = Apportez {0} Blé à Tomas

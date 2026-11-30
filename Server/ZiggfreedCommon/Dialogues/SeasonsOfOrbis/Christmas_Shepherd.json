@@ -129,7 +129,7 @@
     },
     "thieves": {
       "TextKey": "dialogue.christmas_shepherd.thieves.text_where",
-      "TextArgs": [ "@found:Christmas_Present_Thief" ],
+      "TextArgs": [ "@found:Christmas_Present_Thief", "@when:Christmas_Present_Thief" ],
       "Options": [
         { "LabelKey": "dialogue.christmas_shepherd.opt.thanks", "Style": "neutral", "Goto": "greeting" }
       ],

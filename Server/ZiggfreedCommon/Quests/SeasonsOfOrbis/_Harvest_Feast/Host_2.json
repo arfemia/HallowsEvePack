@@ -14,7 +14,7 @@
   "Parent": "Harvest_Feast_Quest_Base",
   "Text": {
     "FlavorKey": "quest.harvest_feast_host_2.flavor_where",
-    "TextArgs": { "Flavor": [ "@found:Harvest_Feast_Turkey,Turkey" ] }
+    "TextArgs": { "Flavor": [ "@found:Harvest_Feast_Turkey,Turkey", "@when:Harvest_Feast_Turkey,Turkey" ] }
   },
   "Listing": {
     "Icon": "Food_Wildmeat_Raw",

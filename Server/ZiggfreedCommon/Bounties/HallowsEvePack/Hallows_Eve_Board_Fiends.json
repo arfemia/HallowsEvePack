@@ -4,7 +4,7 @@
   "Text": {
     "TitleKey": "quest.hallows_eve_board_fiends.title",
     "FlavorKey": "quest.hallows_eve_board_fiends.flavor_where",
-    "TextArgs": { "Flavor": [ "@found:Hallows_Eve_Pumpkin_Fiend" ] }
+    "TextArgs": { "Flavor": [ "@found:Hallows_Eve_Pumpkin_Fiend", "@when:Hallows_Eve_Pumpkin_Fiend" ] }
   },
   "Listing": { "Icon": "Plant_Crop_Pumpkin_Item" },
   "Objectives": {
