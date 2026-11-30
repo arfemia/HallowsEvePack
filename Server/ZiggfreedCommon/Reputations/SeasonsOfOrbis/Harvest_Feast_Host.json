@@ -15,7 +15,7 @@
     "the game's own grown turkey, for less and only while the feast runs (the row's Season), since it",
     "lives in the world all year. The Harvest Set raises every gain",
     "of this favor by a percent while worn, through the stat TrackGain_Harvest_Feast_Host",
-    "(Entity/Stats), which the library finds by this file's id; gear that raises the library's shared",
+    "which the library makes for this reputation and names after this file's id; gear that raises the library's shared",
     "CategoryGain_Reputation still does too.",
     "",
     "With no Cap, favor keeps climbing past Exalted (Head of the Table), and each time earned favor passes",
