@@ -33,9 +33,10 @@
     "so she moves with the temple's own layout: sixteen blocks along negative X and five along positive Z",
     "from the marker is the cobbled ground just south of the marble dais on the village's west side, well",
     "clear of the merchant. Limits.OncePerWorld keeps her to one spot even if a temple ever carries the",
-    "marker twice. At Christmas she keeps a stall beside Santa on the marble floor on the round hall's",
-    "north side: the Christmas entry's Anchor is the temple's arrival spot plus an offset, ten blocks along",
-    "negative X and eight along negative Z, four blocks east of Santa (X -14), facing the path (Yaw 180).",
+    "marker twice. At Christmas she keeps a stall on the marble floor on the round hall's north side,",
+    "across the path from Santa: the Christmas entry's Anchor is the temple's arrival spot plus an offset,",
+    "nine and a half blocks along negative X and eight along negative Z, three and a half blocks further",
+    "in than Tomas, who takes Martha the Cook's spot (X -6), facing the path (Yaw 180).",
     "Her Props there are a tavern table in front of her and two of the game's Christmas Packets beside it,",
     "offset along the world's own axes and raised half a block (Y 0.5), because a block is drawn centred",
     "on the point it is given. To move Elsie, edit the Offset and Yaw of the Anchor for the season you",
@@ -77,7 +78,7 @@
       "Interact": { "Dialogue": "Christmas_Weaver" },
       "Anchor": {
         "WorldSpawn": {
-          "Offset": { "X": -10, "Z": -8 },
+          "Offset": { "X": -9.5, "Z": -8 },
           "Yaw": 180.0
         }
       },

@@ -17,23 +17,24 @@
     "Christmas's quests bind to Christmas_Santa.",
     "",
     "Anchor is the temple's arrival spot plus an offset. A player arrives facing negative X and walks a",
-    "stone path three blocks wide (Z within 1.5 of the spot) into the round hall, past a row of statues",
-    "and stone benches three blocks to either side. Fourteen blocks along negative X and eight along",
-    "negative Z is the open marble floor on the hall's north side, behind that row, eight blocks further",
-    "in than Martha the Cook's spot (X -6), which she keeps while Harvest Feast's last days overlap the",
-    "start of Christmas; Yaw 180 faces positive Z, towards the path. Once the feast is over, Elsie the",
-    "Weaver stands four blocks to his east (X -10) and Tomas the Miller four to his west (X -18), each",
-    "with a stall of their own. To move Santa, edit Anchor.WorldSpawn.Offset and Yaw, keeping a Z offset",
-    "between -7 and -10 (nearer than -7 meets the statue row; past -10 is the north wall), then look at",
-    "the spot in game. To take him out without editing this file, set enabled (lower case, as that file",
-    "spells it) to false for this id in mods/ziggfreedcommon/npc-placements.json.",
+    "stone path three blocks wide (Z within 1.5 of the spot) towards the round hall. Four blocks along",
+    "negative X and four and a half along positive Z is the open landing's south side, the spot Old Jack",
+    "takes during Hallow's Eve, across the path from Martha the Cook (north side, X -6, Z -8), who keeps",
+    "her spot while Harvest Feast's last days overlap the start of Christmas; Yaw 0 faces negative Z,",
+    "towards the path. Once the feast is over, Tomas the Miller takes Martha's spot and Elsie the Weaver",
+    "stands three and a half blocks further in than him, each with a stall of their own, facing Santa",
+    "across the path. The Gravekeeper stands three and a half blocks further in than Santa (X -7.5) on a",
+    "full moon, so keep Santa and his props east of X -6. To move Santa, edit Anchor.WorldSpawn.Offset",
+    "(small enough to stay off the walls) and Yaw, then look at the spot in game. To take him out without",
+    "editing this file, set enabled (lower case, as that file spells it) to false for this id in",
+    "mods/ziggfreedcommon/npc-placements.json.",
     "",
     "Props are Santa's corner, drawn while he stands, each offset from his spot along the world's own",
     "axes, and Y lifts a block off the floor by half its drawn height, because a block is drawn centred on",
-    "the point it is given: a small snowy fir to his east, stacked from the game's fir trunk and three",
-    "shrinking blocks of snowy fir leaves (Scale draws a block smaller or larger), the game's snowflake",
-    "topper on it, three of the game's Christmas Packets under it, and the game's snowman to his west.",
-    "They move with him."
+    "the point it is given: a small snowy fir beside him to his east, stacked from the game's fir trunk",
+    "and three shrinking blocks of snowy fir leaves (Scale draws a block smaller or larger), the game's",
+    "snowflake topper on it, three of the game's Christmas Packets in front of it, and the game's snowman",
+    "beside him to his west. They move with him."
   ],
   "Name": "Christmas_Santa_Temple",
   "Enabled": true,
@@ -46,8 +47,8 @@
   },
   "Anchor": {
     "WorldSpawn": {
-      "Offset": { "X": -14, "Z": -8 },
-      "Yaw": 180.0
+      "Offset": { "X": -4, "Z": 4.5 },
+      "Yaw": 0.0
     }
   },
   "Lifecycle": {
@@ -59,14 +60,14 @@
     "Dialogue": "Christmas_Santa"
   },
   "Props": [
-    { "Item": "Wood_Fir_Trunk", "Offset": { "X": 2, "Y": 0.25, "Z": -1 }, "Yaw": 0.0, "Scale": 0.5 },
-    { "Item": "Plant_Leaves_Fir_Snow", "Offset": { "X": 2, "Y": 1.25, "Z": -1 }, "Yaw": 0.0, "Scale": 1.5 },
-    { "Item": "Plant_Leaves_Fir_Snow", "Offset": { "X": 2, "Y": 2.5, "Z": -1 }, "Yaw": 45.0, "Scale": 1.0 },
-    { "Item": "Plant_Leaves_Fir_Snow", "Offset": { "X": 2, "Y": 3.25, "Z": -1 }, "Yaw": 0.0, "Scale": 0.5 },
-    { "Item": "WinterHoliday_Snowflake", "Offset": { "X": 2, "Y": 3.9, "Z": -1 }, "Yaw": 180.0, "Scale": 0.8 },
-    { "Item": "Furniture_Christmas_Chest_Small_Red", "Offset": { "X": 1.1, "Y": 0.5, "Z": 0.1 }, "Yaw": 160.0 },
-    { "Item": "Furniture_Christmas_Chest_Small_Green", "Offset": { "X": 2.4, "Y": 0.5, "Z": 0.3 }, "Yaw": 200.0 },
-    { "Item": "Furniture_Christmas_Chest_Small_White", "Offset": { "X": 2.9, "Y": 0.5, "Z": -0.6 }, "Yaw": 180.0 },
-    { "Item": "WinterHoliday_Snowman", "Offset": { "X": -2, "Y": 0.5, "Z": -1 }, "Yaw": 180.0 }
+    { "Item": "Wood_Fir_Trunk", "Offset": { "X": 2.2, "Y": 0.25, "Z": 0.3 }, "Yaw": 0.0, "Scale": 0.5 },
+    { "Item": "Plant_Leaves_Fir_Snow", "Offset": { "X": 2.2, "Y": 1.25, "Z": 0.3 }, "Yaw": 0.0, "Scale": 1.5 },
+    { "Item": "Plant_Leaves_Fir_Snow", "Offset": { "X": 2.2, "Y": 2.5, "Z": 0.3 }, "Yaw": 45.0, "Scale": 1.0 },
+    { "Item": "Plant_Leaves_Fir_Snow", "Offset": { "X": 2.2, "Y": 3.25, "Z": 0.3 }, "Yaw": 0.0, "Scale": 0.5 },
+    { "Item": "WinterHoliday_Snowflake", "Offset": { "X": 2.2, "Y": 3.9, "Z": 0.3 }, "Yaw": 0.0, "Scale": 0.8 },
+    { "Item": "Furniture_Christmas_Chest_Small_Red", "Offset": { "X": 1.3, "Y": 0.5, "Z": -0.8 }, "Yaw": 20.0 },
+    { "Item": "Furniture_Christmas_Chest_Small_Green", "Offset": { "X": 2.4, "Y": 0.5, "Z": -1.0 }, "Yaw": 340.0 },
+    { "Item": "Furniture_Christmas_Chest_Small_White", "Offset": { "X": 3.1, "Y": 0.5, "Z": -0.3 }, "Yaw": 0.0 },
+    { "Item": "WinterHoliday_Snowman", "Offset": { "X": -1.6, "Y": 0.5, "Z": 0.6 }, "Yaw": 0.0 }
   ]
 }
