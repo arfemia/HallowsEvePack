@@ -42,6 +42,7 @@ quest.christmas_errand_wool.flavor = Ich brauche Wolle für die Weihnachtsstrüm
 quest.christmas_errand_logs.title = Holzbesorgung
 quest.christmas_errand_logs.flavor = Fäll Stämme von beliebigen Bäumen. Der Rentierstall braucht heute Nacht ein Feuer.
 quest.christmas_errand_wolves.title = Wolfsbesorgung
+quest.christmas_errand_wolves.flavor_where = Wölfe schnüffeln ständig um meine Herde herum. Jage ein paar in {0}.
 
 # ---- Steps ----
 objective.christmas.bring_tomas_wheat = Bring Tomas {0} Weizen

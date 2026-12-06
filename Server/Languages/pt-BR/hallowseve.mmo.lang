@@ -1,6 +1,7 @@
 board.grade.hallows_eve_skill = Serviço de Habilidade
 boostrule.mmo_hallows_eve_harvest_moon.title = Lua da Colheita
-gearset.mmo_hallows_eve_hallowed.tier_full = E mais um pouco de sorte, e golpes de Artilharia mais fortes.
+gearset.mmo_hallows_eve_hallowed.tier_full = E um pouco mais de sorte.
+gearset.mmo_hallows_eve_hallowed.tier_artillery = Seus golpes pegam mais forte enquanto você segura uma bomba ou uma arma de fogo.
 quest.mmo_hallows_eve_daily_artillery.title = Treino com Lanternas
 quest.mmo_hallows_eve_daily_artillery.flavor = Um braço firme para arremessos faz falta nesta época do ano. Vá praticar um pouco.
 quest.mmo_hallows_eve_daily_harvesting.title = Colheita Noturna

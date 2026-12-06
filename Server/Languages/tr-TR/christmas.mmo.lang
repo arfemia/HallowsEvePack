@@ -42,6 +42,7 @@ quest.christmas_errand_wool.flavor = Noel çorapları için yüne ihtiyacım var
 quest.christmas_errand_logs.title = Kütük İşi
 quest.christmas_errand_logs.flavor = Herhangi bir ağaçtan kütük kes. Ren geyiği ağılı bu gece bir ateş istiyor.
 quest.christmas_errand_wolves.title = Kurt İşi
+quest.christmas_errand_wolves.flavor_where = Kurtlar sürümün etrafında dolanıp duruyor. {0} boyunca birkaçını avla.
 
 # ---- Steps ----
 objective.christmas.bring_tomas_wheat = Tomas'a {0} Buğday getir
