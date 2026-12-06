@@ -33,9 +33,10 @@
     "so he moves with the temple's own layout: three blocks along positive X and seven along negative Z",
     "from the marker is the open path at the village end of the road, well clear of the merchant.",
     "Limits.OncePerWorld keeps him to one spot even if a temple ever carries the marker twice. At",
-    "Christmas he keeps a stall beside Santa on the marble floor on the round hall's north side: the",
-    "Christmas entry's Anchor is the temple's arrival spot plus an offset, eighteen blocks along negative X",
-    "and eight along negative Z, four blocks west of Santa (X -14), facing the path (Yaw 180). His Props",
+    "Christmas he keeps a stall on the marble floor on the round hall's north side, across the path from",
+    "Santa: the Christmas entry's Anchor is the temple's arrival spot plus an offset, six blocks along",
+    "negative X and eight along negative Z, the spot Martha the Cook leaves when the feast ends, facing the",
+    "path (Yaw 180), with Elsie three and a half blocks further in. His Props",
     "there are a tavern table in front of him, offset along the world's own axes and raised half a block",
     "(Y 0.5), because a block is drawn centred on the point it is given. To move Tomas, edit the Offset",
     "and Yaw of the Anchor for the season you mean, then look at the spot in game. To take him out without",
@@ -77,7 +78,7 @@
       "Interact": { "Dialogue": "Christmas_Miller" },
       "Anchor": {
         "WorldSpawn": {
-          "Offset": { "X": -18, "Z": -8 },
+          "Offset": { "X": -6, "Z": -8 },
           "Yaw": 180.0
         }
       },
