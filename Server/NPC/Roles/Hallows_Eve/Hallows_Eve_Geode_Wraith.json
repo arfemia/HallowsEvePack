@@ -8,6 +8,7 @@
     "WakingPeriod": [0, 24],
     "DropList": "Hallows_Eve_Drop_Geode_Wraith",
     "Appearance": "Hallows_Eve_Geode_Wraith",
+    "FlinchAnimation": "Hurt",
     "Weapons": ["Weapon_Battleaxe_Scythe_Void"],
     "OffHand": [],
     "FlockArray": [],

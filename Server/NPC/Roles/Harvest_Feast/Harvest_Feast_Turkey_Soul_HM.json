@@ -4,6 +4,7 @@
   "Reference": "Template_Predator",
   "Modify": {
     "Appearance": "Harvest_Feast_Turkey_Soul",
+    "FlinchAnimation": "Hurt",
     "WanderRadius": 6,
     "ViewRange": 30,
     "ViewSector": 360,

@@ -4,6 +4,7 @@
   "Reference": "Template_Predator",
   "Modify": {
     "Appearance": "Christmas_Yeti",
+    "FlinchAnimation": "Hurt",
     "AttitudeGroup": "PredatorsBig",
     "DropList": "Empty",
     "MaxHealth": 1000,

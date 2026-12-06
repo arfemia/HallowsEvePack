@@ -5,6 +5,7 @@
   "Modify": {
     "DeathParticles": "Effect_Death",
     "Appearance": "Hallows_Eve_Lost_Soul",
+    "FlinchAnimation": "Hurt",
     "DropList": "Hallows_Eve_Drop_Lost_Soul",
     "MaxHealth": 126,
     "IsMemory": false,

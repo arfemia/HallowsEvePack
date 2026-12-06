@@ -5,6 +5,7 @@
   "Modify": {
     "DeathParticles": "Effect_Death_Flames",
     "Appearance": "Hallows_Eve_Headless_Horseman_Mounted_HM",
+    "FlinchAnimation": "Hurt",
     "DropList": "Empty",
     "MaxHealth": 2376,
     "IsMemory": false,
