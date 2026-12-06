@@ -6,7 +6,10 @@
     "ContributesTo folds these rolls into that table without touching its file, so the table's own",
     "loot is tuned there alone. Requires takes this file out on a server without MMO Skill Tree, so",
     "the table pays exactly what its own file says there; always write it with Min 1. A roll with no",
-    "Chance always pays, and Amount is XP before any boost.",
+    "Chance always pays. Its XP is the pack's Seasons_Of_Orbis_Find price",
+    "(TrackPrices/SeasonsOfOrbis), a quarter of a minute of play in Mining at the cracking player's",
+    "own level there, priced no higher than level 50, since the seasons are for every level. Retune",
+    "it on the XP Prices screen, never here.",
     "",
     "That table draws once from a pool of its own, so this file adds a roll and never a pool entry:",
     "an entry here would join that draw and thin out every item in it. Old Jack's quests, board jobs",
@@ -24,7 +27,7 @@
     {
       "Grants": {
         "Rewards": [
-          { "Kind": "Mmo_Xp", "Params": { "Skill": "MINING", "Amount": "40" } }
+          { "Kind": "Track", "Params": { "Track": "Mining", "Price": "Seasons_Of_Orbis_Find" } }
         ]
       }
     }

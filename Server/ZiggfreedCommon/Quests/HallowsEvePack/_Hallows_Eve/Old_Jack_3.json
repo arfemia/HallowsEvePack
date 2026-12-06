@@ -1,10 +1,11 @@
 {
-  "$Comment": "Old Jack's third step: put down Hollow Ghouls, which walk only at night while the event runs. Npc.TurnInId, which the Parent sets, adds the report-back step to Old Jack. The Mmo_Xp row is MMO Skill Tree's: Defense XP for the fight, paid only where that mod runs. Its own Requires, the hytale:mod_installed gate, leaves the row out on a server without it, unpaid and unshown, and the rest of the quest pays.",
+  "$Comment": "Old Jack's third step: put down Hollow Ghouls, which walk only at night while the event runs. Npc.TurnInId, which the Parent sets, adds the report-back step to Old Jack. The XP row is MMO Skill Tree's: Defense XP for the fight, paid only where that mod runs. Its own Requires, the hytale:mod_installed gate, leaves the row out on a server without it, unpaid and unshown, and the rest of the quest pays.",
   "Name": "Old_Jack_3",
   "Parent": "Hallows_Eve_Quest_Base",
   "Text": {
     "TitleKey": "quest.hallows_eve_old_jack_3.title",
-    "FlavorKey": "quest.hallows_eve_old_jack_3.flavor"
+    "FlavorKey": "quest.hallows_eve_old_jack_3.flavor_where",
+    "TextArgs": { "Flavor": [ "@found:Hallows_Eve_Hollow_Ghoul", "@when:Hallows_Eve_Hollow_Ghoul" ] }
   },
   "Listing": {
     "Icon": "Deco_Bone_Skulls",
@@ -30,7 +31,7 @@
       { "Kind": "Reputation", "Params": { "Reputation": "Hallows_Eve_Old_Jack", "Amount": 250 } },
       { "Kind": "Reputation", "Params": { "Reputation": "Hallows_Eve_Hallowed", "Amount": 100 } },
       { "Kind": "Reputation", "Params": { "Reputation": "Seasons_Of_Orbis_Festival", "Amount": 150 } },
-      { "Kind": "Mmo_Xp", "Params": { "Skill": "DEFENSE", "Amount": "2500" },
+      { "Kind": "Track", "Params": { "Track": "Defense", "Price": "Seasons_Of_Orbis_Quest" },
         "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } }
     ]
   }

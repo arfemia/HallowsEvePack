@@ -17,7 +17,7 @@
     "Earned once and kept: the graveyard opens on every full moon, so this has no Occurrence. Listing files",
     "it under Seasons in a subcategory of its own, Restless_Graveyard, beside the ladder the Almanac's banner",
     "walks; Chains draws its three rungs as one ladder. Rewards.Claim waits on the achievements page until",
-    "the player collects it: favor with the Hallowed, and MMO Skill Tree's Mmo_Xp row, whose own Requires",
+    "the player collects it: favor with the Hallowed, and MMO Skill Tree's XP row, whose own Requires",
     "(the hytale:mod_installed gate) leaves it out on a server without that mod."
   ],
   "Text": {
@@ -50,7 +50,7 @@
   "Rewards": {
     "Claim": [
       { "Kind": "Reputation", "Params": { "Reputation": "Hallows_Eve_Hallowed", "Amount": 250 } },
-      { "Kind": "Mmo_Xp", "Params": { "Skill": "DEFENSE", "Amount": "1000" },
+      { "Kind": "Track", "Params": { "Track": "Defense", "Price": "Seasons_Of_Orbis_Achievement_Small" },
         "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } }
     ]
   }

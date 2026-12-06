@@ -1,0 +1,40 @@
+{
+  "$Comment": [
+    "Kill XP for the seasons' bosses and for the season creatures the game's own groups misfile, on a server",
+    "running MMO Skill Tree, read beside the kill XP table that mod ships (its Mmo_Mob_Kill_Xp,",
+    "Mmo_Mob_Kill_Boss_Xp and Mmo_Mob_Kill_Passive_Xp sources): a kill pays the combat skill that made it the",
+    "creature's health bar at its class's weight. Requires takes this file out on a server without MMO Skill",
+    "Tree; always write it with Min 1. Like that mod's own kill files it names no track and stays switched",
+    "off, since the library itself never pays it; MMO Skill Tree reads it all the same.",
+    "",
+    "MMO Skill Tree weighs a boss by CommonLib's Zig_Bosses group, which none of these bosses is in, so the",
+    "first four rows give each the boss class's weight: twice its health bar (PerMaxHealth 2), held at Max.",
+    "The Headless Horseman on both rides and on foot, the Voidtaken Horseman of the restless graveyard, the",
+    "Yeti (the pattern *Christmas_Yeti reads the role's end, so the Yeti's wolves are not his) and the Great",
+    "Turkey on the normal and the hard way in. The last two rows put the Horseman's Head and the Turkey Souls,",
+    "both foes, in the plain class, their own health bar held at 1500.",
+    "",
+    "Every row names the creature by its role (*Name* anywhere in the id, *Name at its end), never by an NPC",
+    "group: the game's Prey groups take every role holding Horse or Turkey into MMO Skill Tree's passive",
+    "class, a quarter of the health bar, and two group rows tie (the first in order wins), while a role row",
+    "outranks every group. Every other creature of the seasons, the Present Thieves and the Yeti's wolves",
+    "among them, pays by MMO Skill Tree's own classes. Retune the weights and caps on the XP Sources screen of",
+    "/zigadmin."
+  ],
+  "Requires": {
+    "Factors": [
+      { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 }
+    ]
+  },
+  "Enabled": false,
+  "When": { "Kind": "Mmo_Mob_Kill" },
+  "Max": 10000,
+  "Rows": {
+    "*Hallows_Eve_Headless_Horseman*": { "PerMaxHealth": 2 },
+    "*Seasons_Of_Orbis_Voidtaken_Horseman*": { "PerMaxHealth": 2 },
+    "*Christmas_Yeti": { "PerMaxHealth": 2 },
+    "*Harvest_Feast_Great_Turkey*": { "PerMaxHealth": 2 },
+    "*Hallows_Eve_Horseman_Head*": { "PerMaxHealth": 1, "Max": 1500 },
+    "*Harvest_Feast_Turkey_Soul*": { "PerMaxHealth": 1, "Max": 1500 }
+  }
+}

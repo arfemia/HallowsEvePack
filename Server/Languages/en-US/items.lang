@@ -74,3 +74,107 @@ Seasons_Of_Orbis_Voidtaken_Gauntlets.name = Voidtaken Gauntlets
 Seasons_Of_Orbis_Voidtaken_Gauntlets.description = The gloves the Voidtaken Horseman rides in, cold as the void that took him. Void damage you deal hits harder while you wear them. Found now and then when he falls in the Restless Graveyard.
 Seasons_Of_Orbis_Voidtaken_Greaves.name = Voidtaken Greaves
 Seasons_Of_Orbis_Voidtaken_Greaves.description = Ancient steel from the Voidtaken Horseman's saddle, dark at the knees where the void got in. Void damage you deal hits harder while you wear them. Found now and then when he falls in the Restless Graveyard.
+
+# Harvest Feast - the year's keepsake, handed over with The Feast's pay.
+Harvest_Feast_Golden_Plate.name = Martha's Golden Plate
+Harvest_Feast_Golden_Plate.description = A golden plate with the year on it, much too good to eat off. Martha gives one to everyone who sits down to The Feast with her, once each Harvest Feast. Place it anywhere you like, or stack one year's on another.
+
+# Harvest Feast - a rare find from hunting Wild Turkeys.
+Harvest_Feast_Turkey_Trophy.name = Turkey Trophy
+Harvest_Feast_Turkey_Trophy.description = A turkey that stays where you put it. Once in a long while a Wild Turkey leaves one behind, and only while Harvest Feast runs. Place it anywhere you like.
+
+# Harvest Feast - the Great Turkey's two finds in the Turkey Graveyard.
+Harvest_Feast_Golden_Turkey_Trophy.name = Golden Turkey Trophy
+Harvest_Feast_Golden_Turkey_Trophy.description = A turkey in solid gold. Once in a long while the Great Turkey leaves one, more often on your first win each day and on the hard way in. Place it anywhere you like.
+Harvest_Feast_Potion_Morph_Turkey.name = Potion of Turkey Morphing
+Harvest_Feast_Potion_Morph_Turkey.description = Drink it and you look like a turkey for a while. Found in the Great Turkey's Boss Kill Claim, more often on the hard way in.
+Harvest_Feast_Great_Turkey_Mantle.name = Great Turkey Mantle
+Harvest_Feast_Great_Turkey_Mantle.description = Leather sewn with the Great Turkey's own tail feathers, still cold from the graveyard. Arrows glance off it, and Martha's favor comes faster while you wear it. Part of the Harvest Set, in place of the Harvest Tunic. Only the Great Turkey drops it, more often on your first win each day and on the hard way in.
+
+# Harvest Feast - the price of the Turkey Graveyard, paid for each Extra Turkeys.
+Harvest_Feast_Wishbone.name = Wishbone
+Harvest_Feast_Wishbone.description = A turkey's wishbone, saved from the roast. <b>Martha the Cook</b> in the Forgotten Temple takes one to send you and your party into the <b>Turkey Graveyard</b> while Harvest Feast runs.\n\nShe gives you one each time you hand in <b>Extra Turkeys</b>.
+
+# Harvest Feast - the Harvest Set, sold at Martha's shop.
+Harvest_Feast_Harvest_Hat.name = Harvest Hat
+Harvest_Feast_Harvest_Hat.description = A warm wool hat for long days in the fields. Martha sells it at her shop once she counts you a Friend. Part of the Harvest Set: wear more of it for more health, and the whole set to earn her favor faster.
+Harvest_Feast_Harvest_Tunic.name = Harvest Tunic
+Harvest_Feast_Harvest_Tunic.description = A wool tunic for long days in the fields. Martha sells it at her shop once you're Head of the Table with her. Part of the Harvest Set: wear more of it for more health, and the whole set to earn her favor faster.
+Harvest_Feast_Harvest_Gloves.name = Harvest Gloves
+Harvest_Feast_Harvest_Gloves.description = Warm wool gloves for picking in the cold. Martha sells them at her shop once she counts you a Neighbor. Part of the Harvest Set: wear more of it for more health, and the whole set to earn her favor faster.
+Harvest_Feast_Harvest_Trousers.name = Harvest Trousers
+Harvest_Feast_Harvest_Trousers.description = Wool trousers that stand up to a day in the fields. Martha sells them at her shop once she counts you Family. Part of the Harvest Set: wear more of it for more health, and the whole set to earn her favor faster.
+
+# Harvest Feast - Martha's three dishes, the recipe pages her shop sells for them, and what eating them does.
+Harvest_Feast_Turkey_Pie.name = Turkey Pie
+Harvest_Feast_Turkey_Pie.description = Martha's own meat pie. Instantly restores <color is="#ffffff">5%</color> health and grants:\n\n• <color is="#ffffff">Health Regen III</color>\n• <color is="#ffffff">Health Boost IV</color>: <color is="#ffffff">20%</color> more max health and <color is="#ffffff">8%</color> less physical and projectile damage\n\nDuration: <color is="#ffffff">10:00</color>\n\nBake it at a Chef's Stove once you've learned Martha's recipe.
+Harvest_Feast_Harvest_Salad.name = Harvest Salad
+Harvest_Feast_Harvest_Salad.description = Carrots, corn and pumpkin with a pinch of spice. Instantly restores <color is="#ffffff">5%</color> health and grants:\n\n• <color is="#ffffff">Health Regen III</color>\n• <color is="#ffffff">Stamina Boost IV</color>: <color is="#ffffff">40%</color> more max stamina\n\nDuration: <color is="#ffffff">10:00</color>\n\nMake it at a Chef's Stove once you've learned Martha's recipe.
+Harvest_Feast_Marthas_Roast.name = Martha's Roast
+Harvest_Feast_Marthas_Roast.description = Martha's best dish, meat and vegetables roasted on a stick. Instantly restores <color is="#ffffff">5%</color> health and grants:\n\n• <color is="#ffffff">Health Regen III</color>\n• <color is="#ffffff">Health Boost IV</color>: <color is="#ffffff">20%</color> more max health and <color is="#ffffff">8%</color> less physical and projectile damage\n• <color is="#ffffff">Stamina Boost IV</color>: <color is="#ffffff">40%</color> more max stamina\n• <color is="#ffffff">Favor Boost</color>: Martha's favor comes <color is="#ffffff">10%</color> faster\n\nDuration: <color is="#ffffff">10:00</color>\n\nCook it at a Chef's Stove once you've learned Martha's recipe.
+Harvest_Feast_Recipe_Turkey_Pie.name = Recipe: Turkey Pie
+Harvest_Feast_Recipe_Turkey_Pie.description = Teaches the <item is="Harvest_Feast_Turkey_Pie"/> recipe. Bake it at a Chef's Stove from dough, raw meat and spices.\n\nInstantly restores <color is="#ffffff">5%</color> health and grants:\n\n• <color is="#ffffff">Health Regen III</color>\n• <color is="#ffffff">Health Boost IV</color>\n\nDuration: <color is="#ffffff">10:00</color>
+Harvest_Feast_Recipe_Harvest_Salad.name = Recipe: Harvest Salad
+Harvest_Feast_Recipe_Harvest_Salad.description = Teaches the <item is="Harvest_Feast_Harvest_Salad"/> recipe. Make it at a Chef's Stove from carrots, corn, a pumpkin and spices.\n\nInstantly restores <color is="#ffffff">5%</color> health and grants:\n\n• <color is="#ffffff">Health Regen III</color>\n• <color is="#ffffff">Stamina Boost IV</color>\n\nDuration: <color is="#ffffff">10:00</color>
+Harvest_Feast_Recipe_Marthas_Roast.name = Recipe: Martha's Roast
+Harvest_Feast_Recipe_Marthas_Roast.description = Teaches the <item is="Harvest_Feast_Marthas_Roast"/> recipe. Cook it at a Chef's Stove from a stick, raw meat, a carrot, corn, a pumpkin and spices.\n\nInstantly restores <color is="#ffffff">5%</color> health and grants:\n\n• <color is="#ffffff">Health Regen III</color>\n• <color is="#ffffff">Health Boost IV</color>\n• <color is="#ffffff">Stamina Boost IV</color>\n• <color is="#ffffff">Favor Boost</color>\n\nDuration: <color is="#ffffff">10:00</color>
+effect.harvest_feast_food_regen.name = Health Regen III
+effect.harvest_feast_food_health.name = Health Boost IV
+effect.harvest_feast_food_stamina.name = Stamina Boost IV
+effect.harvest_feast_food_favor.name = Favor Boost
+
+# Christmas - the Christmas Set, sold at Elsie the Weaver's Christmas shop.
+Christmas_Hat.name = Christmas Hat
+Christmas_Hat.description = A cozy cotton hat to keep your ears warm. Elsie the Weaver sells it at her Christmas shop in the Forgotten Temple once Santa counts you Nice. Part of the Christmas Set: every piece earns Santa's favor a little faster and keeps out a little cold, and the more of the set you wear, the more health you get.
+Christmas_Coat.name = Christmas Coat
+Christmas_Coat.description = A thick cotton coat for the coldest night of the year. Elsie the Weaver sells it at her Christmas shop in the Forgotten Temple once you're Santa's Favorite. Part of the Christmas Set: every piece earns Santa's favor a little faster and keeps out a little cold, and the more of the set you wear, the more health you get.
+Christmas_Gloves.name = Christmas Gloves
+Christmas_Gloves.description = Soft cotton gloves for building snowmen. Elsie the Weaver sells them at her Christmas shop in the Forgotten Temple once you're On the List with Santa. Part of the Christmas Set: every piece earns Santa's favor a little faster and keeps out a little cold, and the more of the set you wear, the more health you get.
+Christmas_Trousers.name = Christmas Trousers
+Christmas_Trousers.description = Warm cotton trousers that keep the snow out. Elsie the Weaver sells them at her Christmas shop in the Forgotten Temple once Santa counts you Very Nice. Part of the Christmas Set: every piece earns Santa's favor a little faster and keeps out a little cold, and the more of the set you wear, the more health you get.
+
+# Christmas - the three Christmas treats, their recipe pages, and what eating them does.
+Christmas_Gingerbread_Cookie.name = Gingerbread Cookie
+Christmas_Gingerbread_Cookie.description = A little gingerbread man with a spicy bite. Instantly restores <color is="#ffffff">5%</color> health and grants:\n\n• <color is="#ffffff">Swift Feet</color>: you move <color is="#ffffff">15%</color> faster\n\nDuration: <color is="#ffffff">10:00</color>\n\nBake them at a Chef's Stove once you've learned the recipe.
+Christmas_Hot_Cocoa.name = Hot Cocoa
+Christmas_Hot_Cocoa.description = A warm mug of cocoa, sweet and spiced. Instantly restores <color is="#ffffff">5%</color> health and grants:\n\n• <color is="#ffffff">Health Regen III</color>\n• <color is="#ffffff">Warm Inside</color>: <color is="#ffffff">40%</color> less ice damage\n\nDuration: <color is="#ffffff">10:00</color>\n\nMake it at a Chef's Stove once you've learned the recipe.
+Christmas_Cake.name = Christmas Cake
+Christmas_Cake.description = A rolled sponge cake with a sweet swirl inside. Instantly restores <color is="#ffffff">5%</color> health and grants:\n\n• <color is="#ffffff">Health Regen III</color>\n• <color is="#ffffff">Swift Feet</color>: you move <color is="#ffffff">15%</color> faster\n• <color is="#ffffff">Warm Inside</color>: <color is="#ffffff">40%</color> less ice damage\n• <color is="#ffffff">Nice List Boost</color>: Santa's favor comes <color is="#ffffff">10%</color> faster\n\nDuration: <color is="#ffffff">10:00</color>\n\nBake it at a Chef's Stove once you've learned the recipe.
+Christmas_Recipe_Gingerbread_Cookie.name = Recipe: Gingerbread Cookie
+Christmas_Recipe_Gingerbread_Cookie.description = Teaches the <item is="Christmas_Gingerbread_Cookie"/> recipe. Bake them at a Chef's Stove from dough and spices, <color is="#ffffff">3</color> at a time.\n\nInstantly restores <color is="#ffffff">5%</color> health and grants:\n\n• <color is="#ffffff">Swift Feet</color>\n\nDuration: <color is="#ffffff">10:00</color>
+Christmas_Recipe_Hot_Cocoa.name = Recipe: Hot Cocoa
+Christmas_Recipe_Hot_Cocoa.description = Teaches the <item is="Christmas_Hot_Cocoa"/> recipe. Make it at a Chef's Stove from a tankard of water, tree sap and spices, and you keep the tankard.\n\nInstantly restores <color is="#ffffff">5%</color> health and grants:\n\n• <color is="#ffffff">Health Regen III</color>\n• <color is="#ffffff">Warm Inside</color>\n\nDuration: <color is="#ffffff">10:00</color>
+Christmas_Recipe_Cake.name = Recipe: Christmas Cake
+Christmas_Recipe_Cake.description = Teaches the <item is="Christmas_Cake"/> recipe. Bake it at a Chef's Stove from dough, eggs and tree sap.\n\nInstantly restores <color is="#ffffff">5%</color> health and grants:\n\n• <color is="#ffffff">Health Regen III</color>\n• <color is="#ffffff">Swift Feet</color>\n• <color is="#ffffff">Warm Inside</color>\n• <color is="#ffffff">Nice List Boost</color>\n\nDuration: <color is="#ffffff">10:00</color>
+effect.christmas_food_speed.name = Swift Feet
+effect.christmas_food_warmth.name = Warm Inside
+effect.christmas_food_regen.name = Health Regen III
+effect.christmas_food_favor.name = Nice List Boost
+
+# Christmas - presents, snowballs, the two suits and the Christmas Wand.
+Christmas_Present.name = Christmas Present
+Christmas_Present.description = A little present wrapped in red, with a bow on top. Present Thieves drop them, and Elsie the Weaver sells them at her Christmas shop. Hold it and right-click to open it, and keep whatever is inside.\n\nOr give it away: hold it, look at a friend, at Santa or at one of his helpers, and left-click. A friend gets a better gift than you would, and Santa likes you a little more.
+Christmas_Snowball.name = Snowball
+Christmas_Snowball.description = A cold surprise for a friend. Throw it, and whoever it hits slows down for a moment. It never hurts. Bram the Shepherd hands them out.
+Christmas_Elf_Suit.name = Elf Suit
+Christmas_Elf_Suit.description = A bundle of green elf clothes, just your size. Right-click to put it on and look like one of Santa's elves for <color is="#ffffff">30:00</color>. Type /zigcostume off to take it off sooner. Elsie the Weaver gives you one for helping her.
+Christmas_Santa_Suit.name = Santa Suit
+Christmas_Santa_Suit.description = A bundle of red clothes with white fur trim, just your size. Right-click to put it on and look like Santa himself for <color is="#ffffff">30:00</color>. Type /zigcostume off to take it off sooner. Elsie the Weaver sells it at her Christmas shop.
+Christmas_Wand.name = Christmas Wand
+Christmas_Wand.description = Point it at a friend. One button turns them into one of Santa's elves, the other into a reindeer, and they can take the costume off whenever they like. Elsie the Weaver sells it at her Christmas shop once you're On the List with Santa.
+Christmas_Yeti_Bait.name = Yeti Bait
+Christmas_Yeti_Bait.description = A fish no Yeti can say no to. <b>Bram the Shepherd</b> in the Forgotten Temple takes one to lead you and your party into the <b>Yeti Cave</b> while Christmas runs.\n\nBram sells it at his Christmas shop once you've brought his reindeer their carrots.
+Christmas_Yeti_Fur_Hood.name = Yeti Fur Hood
+Christmas_Yeti_Fur_Hood.description = Thick white fur from the Yeti's own back. You take <color is="#ffffff">15%</color> less Ice damage while you wear it. The Yeti sometimes leaves one behind the first time you beat him each day.
+Christmas_Yeti_Fur_Coat.name = Yeti Fur Coat
+Christmas_Yeti_Fur_Coat.description = A heavy coat of the Yeti's white fur. You take <color is="#ffffff">20%</color> less Ice damage while you wear it. The Yeti sometimes leaves one behind the first time you beat him each day.
+Christmas_Ornament.name = Christmas Ornament
+Christmas_Ornament.description = A glass bauble for the tree. Santa gives one to everyone who helps him fill his sleigh on Christmas Eve, and each Christmas has its own. Hang it anywhere you like.
+
+# Christmas - the villagers' secrets: Tomas's own loaf and its recipe page, and Elsie's Reindeer Suit.
+Christmas_Tomas_Loaf.name = Tomas's Christmas Loaf
+Christmas_Tomas_Loaf.description = Tomas the Miller's own sweet loaf. Instantly restores <color is="#ffffff">5%</color> health and grants:\n\n• <color is="#ffffff">Swift Feet</color>: you move <color is="#ffffff">15%</color> faster\n• <color is="#ffffff">Warm Inside</color>: <color is="#ffffff">40%</color> less ice damage\n\nDuration: <color is="#ffffff">10:00</color>\n\nBake it at a Chef's Stove once you've learned the recipe.
+Christmas_Recipe_Tomas_Loaf.name = Recipe: Tomas's Christmas Loaf
+Christmas_Recipe_Tomas_Loaf.description = Teaches the <item is="Christmas_Tomas_Loaf"/> recipe. Bake it at a Chef's Stove from dough and tree sap, <color is="#ffffff">2</color> at a time.\n\nInstantly restores <color is="#ffffff">5%</color> health and grants:\n\n• <color is="#ffffff">Swift Feet</color>\n• <color is="#ffffff">Warm Inside</color>\n\nDuration: <color is="#ffffff">10:00</color>
+Christmas_Reindeer_Suit.name = Reindeer Suit
+Christmas_Reindeer_Suit.description = A bundle of reindeer clothes, antlers and red nose included, just your size. Right-click to put it on and look like one of Santa's reindeer for <color is="#ffffff">30:00</color>. Type /zigcostume off to take it off sooner. Elsie the Weaver sells it at her Christmas shop. Ask her how to earn it.

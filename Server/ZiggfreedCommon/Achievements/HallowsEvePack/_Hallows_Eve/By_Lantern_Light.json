@@ -7,7 +7,7 @@
     "Skeletons may be hit with anything. One sword swing on his body from anyone breaks it for that fight.",
     "Every player the win credits earns it at once.",
     "",
-    "Each year's copy pays MMO Skill Tree's Mmo_Xp row in Claim, Artillery XP, to collect on the",
+    "Each year's copy pays MMO Skill Tree's XP row in Claim, Artillery XP, to collect on the",
     "achievements page; the row's own Requires, the hytale:mod_installed gate, leaves it out on a server",
     "without that mod. It carries no hallowed tag, so The Hallowed never waits on it."
   ],
@@ -34,7 +34,7 @@
   },
   "Rewards": {
     "Claim": [
-      { "Kind": "Mmo_Xp", "Params": { "Skill": "ARTILLERY", "Amount": "3000" },
+      { "Kind": "Track", "Params": { "Track": "Artillery", "Price": "Seasons_Of_Orbis_Achievement" },
         "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } }
     ]
   }

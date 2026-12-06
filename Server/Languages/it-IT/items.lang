@@ -68,3 +68,89 @@ Hallows_Eve_Horsemans_Reins.description = Le redini del Cavaliere senza Testa in
 Hallows_Eve_Horsemans_Reins.command_calm = Calma
 Hallows_Eve_Horsemans_Steed_Trophy.name = Trofeo del Destriero del Cavaliere
 Hallows_Eve_Horsemans_Steed_Trophy.description = Una minuscola statuetta del cavallo nero del Cavaliere senza Testa con la sua bardatura, su un piedistallo bordato d'oro. Piazzala dove vuoi. Si trova ogni tanto nella sua Ricompensa Boss, e il Vecchio Jack ne vende una.
+Harvest_Feast_Golden_Plate.name = Piatto d'Oro di Martha
+Harvest_Feast_Golden_Plate.description = Un piatto d'oro con sopra l'anno, troppo bello per mangiarci. Martha ne dà uno a chiunque si siede al Banchetto con lei, una volta a ogni Festa del Raccolto. Piazzalo dove vuoi, o impila quello di un anno su un altro.
+Harvest_Feast_Turkey_Trophy.name = Trofeo del Tacchino
+Harvest_Feast_Turkey_Trophy.description = Un tacchino che resta dove lo metti. Ogni tanto un Tacchino Selvatico ne lascia uno, e solo finché dura la Festa del Raccolto. Piazzalo dove vuoi.
+Harvest_Feast_Golden_Turkey_Trophy.name = Trofeo del Tacchino d'Oro
+Harvest_Feast_Golden_Turkey_Trophy.description = Un tacchino d'oro massiccio. Una volta ogni tanto il Gran Tacchino ne lascia uno a ogni vittoria, e più spesso alla prima vittoria di ogni giorno e nella via difficile. Piazzalo dove vuoi.
+Harvest_Feast_Potion_Morph_Turkey.name = Pozione di Trasformazione in Tacchino
+Harvest_Feast_Potion_Morph_Turkey.description = Bevila e per un po' sembrerai un tacchino. Si trova nella Ricompensa Uccisione Boss del Gran Tacchino, più spesso nella via difficile.
+Harvest_Feast_Great_Turkey_Mantle.name = Mantello del Gran Tacchino
+Harvest_Feast_Great_Turkey_Mantle.description = Cuoio cucito con le penne della coda del Gran Tacchino, ancora freddo di cimitero. Le frecce rimbalzano, e il favore di Martha cresce più in fretta finché lo indossi. Parte del Set del Raccolto, al posto della Tunica del Raccolto. Lo lascia solo il Gran Tacchino, a ogni vittoria, e più spesso alla prima vittoria di ogni giorno e nella via difficile.
+Harvest_Feast_Wishbone.name = Osso del Desiderio
+Harvest_Feast_Wishbone.description = L'osso del desiderio di un tacchino, tenuto da parte dall'arrosto. <b>Martha la Cuoca</b> nel Tempio Dimenticato ne prende uno per portare te e il tuo gruppo nel <b>Cimitero dei Tacchini</b> finché dura la Festa del Raccolto.\n\nMartha te ne dà uno ogni volta che consegni dei <b>Tacchini Extra</b>.
+Harvest_Feast_Harvest_Hat.name = Cappello del Raccolto
+Harvest_Feast_Harvest_Hat.description = Un caldo cappello di lana per le lunghe giornate nei campi. Martha lo vende nel suo negozio quando ti considera un Amico. Parte del Set del Raccolto: indossane di più per avere più salute, e il set intero per guadagnare più in fretta il suo favore.
+Harvest_Feast_Harvest_Tunic.name = Tunica del Raccolto
+Harvest_Feast_Harvest_Tunic.description = Una tunica di lana per le lunghe giornate nei campi. Martha la vende nel suo negozio quando sei Capotavola con lei. Parte del Set del Raccolto: indossane di più per avere più salute, e il set intero per guadagnare più in fretta il suo favore.
+Harvest_Feast_Harvest_Gloves.name = Guanti del Raccolto
+Harvest_Feast_Harvest_Gloves.description = Caldi guanti di lana per raccogliere al freddo. Martha li vende nel suo negozio quando ti considera un Vicino di Casa. Parte del Set del Raccolto: indossane di più per avere più salute, e il set intero per guadagnare più in fretta il suo favore.
+Harvest_Feast_Harvest_Trousers.name = Pantaloni del Raccolto
+Harvest_Feast_Harvest_Trousers.description = Pantaloni di lana che reggono una giornata nei campi. Martha li vende nel suo negozio quando ti considera Famiglia. Parte del Set del Raccolto: indossane di più per avere più salute, e il set intero per guadagnare più in fretta il suo favore.
+
+# Harvest Feast - Martha's three dishes, the recipe pages her shop sells for them, and what eating them does.
+Harvest_Feast_Turkey_Pie.name = Torta di Tacchino
+Harvest_Feast_Turkey_Pie.description = La torta di carne di Martha. Ripristina subito il <color is="#ffffff">5%</color> di salute e concede:\n\n• <color is="#ffffff">Rigenerazione Salute III</color>\n• <color is="#ffffff">Salute Potenziata IV</color>: <color is="#ffffff">20%</color> di salute massima in più e <color is="#ffffff">8%</color> di danni fisici e da proiettile in meno\n\nDurata: <color is="#ffffff">10:00</color>\n\nCuocila a un Fornello dello Chef dopo aver imparato la ricetta di Martha.
+Harvest_Feast_Harvest_Salad.name = Insalata del Raccolto
+Harvest_Feast_Harvest_Salad.description = Carote, mais e zucca con un pizzico di spezie. Ripristina subito il <color is="#ffffff">5%</color> di salute e concede:\n\n• <color is="#ffffff">Rigenerazione Salute III</color>\n• <color is="#ffffff">Stamina Potenziata IV</color>: <color is="#ffffff">40%</color> di stamina massima in più\n\nDurata: <color is="#ffffff">10:00</color>\n\nPreparala a un Fornello dello Chef dopo aver imparato la ricetta di Martha.
+Harvest_Feast_Marthas_Roast.name = Arrosto di Martha
+Harvest_Feast_Marthas_Roast.description = Il piatto migliore di Martha, carne e verdure arrostite su un bastone. Ripristina subito il <color is="#ffffff">5%</color> di salute e concede:\n\n• <color is="#ffffff">Rigenerazione Salute III</color>\n• <color is="#ffffff">Salute Potenziata IV</color>: <color is="#ffffff">20%</color> di salute massima in più e <color is="#ffffff">8%</color> di danni fisici e da proiettile in meno\n• <color is="#ffffff">Stamina Potenziata IV</color>: <color is="#ffffff">40%</color> di stamina massima in più\n• <color is="#ffffff">Favore Potenziato</color>: il Favore di Martha cresce <color is="#ffffff">10%</color> più in fretta\n\nDurata: <color is="#ffffff">10:00</color>\n\nCuocilo a un Fornello dello Chef dopo aver imparato la ricetta di Martha.
+Harvest_Feast_Recipe_Turkey_Pie.name = Ricetta: Torta di Tacchino
+Harvest_Feast_Recipe_Turkey_Pie.description = Insegna la ricetta di <item is="Harvest_Feast_Turkey_Pie"/>. Cuocila a un Fornello dello Chef con impasto, carne cruda e spezie.\n\nRipristina subito il <color is="#ffffff">5%</color> di salute e concede:\n\n• <color is="#ffffff">Rigenerazione Salute III</color>\n• <color is="#ffffff">Salute Potenziata IV</color>\n\nDurata: <color is="#ffffff">10:00</color>
+Harvest_Feast_Recipe_Harvest_Salad.name = Ricetta: Insalata del Raccolto
+Harvest_Feast_Recipe_Harvest_Salad.description = Insegna la ricetta di <item is="Harvest_Feast_Harvest_Salad"/>. Preparala a un Fornello dello Chef con carote, mais, una zucca e spezie.\n\nRipristina subito il <color is="#ffffff">5%</color> di salute e concede:\n\n• <color is="#ffffff">Rigenerazione Salute III</color>\n• <color is="#ffffff">Stamina Potenziata IV</color>\n\nDurata: <color is="#ffffff">10:00</color>
+Harvest_Feast_Recipe_Marthas_Roast.name = Ricetta: Arrosto di Martha
+Harvest_Feast_Recipe_Marthas_Roast.description = Insegna la ricetta di <item is="Harvest_Feast_Marthas_Roast"/>. Cuocilo a un Fornello dello Chef con un bastone, carne cruda, una carota, mais, una zucca e spezie.\n\nRipristina subito il <color is="#ffffff">5%</color> di salute e concede:\n\n• <color is="#ffffff">Rigenerazione Salute III</color>\n• <color is="#ffffff">Salute Potenziata IV</color>\n• <color is="#ffffff">Stamina Potenziata IV</color>\n• <color is="#ffffff">Favore Potenziato</color>\n\nDurata: <color is="#ffffff">10:00</color>
+effect.harvest_feast_food_regen.name = Rigenerazione Salute III
+effect.harvest_feast_food_health.name = Salute Potenziata IV
+effect.harvest_feast_food_stamina.name = Stamina Potenziata IV
+effect.harvest_feast_food_favor.name = Favore Potenziato
+Christmas_Hat.name = Cappello di Natale
+Christmas_Hat.description = Un morbido cappello di cotone per tenerti calde le orecchie. Elsie la Tessitrice lo vende nel suo negozio di Natale nel Tempio Dimenticato quando Babbo Natale ti considera Buono. Parte del Set di Natale: ogni pezzo fa guadagnare un po' più in fretta il favore di Babbo Natale e ripara un po' dal freddo, e più pezzi del set indossi, più salute hai.
+Christmas_Coat.name = Cappotto di Natale
+Christmas_Coat.description = Un cappotto spesso di cotone per la notte più fredda dell'anno. Elsie la Tessitrice lo vende nel suo negozio di Natale nel Tempio Dimenticato quando sei il Preferito di Babbo Natale. Parte del Set di Natale: ogni pezzo fa guadagnare un po' più in fretta il favore di Babbo Natale e ripara un po' dal freddo, e più pezzi del set indossi, più salute hai.
+Christmas_Gloves.name = Guanti di Natale
+Christmas_Gloves.description = Morbidi guanti di cotone per fare i pupazzi di neve. Elsie la Tessitrice li vende nel suo negozio di Natale nel Tempio Dimenticato quando sei In Lista con Babbo Natale. Parte del Set di Natale: ogni pezzo fa guadagnare un po' più in fretta il favore di Babbo Natale e ripara un po' dal freddo, e più pezzi del set indossi, più salute hai.
+Christmas_Trousers.name = Pantaloni di Natale
+Christmas_Trousers.description = Caldi pantaloni di cotone che tengono fuori la neve. Elsie la Tessitrice li vende nel suo negozio di Natale nel Tempio Dimenticato quando Babbo Natale ti considera Molto Buono. Parte del Set di Natale: ogni pezzo fa guadagnare un po' più in fretta il favore di Babbo Natale e ripara un po' dal freddo, e più pezzi del set indossi, più salute hai.
+Christmas_Gingerbread_Cookie.name = Biscotto di Pan di Zenzero
+Christmas_Gingerbread_Cookie.description = Un ometto di pan di zenzero dal morso speziato. Ripristina subito il <color is="#ffffff">5%</color> di salute e concede:\n\n• <color is="#ffffff">Piedi Veloci</color>: ti muovi del <color is="#ffffff">15%</color> più in fretta\n\nDurata: <color is="#ffffff">10:00</color>\n\nCuocili a un Fornello dello Chef dopo aver imparato la ricetta.
+Christmas_Hot_Cocoa.name = Cioccolata Calda
+Christmas_Hot_Cocoa.description = Una tazza fumante di cioccolata, dolce e speziata. Ripristina subito il <color is="#ffffff">5%</color> di salute e concede:\n\n• <color is="#ffffff">Rigenerazione Salute III</color>\n• <color is="#ffffff">Caldo Dentro</color>: <color is="#ffffff">40%</color> di danni da ghiaccio in meno\n\nDurata: <color is="#ffffff">10:00</color>\n\nPreparala a un Fornello dello Chef dopo aver imparato la ricetta.
+Christmas_Cake.name = Torta di Natale
+Christmas_Cake.description = Un rotolo di pan di spagna con una dolce spirale dentro. Ripristina subito il <color is="#ffffff">5%</color> di salute e concede:\n\n• <color is="#ffffff">Rigenerazione Salute III</color>\n• <color is="#ffffff">Piedi Veloci</color>: ti muovi del <color is="#ffffff">15%</color> più in fretta\n• <color is="#ffffff">Caldo Dentro</color>: <color is="#ffffff">40%</color> di danni da ghiaccio in meno\n• <color is="#ffffff">Bonus Lista dei Buoni</color>: il favore di Babbo Natale arriva il <color is="#ffffff">10%</color> più in fretta\n\nDurata: <color is="#ffffff">10:00</color>\n\nCuocila a un Fornello dello Chef dopo aver imparato la ricetta.
+Christmas_Recipe_Gingerbread_Cookie.name = Ricetta: Biscotto di Pan di Zenzero
+Christmas_Recipe_Gingerbread_Cookie.description = Insegna la ricetta di <item is="Christmas_Gingerbread_Cookie"/>. Cuocili a un Fornello dello Chef con impasto e spezie, <color is="#ffffff">3</color> alla volta.\n\nRipristina subito il <color is="#ffffff">5%</color> di salute e concede:\n\n• <color is="#ffffff">Piedi Veloci</color>\n\nDurata: <color is="#ffffff">10:00</color>
+Christmas_Recipe_Hot_Cocoa.name = Ricetta: Cioccolata Calda
+Christmas_Recipe_Hot_Cocoa.description = Insegna la ricetta di <item is="Christmas_Hot_Cocoa"/>. Preparala a un Fornello dello Chef con un boccale d'acqua, linfa d'albero e spezie, e il boccale resta tuo.\n\nRipristina subito il <color is="#ffffff">5%</color> di salute e concede:\n\n• <color is="#ffffff">Rigenerazione Salute III</color>\n• <color is="#ffffff">Caldo Dentro</color>\n\nDurata: <color is="#ffffff">10:00</color>
+Christmas_Recipe_Cake.name = Ricetta: Torta di Natale
+Christmas_Recipe_Cake.description = Insegna la ricetta di <item is="Christmas_Cake"/>. Cuocila a un Fornello dello Chef con impasto, uova e linfa d'albero.\n\nRipristina subito il <color is="#ffffff">5%</color> di salute e concede:\n\n• <color is="#ffffff">Rigenerazione Salute III</color>\n• <color is="#ffffff">Piedi Veloci</color>\n• <color is="#ffffff">Caldo Dentro</color>\n• <color is="#ffffff">Bonus Lista dei Buoni</color>\n\nDurata: <color is="#ffffff">10:00</color>
+effect.christmas_food_speed.name = Piedi Veloci
+effect.christmas_food_warmth.name = Caldo Dentro
+effect.christmas_food_regen.name = Rigenerazione Salute III
+effect.christmas_food_favor.name = Bonus Lista dei Buoni
+Christmas_Present.name = Regalo di Natale
+Christmas_Present.description = Un regalino incartato di rosso, con un fiocco sopra. I Ladri di Regali li lasciano cadere, ed Elsie la Tessitrice li vende nel suo negozio di Natale. Tienilo in mano e clicca con il tasto destro per aprirlo, e tieni quello che c'è dentro.\n\nOppure regalalo: tienilo in mano, guarda un amico, Babbo Natale o uno dei suoi aiutanti, e clicca con il tasto sinistro. Un amico riceve un regalo migliore del tuo, e Babbo Natale ti vuole un po' più bene.
+Christmas_Snowball.name = Palla di Neve
+Christmas_Snowball.description = Una fredda sorpresa per un amico. Lanciala, e chi colpisce rallenta per un attimo. Non fa mai male. Le distribuisce Bram il Pastore.
+Christmas_Elf_Suit.name = Costume da Elfo
+Christmas_Elf_Suit.description = Un fagotto di vestiti da elfo verdi, della tua taglia. Clicca con il tasto destro per indossarlo e sembrare uno degli elfi di Babbo Natale per <color is="#ffffff">30:00</color>. Scrivi /zigcostume off per toglierlo prima. Elsie la Tessitrice te ne dà uno se la aiuti.
+Christmas_Santa_Suit.name = Costume da Babbo Natale
+Christmas_Santa_Suit.description = Un fagotto di vestiti rossi con il bordo di pelliccia bianca, della tua taglia. Clicca con il tasto destro per indossarlo e sembrare Babbo Natale in persona per <color is="#ffffff">30:00</color>. Scrivi /zigcostume off per toglierlo prima. Elsie la Tessitrice lo vende nel suo negozio di Natale.
+Christmas_Wand.name = Bacchetta di Natale
+Christmas_Wand.description = Puntala contro un amico. Un tasto lo trasforma in uno degli elfi di Babbo Natale, l'altro in una renna, e può togliersi il costume quando vuole. Elsie la Tessitrice la vende nel suo negozio di Natale quando sei In Lista con Babbo Natale.
+Christmas_Yeti_Bait.name = Esca per Yeti
+Christmas_Yeti_Bait.description = Un pesce a cui nessuno Yeti sa dire di no. <b>Bram il Pastore</b> nel Tempio Dimenticato ne prende uno per portare te e il tuo gruppo nella <b>Grotta dello Yeti</b> finché dura il Natale.\n\nBram la vende nel suo negozio di Natale dopo che hai portato le carote alle sue renne.
+Christmas_Yeti_Fur_Hood.name = Cappuccio di Pelo di Yeti
+Christmas_Yeti_Fur_Hood.description = Fitto pelo bianco preso dalla schiena dello Yeti in persona. Subisci il <color is="#ffffff">15%</color> di danni da ghiaccio in meno mentre lo indossi. Ogni tanto lo Yeti ne lascia uno la prima volta che lo batti ogni giorno.
+Christmas_Yeti_Fur_Coat.name = Cappotto di Pelo di Yeti
+Christmas_Yeti_Fur_Coat.description = Un pesante cappotto del pelo bianco dello Yeti. Subisci il <color is="#ffffff">20%</color> di danni da ghiaccio in meno mentre lo indossi. Ogni tanto lo Yeti ne lascia uno la prima volta che lo batti ogni giorno.
+Christmas_Ornament.name = Pallina di Natale
+Christmas_Ornament.description = Una pallina di vetro per l'albero. Babbo Natale ne dà una a chiunque lo aiuti a riempire la slitta alla Vigilia di Natale, e ogni Natale ha la sua. Appendila dove vuoi.
+Christmas_Tomas_Loaf.name = Pane di Natale di Tomas
+Christmas_Tomas_Loaf.description = Il pane dolce di Tomas il Mugnaio. Ripristina subito il <color is="#ffffff">5%</color> di salute e concede:\n\n• <color is="#ffffff">Piedi Veloci</color>: ti muovi del <color is="#ffffff">15%</color> più in fretta\n• <color is="#ffffff">Caldo Dentro</color>: <color is="#ffffff">40%</color> di danni da ghiaccio in meno\n\nDurata: <color is="#ffffff">10:00</color>\n\nCuocilo a un Fornello dello Chef dopo aver imparato la ricetta.
+Christmas_Recipe_Tomas_Loaf.name = Ricetta: Pane di Natale di Tomas
+Christmas_Recipe_Tomas_Loaf.description = Insegna la ricetta di <item is="Christmas_Tomas_Loaf"/>. Cuocilo a un Fornello dello Chef con impasto e linfa d'albero, <color is="#ffffff">2</color> alla volta.\n\nRipristina subito il <color is="#ffffff">5%</color> di salute e concede:\n\n• <color is="#ffffff">Piedi Veloci</color>\n• <color is="#ffffff">Caldo Dentro</color>\n\nDurata: <color is="#ffffff">10:00</color>
+Christmas_Reindeer_Suit.name = Costume da Renna
+Christmas_Reindeer_Suit.description = Un fagotto di vestiti da renna, con corna e naso rosso inclusi, della tua taglia. Clicca con il tasto destro per indossarlo e sembrare una delle renne di Babbo Natale per <color is="#ffffff">30:00</color>. Scrivi /zigcostume off per toglierlo prima. Elsie la Tessitrice lo vende nel suo negozio di Natale. Chiedile come ottenerlo.
