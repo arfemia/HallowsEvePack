@@ -246,6 +246,14 @@
       "Value": 5,
       "Description": "The range at which the NPC can identify an attacker."
     },
+    "HitInterruptEnabled": {
+      "Value": true,
+      "Description": "Whether hits can interrupt this NPC's melee attacks."
+    },
+    "FlinchAnimation": {
+      "Value": "HurtHeavy",
+      "Description": "The flinch animation from this NPC's model."
+    },
     "MaxSpeed": {
       "Value": 4,
       "Description": "The maximum walking speed of the NPC."
@@ -455,6 +463,18 @@
     }
   },
   "Instructions": [
+    {
+      "Enabled": { "Compute": "HitInterruptEnabled" },
+      "Continue": true,
+      "Instructions": [
+        {
+          "Reference": "Component_Instruction_Hit_Interrupt",
+          "Modify": {
+            "FlinchAnimation": { "Compute": "FlinchAnimation" }
+          }
+        }
+      ]
+    },
     {
       "$Comment": "This is separate so it can run all the time regardless of the rest of the script",
       "Continue": true,
@@ -1809,6 +1829,17 @@
                       "State": "Panic"
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "Enabled": { "Compute": "HitInterruptEnabled" },
+              "Sensor": {
+                "Reference": "Component_Sensor_Hit_Interrupted"
+              },
+              "Actions": [
+                {
+                  "Type": "Nothing"
                 }
               ]
             },

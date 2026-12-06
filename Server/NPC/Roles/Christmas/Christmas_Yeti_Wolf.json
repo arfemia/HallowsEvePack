@@ -68,7 +68,9 @@
             },
             "DamageEffects": {
               "Knockback": {
-                "Force": 1
+                "Type": "Radial",
+                "Force": 1,
+                "Angle": 180
               }
             }
           }
