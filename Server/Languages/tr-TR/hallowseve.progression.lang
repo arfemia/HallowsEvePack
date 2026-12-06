@@ -17,6 +17,7 @@ quest.hallows_eve_old_jack_1.flavor = Fenerlerimi Kutsanmış Bal Kabaklarından
 quest.hallows_eve_old_jack_2.title = Fener İşi
 quest.hallows_eve_old_jack_2.flavor = Barutla doldurulmuş bir bal kabağı ölüleri her fenerden iyi geri tutar. Birkaç Fener Bombası at, sonra nasıl yandıklarını anlat bana.
 quest.hallows_eve_old_jack_3.title = Basamaklarda Gulyabaniler
+quest.hallows_eve_old_jack_3.flavor_where = Fenerlerim gulyabanileri basamaklardan uzak tutuyor ama zar zor. {0}{1} içinde birkaç Oyuk Gulyabani'yi yeniden toprağa gömmeni istiyorum.
 quest.hallows_eve_old_jack_4.title = Ektoplazma Seferi
 quest.hallows_eve_old_jack_4.flavor = Fenerlerimde yanan şey Ektoplazma, bir Kayıp Ruh da serbest kalınca biraz geride bırakır. Birkaçını serbest bırak, onu bana getir.
 quest.hallows_eve_old_jack_5.title = Lanetli Taş
@@ -83,7 +84,9 @@ objective.hallows_eve.squash_fiends = {0} Kabak Cinini ez
 board.hallows_eve_daily.title = Yaşlı Jack'in Panosu
 board.hallows_eve_daily.desc = Karanlık için çalış, gün ışığı için çalış. Müdavimlerim biraz daha fazla alır. Toparlanmadan önce ücretini al. Beni kaçırırsan, kazandıkların yine Görev Kitabında bekler.
 quest.hallows_eve_board_souls.title = Ruh Taraması
+quest.hallows_eve_board_souls.flavor_where = {0}{1} içinde ruhlar kaynıyor. Sabaha kadar epey birini özgür bırak.
 quest.hallows_eve_board_ghouls.title = Gulyabani Temizliği
+quest.hallows_eve_board_ghouls.flavor_where = Mezarlar {0}{1} içinde hareketli. Oyuk Gulyabanileri geldikleri yere geri gönder, hem de nazik olmadan.
 quest.hallows_eve_board_bombs.title = Fener Yaylım Ateşi
 quest.hallows_eve_board_bombs.flavor = Benim için bir yığın Fener Bombası tüket. Neye attığın pek umurumda değil, yeter ki tapınak olmasın.
 quest.hallows_eve_board_geodes.title = Derin Jeotlar
@@ -91,6 +94,7 @@ quest.hallows_eve_board_geodes.flavor = Lanetli Jeotlar yine taştan çıkıyor,
 quest.hallows_eve_board_harvest_moon.title = Hasat Ayı Avı
 quest.hallows_eve_board_harvest_moon.flavor = Hasat Ayı doğdu, Jack İskeletleri de sürü sürü ortalıkta. Ay batmadan epeycesini yere ser.
 quest.hallows_eve_board_wraiths.title = Maden Ocağı Hortlakları
+quest.hallows_eve_board_wraiths.flavor_where = Orak taşıyan bir şey {0}{1} içinde, meşalelerin ulaşmadığı diplerde dolaşıyor. Birkaçını benim için indir.
 quest.hallows_eve_board_ectoplasm.title = Fener Yakıtı
 quest.hallows_eve_board_ectoplasm.flavor = Fenerlerimin Ektoplazması azalıyor. Kayıp Ruhlar serbest kalınca onu geride bırakır, o yüzden bana bolca getir.
 quest.hallows_eve_board_pumpkins.title = Soğuk Kabaklar
@@ -98,7 +102,9 @@ quest.hallows_eve_board_pumpkins.flavor = Fenerler, tek başıma bulabildiğimde
 quest.hallows_eve_board_carving.title = Tezgahta Oyma
 quest.hallows_eve_board_carving.flavor = Her kapı eşiği bir fener ister, ben de ancak bu kadar hızlı oyabilirim. Oyma Tezgahında birkaç Jack Feneri oy, her biri için bir kabak ve azıcık odun kömürü.
 quest.hallows_eve_board_skeletons.title = Takırdayan Kemikler
+quest.hallows_eve_board_skeletons.flavor_where = Yüzümü takan iskeletler yine {0}{1} içinde, meşalelerin ulaşmadığı her yerde şıkırdıyor. Epey birini benim için yere ser.
 quest.hallows_eve_board_fiends.title = Tarlayı Ayıklamak
+quest.hallows_eve_board_fiends.flavor_where = Kabak Cinleri {0}{1} içinde sürünüyor. Kök salmadan önce epey birini benim için ez.
 
 # ---- Old Jack's errands board ----
 board.hallows_eve_errands.title = Yaşlı Jack'in Ayak İşleri
@@ -109,6 +115,7 @@ quest.hallows_eve_errand_souls.flavor = Ben son baktığımdan beri birkaç Kay�
 quest.hallows_eve_errand_ghouls.title = Mezar Nöbeti
 quest.hallows_eve_errand_ghouls.flavor = Birkaç Oyuk Gulyabani yine mezarları eşeliyor. Başlarını alıp gitmeden onları yerlerine geri yatır.
 quest.hallows_eve_errand_skeletons.title = Başıboş Kemikler
+quest.hallows_eve_errand_skeletons.flavor_where = Dün gece birkaç Jack İskeleti başıboş kaldı. {0}{1} içinde karşına çıktıklarında yere ser.
 quest.hallows_eve_errand_ectoplasm.title = Titreyen Fener
 quest.hallows_eve_errand_ectoplasm.flavor = Fenerlerimden biri titreyip sönmek üzere. Azıcık Ektoplazma onu geceden çıkarır.
 quest.hallows_eve_errand_bombs.title = Bomba Talimi
@@ -118,6 +125,7 @@ quest.hallows_eve_errand_geodes.flavor = Dışarıdayken birkaç Lanetli Jeot k�
 quest.hallows_eve_errand_pumpkins.title = Yedek Kabaklar
 quest.hallows_eve_errand_pumpkins.flavor = Basamaktaki bir fener çürüyüp çökmüş. Yoldan geçerken bana birkaç Kutsanmış Bal Kabağı getir.
 quest.hallows_eve_errand_fiends.title = Kötü Tohumlar
+quest.hallows_eve_errand_fiends.flavor_where = {0}{1} içinde birkaç Kabak Cini filizlendi. Dışarıdayken karşına çıkarsa ez.
 
 # ---- Yaşlı Jack'in dükkanı ----
 shop.hallows_eve_old_jack.title = Yaşlı Jack'in Dükkanı
@@ -178,6 +186,7 @@ dialogue.hallows_eve_old_jack.patch_ready.text = <b>Kutsanmış Bal Kabakları</
 dialogue.hallows_eve_old_jack.patch_ready.opt.turnin = İşte bal kabakları.
 dialogue.hallows_eve_old_jack.lantern_work_offer.text = <b>Fener Bombası</b> dediğin, barutla doldurulmuş, fitili kısa bir bal kabağıdır. Yak ve fırlat. Sonra geri çekil.\nHak eden bir şeye birkaç tane fırlat, sonra gel, nasıl gittiklerini anlat.
 dialogue.hallows_eve_old_jack.lantern_work_offer.opt.accept = Birkaç tane fırlatırım.
+dialogue.hallows_eve_old_jack.ghouls_offer.text_where = <b>Oyuk Gulyabaniler</b> <b>{0}</b>{1} içinde sürünerek çıkıyor ve aç çıkıyorlar.\nTapınağın basamaklarını bulmadan birkaçını yeniden toprağa gömmeni istiyorum.
 dialogue.hallows_eve_old_jack.ghouls_offer.opt.accept = Gulyabanileri ben hallederim.
 dialogue.hallows_eve_old_jack.souls_offer.text = Zavallı şeyler şu <b>Kayıp Ruhlar</b>. Biri onları salıverene kadar ortalıkta süzülürler.\nBirkaçını serbest bırak, geride bıraktıkları <b>Ektoplazma'yı</b> bana getir. Fenerlerim onu içer.
 dialogue.hallows_eve_old_jack.souls_offer.opt.accept = Onları serbest bırakırım.
@@ -226,11 +235,13 @@ dialogue.hallows_eve_trick_or_treat.opt.knock = Şeker mi, şaka mı?
 
 # ---- Mezar Bekçisi, Süvari'nin mezarlığının kapısında ----
 dialogue.hallows_eve_gravekeeper.menu.text = Süvari'nin <color is="#ffd97a">mezarlığı</color> arkamda, bu gece de onda dolaşıyor. O dolaşırken orada hiçbir şey dinlenmez.\nKapı yalnızca orada bir <b>Mezar Mumu</b> yaktığımda açılır, açıldığında da bütün partin seninle içeri girebilir. Yaşlı Jack seni Müdavim saydığında onları dükkanında satar. Bir <b>Ebedi Mum</b> da onu açar, onu da geri veririm. Söyle, seni içeri alayım. Arkadaşlarını getir.
+dialogue.hallows_eve_gravekeeper.restless.text = Ay dolunay ve ölüler onun altında dinlenmez. Arkamdaki <color is="#ffd97a">mezarlık</color>, bitmeyen dalgalarla onlarla doluyor, her dalga ötekinden beter, her beşinci dalgada da <b>Boşluğa Kapılmış Süvari</b> içinden geçiyor.\nKapıda beş <b>kemik parçası</b> yak, partini içeri alırım. Bir <b>Ebedi Mum</b> da kapıyı açar, onu sana geri veririm. Dalgalar arasında çık ya da hepiniz düşene dek kal: ikisinde de kazandığını elinde tutarsın. Dışarıda, ay doğduğu sürece karşına çıkan her <b>iskeleti</b> ya da <b>zombiyi</b> indir, Kutsanmışlar bunu fark eder.
 dialogue.hallows_eve_gravekeeper.who.text = Bu mezarlığı, içindeki ölüler dinlensin diye bekliyorum. Ben <b>Kutsanmışlardan</b> biriyim, dinlenmeyeni yere sermek bizim işimiz.\nÖlüler dolunayda kıpırdar, Cadılar Bayramı'nda ise neredeyse hiç uyumaz. <b>Başsız Süvari</b> hiç dinlenmez, bu yüzden birinin onu yere sermeye devam etmesi gerek.
 dialogue.hallows_eve_gravekeeper.hard_open.text = Onu attan düşürdün. O bunu unutmadı.\nGeri gelen herkes için artık bir <b>zor sürüş</b> var. Orada daha sert vurur, orada düşürdüğünü başka hiçbir yerde düşürmez. O kapı için bir <b>Yanan Mezar Mumu</b> yakarım, Yaşlı Jack da seni Güvenilir saydığında onları satar.
 dialogue.hallows_eve_gravekeeper.ember.text = Jack seni <b>Süvari'nin Közü</b> için gönderdi. Onu yalnızca <b>zor sürüşte</b> taşır, o kapı için de bir <b>Yanan Mezar Mumu</b> yakarım. Jack seni Güvenilir saydığında onları satar.\nO düştüğünde köz, düştüğü yerdeki sandıkta, Jack'in onun peşine gönderdiği her biriniz için bekler. Başka kimse onu bulamaz. Sandığı kaçırırsan menündeki Alınacaklar sekmesinde bekler.
 dialogue.hallows_eve_gravekeeper.opt.enter = Beni içeri al. (1 Mezar Mumu)
 dialogue.hallows_eve_gravekeeper.opt.enter_hard = Beni zor sürüşe al. (1 Yanan Mezar Mumu)
+dialogue.hallows_eve_gravekeeper.opt.enter_restless = Huzursuz ölüleri dinlendir. (5 Kemik Parçası)
 dialogue.hallows_eve_gravekeeper.opt.who = Sen kimsin?
 dialogue.hallows_eve_gravekeeper.opt.back = Başka bir şey.
 dialogue.hallows_eve_gravekeeper.opt.farewell = İyi geceler.
@@ -330,6 +341,8 @@ factor.hallows_eve_hallowed.honored = Kutsanmışlar nezdinde Saygın rütbesi
 factor.hallows_eve_hallowed.revered = Kutsanmışlar nezdinde Muhterem rütbesi
 factor.hallows_eve_hallowed.exalted = Kutsanmışlar nezdinde Yüce rütbesi
 reputation.hallows_eve_hallowed.earn.kills = Geceleri sürünüp çıkan yaratıkları yere ser.
+reputation.hallows_eve_hallowed.earn.full_moon = Cadılar Bayramı dışında, dolunayda iskeletleri ve zombileri indir.
+reputation.hallows_eve_hallowed.earn.restless_graveyard = Cadılar Bayramı dışında dolunayda, Mezar Bekçisi'nin Huzursuz Mezarlığı'nda bitirdiğin her dalga onların teveccühünü kazandırır; o günkü sonraki seferlerde yarısı kadar.
 reputation.hallows_eve_hallowed.earn.jack = Yaşlı Jack'in günlük işleri ve pano sözleşmeleri de sayılır.
 reputation.hallows_eve_hallowed.earn.treats = Konuştuğun herkese, her birine günde bir kez, şeker mi şaka mı diye sor.
 reputation.hallows_eve_hallowed.earn.horseman = Başsız Süvari'nin mezarlığını iki sürüşte de temizle, sandığı sana onların teveccühünü verir; aynı günün sonraki temizlemelerinde yarısını verir. Her günün ilk zor zaferi, onun Boss Zaferi ödülüyle daha çok kazandırır.

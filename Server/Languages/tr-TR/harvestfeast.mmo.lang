@@ -13,6 +13,7 @@ quest.mmo_harvest_feast_daily_harvesting.flavor = Tarlalarda bir çift elin topl
 quest.mmo_harvest_feast_daily_crafting.title = Üretim İşi
 quest.mmo_harvest_feast_daily_crafting.flavor = Tezgahlar bu hafta hiç soğumuyor. Bugünü bir şeyler yapmakla geçir; hangi tezgah olsa olur.
 quest.mmo_harvest_feast_daily_archery.title = Okçuluk İşi
+quest.mmo_harvest_feast_daily_archery.flavor_where = Hindiler bir ayak sesine ürker. {0} içinde yayla avlan, kızartma sana teşekkür eder.
 quest.mmo_harvest_feast_daily_woodcutting.title = Odunculuk İşi
 quest.mmo_harvest_feast_daily_woodcutting.flavor = Fırınlar bütün hafta odun yer. Birkaç ağaç devir, ateşler sönmesin.
 

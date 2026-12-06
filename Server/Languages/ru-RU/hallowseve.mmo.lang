@@ -1,6 +1,7 @@
 board.grade.hallows_eve_skill = Работа для навыков
 boostrule.mmo_hallows_eve_harvest_moon.title = Урожайная луна
-gearset.mmo_hallows_eve_hallowed.tier_full = Плюс чуть больше удачи, и Артиллерия бьёт сильнее.
+gearset.mmo_hallows_eve_hallowed.tier_full = Плюс чуть больше удачи.
+gearset.mmo_hallows_eve_hallowed.tier_artillery = Ваши удары сильнее, пока вы держите бомбу или ружьё.
 quest.mmo_hallows_eve_daily_artillery.title = Фонарные учения
 quest.mmo_hallows_eve_daily_artillery.flavor = Твёрдая рука для бросков в это время года не помешает. Потренируйтесь.
 quest.mmo_hallows_eve_daily_harvesting.title = Ночная жатва

@@ -13,6 +13,7 @@ quest.mmo_harvest_feast_daily_harvesting.flavor = Több terem odakint a földeke
 quest.mmo_harvest_feast_daily_crafting.title = Craftolási Munka
 quest.mmo_harvest_feast_daily_crafting.flavor = A munkapadok ezen a héten nem hűlnek ki. Töltsd a mai napot készítéssel; bármelyik munkapad megteszi.
 quest.mmo_harvest_feast_daily_archery.title = Íjászati Munka
+quest.mmo_harvest_feast_daily_archery.flavor_where = A pulykák egy lépésre is megijednek. Vadássz íjjal itt: {0}, és a sült meghálálja.
 quest.mmo_harvest_feast_daily_woodcutting.title = Favágási Munka
 quest.mmo_harvest_feast_daily_woodcutting.flavor = A sütők egész héten falják a fát. Vágj ki néhány fát, és tartsd égve a tüzet.
 

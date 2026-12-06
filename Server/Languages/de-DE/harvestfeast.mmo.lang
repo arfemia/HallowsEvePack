@@ -13,6 +13,7 @@ quest.mmo_harvest_feast_daily_harvesting.flavor = Draußen auf den Feldern liegt
 quest.mmo_harvest_feast_daily_crafting.title = Handwerksarbeit
 quest.mmo_harvest_feast_daily_crafting.flavor = Die Werkbänke kühlen diese Woche nie ab. Verbring den Tag mit dem Herstellen von Dingen; jede Werkbank tut es.
 quest.mmo_harvest_feast_daily_archery.title = Bogenarbeit
+quest.mmo_harvest_feast_daily_archery.flavor_where = Truthähne schrecken bei jedem Schritt auf. Jage mit einem Bogen in {0}, und der Braten wird es dir danken.
 quest.mmo_harvest_feast_daily_woodcutting.title = Holzfällerarbeit
 quest.mmo_harvest_feast_daily_woodcutting.flavor = Die Öfen fressen die ganze Woche Holz. Fäll ein paar Bäume und halte die Feuer am Brennen.
 

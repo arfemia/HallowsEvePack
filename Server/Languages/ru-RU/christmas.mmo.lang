@@ -42,6 +42,7 @@ quest.christmas_errand_wool.flavor = Мне нужна шерсть для ро�
 quest.christmas_errand_logs.title = Поручение: брёвна
 quest.christmas_errand_logs.flavor = Руби брёвна с любых деревьев. Оленьему сараю сегодня нужен огонь.
 quest.christmas_errand_wolves.title = Поручение: волки
+quest.christmas_errand_wolves.flavor_where = Волки всё нюхают вокруг моего стада. Выследи нескольких в {0}.
 
 # ---- Steps ----
 objective.christmas.bring_tomas_wheat = Принесите Томасу пшеницы: {0}

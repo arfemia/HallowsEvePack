@@ -13,6 +13,7 @@ quest.mmo_harvest_feast_daily_harvesting.flavor = В полях больше, ч
 quest.mmo_harvest_feast_daily_crafting.title = Заказ на ремесло
 quest.mmo_harvest_feast_daily_crafting.flavor = Верстаки на этой неделе не остывают. Проведите сегодня за работой, подойдёт любой верстак.
 quest.mmo_harvest_feast_daily_archery.title = Заказ на стрельбу из лука
+quest.mmo_harvest_feast_daily_archery.flavor_where = Индюки пугаются шагов. Охоться с луком в {0}, и жаркое скажет тебе спасибо.
 quest.mmo_harvest_feast_daily_woodcutting.title = Заказ на рубку дров
 quest.mmo_harvest_feast_daily_woodcutting.flavor = Печи всю неделю глотают дрова. Свалите несколько деревьев и не дайте огню погаснуть.
 
