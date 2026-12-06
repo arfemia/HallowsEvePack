@@ -4,6 +4,7 @@
   "Reference": "Hallows_Eve_Template_Horsemans_Steed",
   "Modify": {
     "Appearance": "Hallows_Eve_Horsemans_Steed",
+    "FlinchAnimation": "Hurt",
     "AttitudeGroup": "PreyBig",
     "FlockArray": [],
     "AttractiveItemSet": [

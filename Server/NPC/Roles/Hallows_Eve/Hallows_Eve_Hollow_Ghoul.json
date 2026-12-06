@@ -4,6 +4,7 @@
   "Reference": "Template_Predator",
   "Modify": {
     "Appearance": "Hallows_Eve_Hollow_Ghoul",
+    "FlinchAnimation": "Hurt",
     "WanderRadius": 6,
     "ViewRange": 12,
     "HearingRange": 8,

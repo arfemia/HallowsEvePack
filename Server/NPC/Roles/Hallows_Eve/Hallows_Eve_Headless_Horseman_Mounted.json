@@ -40,6 +40,7 @@
   "Modify": {
     "DeathParticles": { "Compute": "DeathParticles" },
     "Appearance": { "Compute": "Appearance" },
+    "FlinchAnimation": "Hurt",
     "DropList": "Empty",
     "MaxHealth": { "Compute": "MaxHealth" },
     "IsMemory": false,

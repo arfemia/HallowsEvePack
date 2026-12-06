@@ -27,6 +27,7 @@
     "WakingPeriod": [0, 24],
     "DropList": "Hallows_Eve_Drop_Pumpkin_Fiend",
     "Appearance": "Hallows_Eve_Pumpkin_Fiend",
+    "FlinchAnimation": "Hurt",
     "Weapons": ["Weapon_Spear_Leaf"],
     "FlockArray": { "Compute": "FlockArray" },
     "FollowPatrolPath": false,
