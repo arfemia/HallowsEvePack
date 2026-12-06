@@ -4,6 +4,7 @@
   "Reference": "Template_Trork_Melee",
   "Modify": {
     "Appearance": "Trork_Christmas",
+    "FlinchAnimation": "Hurt",
     "DropList": "Christmas_Drop_Present_Thief",
     "Weapons": [],
     "MaxHealth": 42,

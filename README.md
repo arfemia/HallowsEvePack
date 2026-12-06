@@ -4,7 +4,7 @@ A standalone Hytale content pack of yearly events: Hallow's Eve from October 1 t
 
 ## Requirements
 
-- Hytale's Update 7
+- Hytale's Update 8 (0.8.x); the pack won't load on Update 7
 - Ziggfreed's CommonLib (ZiggfreedCommon) 3.0.0 or newer
 - RPG Stations 1.2.0 or newer, which runs the Carving Bench
 - MMO Skill Tree 2.0.0 or newer, optional

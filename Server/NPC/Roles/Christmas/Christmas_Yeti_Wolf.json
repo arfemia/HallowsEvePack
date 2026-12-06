@@ -4,6 +4,7 @@
   "Reference": "Template_Predator",
   "Modify": {
     "Appearance": "Wolf_White",
+    "FlinchAnimation": "Hurt",
     "FlockArray": [ "Christmas_Yeti_Wolf" ],
     "AttitudeGroup": "PredatorsBig",
     "DropList": "Empty",
