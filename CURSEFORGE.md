@@ -96,7 +96,7 @@ Install MMO Skill Tree 2.0 and every season trains your skills. Old Jack's quest
 
 Add the [MMO Skill Bounty Pack](https://www.curseforge.com/hytale/mods/mmo-skill-tree-bounty-board-pack-rich-customizable) and its Daily board posts a haunt contract each day of Hallow's Eve.
 
-Add [MMO Mob Scaling](https://www.curseforge.com/hytale/mods/mmo-mob-scaling) and the creatures in his graveyard roll rarer for a stronger group, while the Horseman fights as the pack made him. [TO CONFIRM]
+Add [MMO Mob Scaling](https://www.curseforge.com/hytale/mods/mmo-mob-scaling) and the creatures in his graveyard roll rarer for a stronger group, while the Horseman fights as the pack made him.
 
 ## With Alec's Tamework
 
