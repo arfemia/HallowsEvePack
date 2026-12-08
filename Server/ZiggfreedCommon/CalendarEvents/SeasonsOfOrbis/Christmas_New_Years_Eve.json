@@ -1,6 +1,6 @@
 {
   "$Comment": [
-    "New Year's Eve, December 31st (both ends that one day, counted in UTC), inside Christmas. The file name",
+    "New Year's Eve, December 31st to January 10th, Christmas's last day (counted in UTC), inside Christmas. The file name",
     "is the event id. It exists so content can wait for the day itself: MMO Skill Tree's boost rule",
     "MMOSkillTree/BoostRules/SeasonsOfOrbis/Mmo_Christmas_New_Years_Eve.json reads it beside Christmas, so",
     "the boost runs only while both are live. It has no Herald, so it comes and goes without a banner.",
@@ -10,7 +10,7 @@
     "the boost out, since the boost reads Christmas as well. /zigcalendar status Christmas_New_Years_Eve shows",
     "what the server reads."
   ],
-  "Window": { "Start": "12-31", "End": "12-31" },
+  "Window": { "Start": "12-31", "End": "01-10" },
   "FirstYear": 2026,
   "Presentation": {
     "TitleKey": "calendar.christmas_new_years_eve.name",

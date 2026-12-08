@@ -9,8 +9,8 @@
     "(Mmo_Christmas_Trades.json) included.",
     "",
     "Skills all is every skill. Multiplier 1.25 is a quarter more. ziggfreedcommon:calendar_live reads 1 only",
-    "while that calendar event runs, so this rule needs both Christmas and its one-day event",
-    "Christmas_New_Years_Eve (December 31st) running. Text.TitleKey names it on the boosts pages; its words",
+    "while that calendar event runs, so this rule needs both Christmas and its event",
+    "Christmas_New_Years_Eve (from December 31st to January 10th) running. Text.TitleKey names it on the boosts pages; its words",
     "are in christmas.mmo.lang. To change or switch it off, ship a file with this same name in a pack of your",
     "own that loads after this one."
   ],
