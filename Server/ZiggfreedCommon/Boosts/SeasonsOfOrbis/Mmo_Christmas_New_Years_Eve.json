@@ -10,8 +10,8 @@
     "",
     "Tracks.Categories names every skill category, so every skill gains and no reputation does. Percent is",
     "how much more XP they earn: 25 is a quarter more. ziggfreedcommon:calendar_live reads 1 only while that",
-    "calendar event runs, so this boost needs both Christmas and its one-day event Christmas_New_Years_Eve",
-    "(December 31st) running. Text.TitleKey names it on the Boosts page; its words are in christmas.mmo.lang.",
+    "calendar event runs, so this boost needs both Christmas and its event Christmas_New_Years_Eve",
+    "(from December 31st to January 10th) running. Text.TitleKey names it on the Boosts page; its words are in christmas.mmo.lang.",
     "To change or switch it off, write this id in mods/ziggfreedcommon/boosts.json",
     "({ \"Mmo_Christmas_New_Years_Eve\": { \"Enabled\": false } })."
   ],
