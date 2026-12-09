@@ -22,7 +22,7 @@ dialogue.christmas_sleigh_line.opt.enter = Bring mich zum Diebeslager. (kostet e
 # ---- The Thieves' Camp ----
 dungeon.christmas_thieves_camp.name = Das Diebeslager
 dungeon.christmas_thieves_camp.description = Das Lager des Geschenkdieb-Chefs draußen im Schnee, wohin er den Schlitten des Weihnachtsmanns mit den Geschenken noch hinten drauf gebracht hat. Nimm Freunde mit und zieh dich warm an.
-dungeon.christmas_thieves_camp.goal = Besiege seine Eisenrentiere, dann stürzt der Geschenkdieb-Chef im Schlitten des Weihnachtsmanns herab. Tritt von den Ringen unter deinen Füßen weg, bevor seine Schüsse landen, und wenn sich das Geschenk hinten öffnet, geh unter den Schlitten oder hinter einen Geschenkestapel.
+dungeon.christmas_thieves_camp.goal = Besiege seine Eisenrentiere, dann stürzt der Geschenkdieb-Chef im Schlitten des Weihnachtsmanns herab. Tritt von den Ringen unter deinen Füßen weg, bevor seine Schüsse landen, und wenn der Schlitten über der Mitte des Lagers schwebt und sein Geschenk öffnet, geh unter den Schlitten oder hinter einen Geschenkestapel.
 dungeon.christmas_thieves_camp.cost_hint = Bram verkauft Schlittenglocken in seinem Laden, sobald du dem Weihnachtsmann an Heiligabend geholfen hast.
 dungeon.christmas_thieves_camp.confirm = Die Glocke läuten
 dungeon.christmas_thieves_camp.chest = Deine Belohnung wartet in der Truhe, wo er gefallen ist.
@@ -30,12 +30,12 @@ dungeon.christmas_thieves_camp.chest = Deine Belohnung wartet in der Truhe, wo e
 # ---- The Thief Chief's fight ----
 notify.christmas_sleigh_engaged = Der Geschenkdieb-Chef stürzt im Schlitten des Weihnachtsmanns herab!
 notify.christmas_sleigh_engaged.sub = Bring ihn zu Fall, dann bekommt der Weihnachtsmann seinen Schlitten zurück.
-notify.christmas_sleigh_gun = Das Geschenk auf dem Schlitten ist eine Kanone! Wenn es sich öffnet, geh unter den Schlitten oder hinter einen Geschenkestapel.
+notify.christmas_sleigh_gun = Das Geschenk auf dem Schlitten ist eine Kanone! Wenn der Schlitten über dem Lager schwebt und sich öffnet, geh unter den Schlitten oder hinter einen Geschenkestapel.
 notify.christmas_sleigh_crashed = Der Schlitten stürzt ab! Erledige den Geschenkdieb-Chef zu Fuß.
 notify.christmas_sleigh_defeated = Der Geschenkdieb-Chef verschwindet im Schnee. Der Schlitten des Weihnachtsmanns ist gerettet!
 notify.christmas_sleigh_defeated.sub = Dein Anteil: {0}%, in {1, number} Sekunden.
 notify.christmas_sleigh_wiped = Der Geschenkdieb-Chef behält den Schlitten, vorerst.
-notify.christmas_sleigh_wiped.sub = Tritt von den Ringen weg, bevor seine Schüsse landen, und wenn sich das Geschenk öffnet, geh unter den Schlitten oder hinter einen Geschenkestapel.
+notify.christmas_sleigh_wiped.sub = Tritt von den Ringen weg, bevor seine Schüsse landen, und wenn der Schlitten über dem Lager schwebt und sich öffnet, geh unter den Schlitten oder hinter einen Geschenkestapel.
 claim.christmas_sleigh_chase = Der Geschenkdieb-Chef: Bosskill
 
 # ---- Bram's bells and Santa's toy ----
@@ -57,5 +57,5 @@ almanac.christmas.sleigh.title = Der gestohlene Schlitten
 almanac.christmas.sleigh.line = Der Geschenkdieb-Chef ist nach Heiligabend mit dem Schlitten des Weihnachtsmanns abgehauen. Der Weihnachtsmann gibt dir eine Schlittenglocke und schickt dich und deine Freunde zum Diebeslager, um ihn zurückzuholen.
 almanac.christmas.source.sleigh_bell = Der Weihnachtsmann gibt dir eine, wenn er dich bittet, seinen Schlitten zurückzuholen, und Bram verkauft sie, sobald du dem Weihnachtsmann an Heiligabend geholfen hast. Läute eine beim Weihnachtsmann, um zum Diebeslager zu gehen.
 almanac.christmas.source.sleigh_gear = Der Geschenkdieb-Chef lässt manchmal ein Paar zurück, wenn du ihn zum ersten Mal am Tag besiegst.
-almanac.christmas.source.toy_sleigh = Im Laden des Weihnachtsmanns verkauft, sobald du sein Liebling bist, und ganz selten lässt der Geschenkdieb-Chef einen zurück.
+almanac.christmas.source.toy_sleigh = Im Laden des Weihnachtsmanns verkauft, sobald du Sehr brav bist, und ganz selten lässt der Geschenkdieb-Chef einen zurück.
 almanac.christmas.source.reindeer_figure = Hin und wieder lässt der Geschenkdieb-Chef eine zurück, wenn du ihn zum ersten Mal am Tag besiegst.

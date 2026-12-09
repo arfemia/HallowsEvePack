@@ -22,7 +22,7 @@ dialogue.christmas_sleigh_line.opt.enter = Emmène-moi au Camp des Voleurs. (co�
 # ---- The Thieves' Camp ----
 dungeon.christmas_thieves_camp.name = Camp des Voleurs
 dungeon.christmas_thieves_camp.description = Le camp du Chef des Voleurs, perdu dans la neige, où il a emmené le traîneau du Père Noël avec les cadeaux encore sur le dos. Venez à plusieurs, et couvrez-vous bien.
-dungeon.christmas_thieves_camp.goal = Battez ses Rennes de fer et le Chef des Voleurs fond sur vous dans le traîneau du Père Noël. Quittez les anneaux sous vos pieds avant que ses tirs tombent, et quand le cadeau sur le dos du traîneau s'ouvre, mettez-vous sous le traîneau ou derrière un tas de cadeaux.
+dungeon.christmas_thieves_camp.goal = Battez ses Rennes de fer et le Chef des Voleurs fond sur vous dans le traîneau du Père Noël. Quittez les anneaux sous vos pieds avant que ses tirs tombent, et quand le traîneau survole le milieu du camp et ouvre son cadeau, mettez-vous sous le traîneau ou derrière un tas de cadeaux.
 dungeon.christmas_thieves_camp.cost_hint = Bram vend des Grelots de traîneau dans sa boutique une fois que vous avez aidé le Père Noël pour la Veille de Noël.
 dungeon.christmas_thieves_camp.confirm = Faire sonner le Grelot
 dungeon.christmas_thieves_camp.chest = Votre récompense vous attend dans le coffre, là où il est tombé.
@@ -30,12 +30,12 @@ dungeon.christmas_thieves_camp.chest = Votre récompense vous attend dans le cof
 # ---- The Thief Chief's fight ----
 notify.christmas_sleigh_engaged = Le Chef des Voleurs fond sur vous dans le traîneau du Père Noël !
 notify.christmas_sleigh_engaged.sub = Terrassez-le et le Père Noël retrouve son traîneau.
-notify.christmas_sleigh_gun = Le cadeau sur le traîneau est un canon ! Quand il s'ouvre, mettez-vous sous le traîneau ou derrière un tas de cadeaux.
+notify.christmas_sleigh_gun = Le cadeau sur le traîneau est un canon ! Quand le traîneau survole le camp et s'ouvre, mettez-vous sous le traîneau ou derrière un tas de cadeaux.
 notify.christmas_sleigh_crashed = Le traîneau s'écrase ! Finissez le Chef des Voleurs à pied.
 notify.christmas_sleigh_defeated = Le Chef des Voleurs file dans la neige. Le traîneau du Père Noël est sauf !
 notify.christmas_sleigh_defeated.sub = Votre part : {0} %, en {1, number} secondes.
 notify.christmas_sleigh_wiped = Le Chef des Voleurs garde le traîneau, pour l'instant.
-notify.christmas_sleigh_wiped.sub = Quittez les anneaux avant que ses tirs tombent, et quand le cadeau s'ouvre, mettez-vous sous le traîneau ou derrière un tas de cadeaux.
+notify.christmas_sleigh_wiped.sub = Quittez les anneaux avant que ses tirs tombent, et quand le traîneau survole le camp et s'ouvre, mettez-vous sous le traîneau ou derrière un tas de cadeaux.
 claim.christmas_sleigh_chase = Le Chef des Voleurs : Boss vaincu
 
 # ---- Bram's bells and Santa's toy ----
@@ -57,5 +57,5 @@ almanac.christmas.sleigh.title = Le Traîneau volé
 almanac.christmas.sleigh.line = Le Chef des Voleurs s'est enfui avec le traîneau du Père Noël après la Veille de Noël. Le Père Noël vous donne un Grelot de traîneau et vous envoie, vous et vos amis, au Camp des Voleurs pour le récupérer.
 almanac.christmas.source.sleigh_bell = Le Père Noël vous en donne un quand il vous demande de récupérer son traîneau, et Bram en vend une fois que vous avez aidé le Père Noël pour la Veille de Noël. Faites-en sonner un près du Père Noël pour aller au Camp des Voleurs.
 almanac.christmas.source.sleigh_gear = Le Chef des Voleurs en laisse parfois une paire derrière lui la première fois que vous le battez chaque jour.
-almanac.christmas.source.toy_sleigh = En vente dans la boutique du Père Noël une fois que vous êtes Chouchou du Père Noël, et de temps en temps, le Chef des Voleurs en laisse un derrière lui.
+almanac.christmas.source.toy_sleigh = En vente dans la boutique du Père Noël une fois que vous êtes Très gentil, et de temps en temps, le Chef des Voleurs en laisse un derrière lui.
 almanac.christmas.source.reindeer_figure = De temps en temps, le Chef des Voleurs en laisse une derrière lui la première fois que vous le battez chaque jour.

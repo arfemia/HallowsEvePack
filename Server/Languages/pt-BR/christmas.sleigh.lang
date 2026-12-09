@@ -22,7 +22,7 @@ dialogue.christmas_sleigh_line.opt.enter = Leve-me ao Acampamento dos Ladrões. 
 # ---- The Thieves' Camp ----
 dungeon.christmas_thieves_camp.name = O Acampamento dos Ladrões
 dungeon.christmas_thieves_camp.description = O acampamento do Chefe dos Ladrões no meio da neve, onde ele levou o trenó do Papai Noel com os presentes ainda na parte de trás. Traga amigos e agasalhe-se bem.
-dungeon.christmas_thieves_camp.goal = Derrote as Renas de Ferro dele e o Chefe dos Ladrões vem voando no trenó do Papai Noel. Saia dos anéis sob os seus pés antes que os tiros dele caiam, e quando o presente na parte de trás se abrir, fique debaixo do trenó ou atrás de uma pilha de presentes.
+dungeon.christmas_thieves_camp.goal = Derrote as Renas de Ferro dele e o Chefe dos Ladrões vem voando no trenó do Papai Noel. Saia dos anéis sob os seus pés antes que os tiros dele caiam, e quando o trenó pairar sobre o meio do acampamento e abrir o presente, fique debaixo do trenó ou atrás de uma pilha de presentes.
 dungeon.christmas_thieves_camp.cost_hint = Bram vende Sinos do Trenó na loja dele depois que você ajuda o Papai Noel na Véspera de Natal.
 dungeon.christmas_thieves_camp.confirm = Tocar o Sino
 dungeon.christmas_thieves_camp.chest = Sua recompensa espera no baú onde ele caiu.
@@ -30,12 +30,12 @@ dungeon.christmas_thieves_camp.chest = Sua recompensa espera no baú onde ele ca
 # ---- The Thief Chief's fight ----
 notify.christmas_sleigh_engaged = O Chefe dos Ladrões vem voando no trenó do Papai Noel!
 notify.christmas_sleigh_engaged.sub = Derrube-o e o Papai Noel recupera o trenó.
-notify.christmas_sleigh_gun = O presente no trenó é uma arma! Quando ele se abrir, fique debaixo do trenó ou atrás de uma pilha de presentes.
+notify.christmas_sleigh_gun = O presente no trenó é uma arma! Quando o trenó pairar sobre o acampamento e se abrir, fique debaixo do trenó ou atrás de uma pilha de presentes.
 notify.christmas_sleigh_crashed = O trenó caiu! Acabe com o Chefe dos Ladrões a pé.
 notify.christmas_sleigh_defeated = O Chefe dos Ladrões some na neve. O trenó do Papai Noel está a salvo!
 notify.christmas_sleigh_defeated.sub = Sua parte: {0}%, em {1, number} segundos.
 notify.christmas_sleigh_wiped = O Chefe dos Ladrões fica com o trenó, por enquanto.
-notify.christmas_sleigh_wiped.sub = Saia dos anéis antes que os tiros dele caiam, e quando o presente se abrir, fique debaixo do trenó ou atrás de uma pilha de presentes.
+notify.christmas_sleigh_wiped.sub = Saia dos anéis antes que os tiros dele caiam, e quando o trenó pairar sobre o acampamento e se abrir, fique debaixo do trenó ou atrás de uma pilha de presentes.
 claim.christmas_sleigh_chase = O Chefe dos Ladrões: Chefe Derrotado
 
 # ---- Bram's bells and Santa's toy ----
@@ -57,5 +57,5 @@ almanac.christmas.sleigh.title = O Trenó Roubado
 almanac.christmas.sleigh.line = O Chefe dos Ladrões fugiu com o trenó do Papai Noel depois da Véspera de Natal. O Papai Noel dá a você um Sino do Trenó e manda você e seus amigos ao Acampamento dos Ladrões para buscá-lo de volta.
 almanac.christmas.source.sleigh_bell = O Papai Noel dá um a você quando pede que traga o trenó dele de volta, e Bram vende depois que você ajuda o Papai Noel na Véspera de Natal. Toque um com o Papai Noel para ir ao Acampamento dos Ladrões.
 almanac.christmas.source.sleigh_gear = O Chefe dos Ladrões às vezes deixa um par para trás na primeira vez que você o derrota a cada dia.
-almanac.christmas.source.toy_sleigh = Vendido na loja do Papai Noel quando você é Favorito do Papai Noel, e de vez em quando o Chefe dos Ladrões deixa um para trás.
+almanac.christmas.source.toy_sleigh = Vendido na loja do Papai Noel quando você é Muito Bonzinho, e de vez em quando o Chefe dos Ladrões deixa um para trás.
 almanac.christmas.source.reindeer_figure = De vez em quando o Chefe dos Ladrões deixa um para trás na primeira vez que você o derrota a cada dia.

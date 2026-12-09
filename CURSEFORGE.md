@@ -4,6 +4,8 @@ Yearly events for your Hytale server. Hallow's Eve runs from October 1 to Novemb
 
 Each season brings a host to the Forgotten Temple with quests, a daily board, a shop and achievements: Old Jack for Hallow's Eve, Martha the Cook for Harvest Feast, Santa for Christmas. The pack needs Ziggfreed's CommonLib 3.0.0 or newer and RPG Stations 1.2.0 or newer, on a Hytale Update 8 (0.8.x) server. It won't load on Update 7. MMO Skill Tree and Alec's Tamework are optional. Everything plays in nine languages.
 
+On MMO Skill Tree 1.8.0 and CommonLib 2.5.4, take Seasons of Orbis 1.3.1: Christmas and the other seasons, without the stolen sleigh and the Restless Graveyard.
+
 [![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/5NFdZsUxHZ) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/ziggfreed) [![Documentation](https://img.shields.io/badge/Docs-Read%20More-0ea5e9?style=for-the-badge)](https://mmo-skill-tree-docs.ziggfreed.com)
 
 ---
@@ -69,7 +71,7 @@ Each season brings a host to the Forgotten Temple with quests, a daily board, a 
 - Snowballs slow a friend for a moment and never hurt. Bram hands out a bundle free every day. The Christmas Wand turns a friend into an elf or a reindeer.
 - Santa's Nice List runs from Newcomer to Santa's Favorite, with a gift at each step and a Santa's Sack every 5,000 favor past the top.
 - **The Yeti Cave**. Buy Yeti Bait from Bram and he leads you and up to four friends to the Yeti. Back off when a ring lights up around him, step off the rings before his snowballs land, and watch for two White Wolves near the end. His Boss Kill Claim can hold the Yeti Fur Hood or Coat.
-- **The Stolen Sleigh**. After Christmas Eve the Thief Chief flies off in Santa's sleigh, and Santa hands you a Sleigh Bell to ring and follow him to the Thieves' Camp with up to four friends. Beat his Iron Reindeer, step off the rings before his shots land, and when the present on the sleigh opens into a gun, get under it or behind a pile of presents. When it crashes he fights on foot, and his Boss Kill Claim can hold the Sleigh Driver's Gloves and Boots, a Toy Sleigh or an Iron Reindeer Figure.
+- **The Stolen Sleigh**. After Christmas Eve the Thief Chief flies off in Santa's sleigh, and Santa hands you a Sleigh Bell to ring and follow him to the Thieves' Camp with up to four friends. Beat his Iron Reindeer, step off the rings before his shots land, and when the sleigh hovers over the middle of the camp with the present open, get under it or behind a pile of presents. When it crashes he fights on foot, and his Boss Kill Claim can hold the Sleigh Driver's Gloves and Boots, a Toy Sleigh or an Iron Reindeer Figure.
 - Fifteen achievements, ten of them each year, with the title "the Merrymaker" for five of those in one Christmas and "Santa's Favorite" at the top of the Nice List. Christmas has its own Almanac page too.
 
 ## Every season
@@ -113,6 +115,7 @@ Without Tamework the Reins never drop, and the Almanac leaves them out.
 - The Festival Shelf can also open all year as a shop of its own: switch it on in `mods/ziggfreedcommon/shops.json`.
 - The Horseman's Graveyard and its hard ride are CommonLib dungeons, `Hallows_Eve_Graveyard` and `Hallows_Eve_Graveyard_Hard`: switch either off or change how many players share it in `mods/ziggfreedcommon/dungeons.json`. `/zigdungeon enter Hallows_Eve_Graveyard` takes you in alone while Hallow's Eve runs, without spending a candle.
 - The Turkey Graveyard and its hard way in are CommonLib dungeons too, `Harvest_Feast_Turkey_Graveyard` and `Harvest_Feast_Turkey_Graveyard_Hard`, with the same switches in the same file, and so is the Yeti Cave, `Christmas_Yeti_Cave`.
+- The Thieves' Camp is a CommonLib dungeon too, `Christmas_Thieves_Camp`, and the stolen sleigh has its own switch, the event `Christmas_Stolen_Sleigh`. Add `"Christmas_Stolen_Sleigh": { "Enabled": false }` to `mods/ziggfreedcommon/calendar.json` and Santa's sleigh quest, the camp, the Sleigh Bells and the Toy Sleigh go, while the rest of Christmas plays as before.
 
 ## Install
 

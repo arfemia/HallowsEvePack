@@ -22,7 +22,7 @@ dialogue.christmas_sleigh_line.opt.enter = Portami all'Accampamento dei Ladri. (
 # ---- The Thieves' Camp ----
 dungeon.christmas_thieves_camp.name = L'Accampamento dei Ladri
 dungeon.christmas_thieves_camp.description = L'accampamento del Capo dei Ladri nella neve, dove ha portato la slitta di Babbo Natale coi regali ancora sul retro. Porta degli amici, e copriti bene.
-dungeon.christmas_thieves_camp.goal = Batti le sue Renne di Ferro e il Capo dei Ladri piomba giù sulla slitta di Babbo Natale. Togliti dagli anelli sotto i tuoi piedi prima che arrivino i suoi colpi, e quando il regalo sul retro si apre, mettiti sotto la slitta o dietro una pila di regali.
+dungeon.christmas_thieves_camp.goal = Batti le sue Renne di Ferro e il Capo dei Ladri piomba giù sulla slitta di Babbo Natale. Togliti dagli anelli sotto i tuoi piedi prima che arrivino i suoi colpi, e quando la slitta si ferma sopra il centro dell'accampamento e si apre, mettiti sotto la slitta o dietro una pila di regali.
 dungeon.christmas_thieves_camp.cost_hint = Bram vende i Campanelli della Slitta nel suo negozio dopo che hai aiutato Babbo Natale alla Vigilia di Natale.
 dungeon.christmas_thieves_camp.confirm = Suona il Campanello
 dungeon.christmas_thieves_camp.chest = La tua ricompensa ti aspetta nel forziere dove è caduto.
@@ -30,12 +30,12 @@ dungeon.christmas_thieves_camp.chest = La tua ricompensa ti aspetta nel forziere
 # ---- The Thief Chief's fight ----
 notify.christmas_sleigh_engaged = Il Capo dei Ladri piomba giù sulla slitta di Babbo Natale!
 notify.christmas_sleigh_engaged.sub = Abbattilo e Babbo Natale riavrà la sua slitta.
-notify.christmas_sleigh_gun = Il regalo sulla slitta è un cannone! Quando si apre, mettiti sotto la slitta o dietro una pila di regali.
+notify.christmas_sleigh_gun = Il regalo sulla slitta è un cannone! Quando la slitta si ferma sopra l'accampamento e si apre, mettiti sotto la slitta o dietro una pila di regali.
 notify.christmas_sleigh_crashed = La slitta precipita! Finisci il Capo dei Ladri a piedi.
 notify.christmas_sleigh_defeated = Il Capo dei Ladri scivola via nella neve. La slitta di Babbo Natale è salva!
 notify.christmas_sleigh_defeated.sub = La tua parte: {0}%, in {1, number} secondi.
 notify.christmas_sleigh_wiped = Il Capo dei Ladri si tiene la slitta, per ora.
-notify.christmas_sleigh_wiped.sub = Togliti dagli anelli prima che arrivino i suoi colpi, e quando il regalo si apre, mettiti sotto la slitta o dietro una pila di regali.
+notify.christmas_sleigh_wiped.sub = Togliti dagli anelli prima che arrivino i suoi colpi, e quando la slitta si ferma sopra l'accampamento e si apre, mettiti sotto la slitta o dietro una pila di regali.
 claim.christmas_sleigh_chase = Il Capo dei Ladri: Uccisione Boss
 
 # ---- Bram's bells and Santa's toy ----
@@ -57,5 +57,5 @@ almanac.christmas.sleigh.title = La Slitta Rubata
 almanac.christmas.sleigh.line = Il Capo dei Ladri è scappato con la slitta di Babbo Natale dopo la Vigilia di Natale. Babbo Natale ti dà un Campanello della Slitta e manda te e i tuoi amici all'Accampamento dei Ladri a riprenderla.
 almanac.christmas.source.sleigh_bell = Babbo Natale te ne dà uno quando ti chiede di riprendere la sua slitta, e Bram li vende dopo che hai aiutato Babbo Natale alla Vigilia di Natale. Suonane uno vicino a Babbo Natale per andare all'Accampamento dei Ladri.
 almanac.christmas.source.sleigh_gear = Il Capo dei Ladri ogni tanto ne lascia un paio la prima volta che lo batti ogni giorno.
-almanac.christmas.source.toy_sleigh = In vendita nel negozio di Babbo Natale quando sei il Preferito di Babbo Natale, e una volta ogni tanto il Capo dei Ladri ne lascia una.
+almanac.christmas.source.toy_sleigh = In vendita nel negozio di Babbo Natale quando sei Molto Buono, e una volta ogni tanto il Capo dei Ladri ne lascia una.
 almanac.christmas.source.reindeer_figure = Ogni tanto il Capo dei Ladri ne lascia una la prima volta che lo batti ogni giorno.

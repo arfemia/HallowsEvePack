@@ -22,7 +22,7 @@ dialogue.christmas_sleigh_line.opt.enter = Llévame al Campamento de los Ladrone
 # ---- The Thieves' Camp ----
 dungeon.christmas_thieves_camp.name = El Campamento de los Ladrones
 dungeon.christmas_thieves_camp.description = El campamento del Jefe de los Ladrones en plena nieve, donde se llevó el trineo de Papá Noel con los regalos aún detrás. Trae amigos, y abrígate bien.
-dungeon.christmas_thieves_camp.goal = Derrota a sus Renos de Hierro y el Jefe de los Ladrones se lanzará en picado con el trineo de Papá Noel. Sal de los anillos bajo tus pies antes de que lleguen sus disparos, y cuando se abra el regalo de atrás, métete bajo el trineo o detrás de una pila de regalos.
+dungeon.christmas_thieves_camp.goal = Derrota a sus Renos de Hierro y el Jefe de los Ladrones se lanzará en picado con el trineo de Papá Noel. Sal de los anillos bajo tus pies antes de que lleguen sus disparos, y cuando el trineo se quede sobre el centro del campamento y abra su regalo, métete bajo el trineo o detrás de una pila de regalos.
 dungeon.christmas_thieves_camp.cost_hint = Bram vende Campanas del Trineo en su tienda cuando has ayudado a Papá Noel en Nochebuena.
 dungeon.christmas_thieves_camp.confirm = Hacer sonar la Campana
 dungeon.christmas_thieves_camp.chest = Tu recompensa te espera en el cofre donde cayó.
@@ -30,12 +30,12 @@ dungeon.christmas_thieves_camp.chest = Tu recompensa te espera en el cofre donde
 # ---- The Thief Chief's fight ----
 notify.christmas_sleigh_engaged = ¡El Jefe de los Ladrones se lanza en picado con el trineo de Papá Noel!
 notify.christmas_sleigh_engaged.sub = Derríbalo y Papá Noel recuperará su trineo.
-notify.christmas_sleigh_gun = ¡El regalo del trineo es un cañón! Cuando se abra, métete bajo el trineo o detrás de una pila de regalos.
+notify.christmas_sleigh_gun = ¡El regalo del trineo es un cañón! Cuando el trineo se quede sobre el campamento y se abra, métete bajo el trineo o detrás de una pila de regalos.
 notify.christmas_sleigh_crashed = ¡El trineo se estrella! Acaba con el Jefe de los Ladrones a pie.
 notify.christmas_sleigh_defeated = El Jefe de los Ladrones se escabulle en la nieve. ¡El trineo de Papá Noel está a salvo!
 notify.christmas_sleigh_defeated.sub = Tu parte: {0}%, en {1, number} segundos.
 notify.christmas_sleigh_wiped = El Jefe de los Ladrones se queda con el trineo, por ahora.
-notify.christmas_sleigh_wiped.sub = Sal de los anillos antes de que lleguen sus disparos, y cuando se abra el regalo, métete bajo el trineo o detrás de una pila de regalos.
+notify.christmas_sleigh_wiped.sub = Sal de los anillos antes de que lleguen sus disparos, y cuando el trineo se quede sobre el campamento y se abra, métete bajo el trineo o detrás de una pila de regalos.
 claim.christmas_sleigh_chase = El Jefe de los Ladrones: Botín de Jefe
 
 # ---- Bram's bells and Santa's toy ----
@@ -57,5 +57,5 @@ almanac.christmas.sleigh.title = El Trineo Robado
 almanac.christmas.sleigh.line = El Jefe de los Ladrones se llevó el trineo de Papá Noel después de Nochebuena. Papá Noel te da una Campana del Trineo y os manda a ti y a tus amigos al Campamento de los Ladrones a recuperarlo.
 almanac.christmas.source.sleigh_bell = Papá Noel te da una cuando te pide que recuperes su trineo, y Bram las vende cuando has ayudado a Papá Noel en Nochebuena. Haz sonar una junto a Papá Noel para ir al Campamento de los Ladrones.
 almanac.christmas.source.sleigh_gear = El Jefe de los Ladrones a veces deja un par la primera vez que lo derrotas cada día.
-almanac.christmas.source.toy_sleigh = Se vende en la tienda de Papá Noel cuando eres Favorito de Papá Noel, y muy de vez en cuando el Jefe de los Ladrones deja uno.
+almanac.christmas.source.toy_sleigh = Se vende en la tienda de Papá Noel cuando eres Muy Bueno, y muy de vez en cuando el Jefe de los Ladrones deja uno.
 almanac.christmas.source.reindeer_figure = De vez en cuando el Jefe de los Ladrones deja una la primera vez que lo derrotas cada día.

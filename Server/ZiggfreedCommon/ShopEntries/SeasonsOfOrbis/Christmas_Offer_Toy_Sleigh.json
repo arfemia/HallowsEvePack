@@ -1,5 +1,5 @@
 {
-  "$Comment": "The Toy Sleigh (Christmas_Toy_Sleigh), a little copy of Santa's sleigh to place at home, sold at Santa's stall to players Exalted on Santa's Nice List, the rank the list calls Santa's Favorite. Requires is a lock, not a hide: a player below the rank still sees the offer, locked, with the rank's own name in the reason. Season names the stolen sleigh's own switch (CalendarEvents/SeasonsOfOrbis/Christmas_Stolen_Sleigh.json) in place of the base's Christmas, so switching the fight off takes the toy off the stall too. It sits on Santa's treats shelf. The Thief Chief's Boss Kill Claim drops one now and then as well. The offer is named with this pack's keys, and its picture is the item.",
+  "$Comment": "The Toy Sleigh (Christmas_Toy_Sleigh), a little copy of Santa's sleigh to place at home, sold at Santa's stall to players Revered on Santa's Nice List, the rank the list calls Very Nice. Requires is a lock, not a hide: a player below the rank still sees the offer, locked, with the rank's own name in the reason. Season names the stolen sleigh's own switch (CalendarEvents/SeasonsOfOrbis/Christmas_Stolen_Sleigh.json) in place of the base's Christmas, so switching the fight off takes the toy off the stall too. It sits on Santa's treats shelf. The Thief Chief's Boss Kill Claim drops one now and then as well. The offer is named with this pack's keys, and its picture is the item.",
   "Parent": "Christmas_Offer_Base",
   "Season": "Christmas_Stolen_Sleigh",
   "Shop": "Christmas_Santa",
@@ -12,7 +12,7 @@
   "Cost": { "Currencies": { "Christmas_Coins": 400 } },
   "Requires": {
     "Factors": [
-      { "Factor": "ziggfreedcommon:reputation_rank", "Param": "Christmas_Nice_List/Exalted", "Min": 1 }
+      { "Factor": "ziggfreedcommon:reputation_rank", "Param": "Christmas_Nice_List/Revered", "Min": 1 }
     ]
   },
   "Rewards": [ { "Kind": "Item", "Params": { "Item": "Christmas_Toy_Sleigh", "Count": 1 } } ]

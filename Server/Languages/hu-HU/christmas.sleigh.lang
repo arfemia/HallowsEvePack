@@ -22,7 +22,7 @@ dialogue.christmas_sleigh_line.opt.enter = Vigyél a Lopók Táborába. (egy Sz�
 # ---- The Thieves' Camp ----
 dungeon.christmas_thieves_camp.name = A Lopók Tábora
 dungeon.christmas_thieves_camp.description = Az Ajándéklopók Főnökének tábora kint a hóban, ahová a Mikulás szánját vitte, az ajándékokkal a hátulján. Hozz barátokat, és öltözz melegen.
-dungeon.christmas_thieves_camp.goal = Győzd le a Vas Rénszarvasait, és az Ajándéklopók Főnöke rárepül a Mikulás szánjával. Lépj le a lábad alatti gyűrűkről, mielőtt a lövései becsapódnak, és amikor kinyílik az ajándék a szán hátulján, bújj a szán alá vagy egy ajándékhalom mögé.
+dungeon.christmas_thieves_camp.goal = Győzd le a Vas Rénszarvasait, és az Ajándéklopók Főnöke rárepül a Mikulás szánjával. Lépj le a lábad alatti gyűrűkről, mielőtt a lövései becsapódnak, és amikor a szán a tábor közepe fölé lebeg, és kinyitja az ajándékát, bújj alá vagy egy ajándékhalom mögé.
 dungeon.christmas_thieves_camp.cost_hint = Bram Szánharangot árul a boltjában, ha már segítettél a Mikulásnak Szentestén.
 dungeon.christmas_thieves_camp.confirm = Csilingeltesd meg a harangot
 dungeon.christmas_thieves_camp.chest = A jutalmad abban a ládában vár, ahol elesett.
@@ -30,12 +30,12 @@ dungeon.christmas_thieves_camp.chest = A jutalmad abban a ládában vár, ahol e
 # ---- The Thief Chief's fight ----
 notify.christmas_sleigh_engaged = Az Ajándéklopók Főnöke rárepül a Mikulás szánjával!
 notify.christmas_sleigh_engaged.sub = Győzd le, és a Mikulás visszakapja a szánját.
-notify.christmas_sleigh_gun = A szán hátulján az ajándék egy fegyver! Amikor kinyílik, bújj a szán alá vagy egy ajándékhalom mögé.
+notify.christmas_sleigh_gun = A szán hátulján az ajándék egy fegyver! Amikor a szán a tábor fölé lebeg, és kinyílik, bújj alá vagy egy ajándékhalom mögé.
 notify.christmas_sleigh_crashed = A szán lezuhan! Fejezd be a harcot az Ajándéklopók Főnökével gyalog.
 notify.christmas_sleigh_defeated = Az Ajándéklopók Főnöke elillan a hóban. A Mikulás szánja biztonságban van!
 notify.christmas_sleigh_defeated.sub = A részed: {0}%, {1, number} másodperc alatt.
 notify.christmas_sleigh_wiped = Az Ajándéklopók Főnöke egyelőre megtartja a szánt.
-notify.christmas_sleigh_wiped.sub = Lépj le a gyűrűkről, mielőtt a lövései becsapódnak, és amikor kinyílik az ajándék, bújj a szán alá vagy egy ajándékhalom mögé.
+notify.christmas_sleigh_wiped.sub = Lépj le a gyűrűkről, mielőtt a lövései becsapódnak, és amikor a szán a tábor fölé lebeg, és kinyílik, bújj alá vagy egy ajándékhalom mögé.
 claim.christmas_sleigh_chase = Az Ajándéklopók Főnöke: Boss-legyőzés
 
 # ---- Bram's bells and Santa's toy ----
@@ -57,5 +57,5 @@ almanac.christmas.sleigh.title = Az Ellopott Szán
 almanac.christmas.sleigh.line = Az Ajándéklopók Főnöke Szenteste után elvitte a Mikulás szánját. A Mikulás ad egy Szánharangot, és téged meg a barátaidat a Lopók Táborába küld, hogy szerezzétek vissza.
 almanac.christmas.source.sleigh_bell = A Mikulás ad egyet, amikor megkér, hogy szerezd vissza a szánját, és Bram árul, ha már segítettél a Mikulásnak Szentestén. Csilingeltess meg egyet a Mikulásnál, hogy a Lopók Táborába juss.
 almanac.christmas.source.sleigh_gear = Az Ajándéklopók Főnöke néha hagy hátra egy párat, amikor először győzöd le minden nap.
-almanac.christmas.source.toy_sleigh = A Mikulás boltjában kapható, ha már a Mikulás Kedvence vagy, és nagyon ritkán az Ajándéklopók Főnöke is hagy hátra egyet.
+almanac.christmas.source.toy_sleigh = A Mikulás boltjában kapható, ha már Nagyon Jó vagy, és nagyon ritkán az Ajándéklopók Főnöke is hagy hátra egyet.
 almanac.christmas.source.reindeer_figure = Néha az Ajándéklopók Főnöke hagy hátra egyet, amikor először győzöd le minden nap.
