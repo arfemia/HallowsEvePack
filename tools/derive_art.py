@@ -257,8 +257,9 @@ TIERS = {
 }
 
 # --- vanilla inputs: byte copies of the installed game's files, under tools/seed/vanilla/ ----
-# Keys are Common/-relative, as a model or item JSON names them. Each one is identical in the
-# live 0.6.8 Assets.zip and in Update 7's pre-release Assets.zip.
+# Keys are Common/-relative, as a model or item JSON names them. They are vendored from Update 8's
+# Assets.zip; the live 0.7.7 game's differ only in the Skeleton, Horse and Player models (Update 8's
+# horse names its saddle node Mount-Attachment, where 0.7.7's named it Saddle-Attachment).
 
 WORKBENCH = "Blocks/Benches/Workbench.blockymodel"
 WORKBENCH_TEXTURE = "Blocks/Benches/Workbench_Texture.png"
@@ -386,9 +387,11 @@ ANGLE_MODEL = (10, 25, 0)       # the mobs' model icons: nearly front-on, like v
 HORSEMAN_HIDDEN = ("Head", "Jaw", "Jaw-Top")
 # The rider: the Skeleton's body from the Pelvis up, without the skull, every node renamed with
 # this prefix so none binds to the horse's own Pelvis, Chest or arms, hung from the horse's
-# Saddle-Attachment (the node vanilla's Saddle hangs from) and seated on the saddle's top.
+# Mount-Attachment (the node vanilla's Saddle hangs from; a piece binds by name only, so the root
+# must spell it as the horse does) and seated on the saddle's top.
 RIDER_PREFIX = "Rider-"
-RIDER_SEAT = (0, 12, -2)        # the rider's Pelvis from Saddle-Attachment, px: on the saddle
+RIDER_ROOT = "Mount-Attachment"
+RIDER_SEAT = (0, 12, -2)        # the rider's Pelvis from Mount-Attachment, px: on the saddle
 RIDER_POSE = [
     # node, then turns (axis, degrees) applied in its own frame on top of its rest orientation
     ("L-Thigh", (("y", 28), ("x", -78))),   # astride: thighs forward and out round the barrel
@@ -937,7 +940,7 @@ def horseman_model(skeleton):
 
 
 def horseman_rider(skeleton):
-    """The rider's root (Saddle-Attachment) holding the Skeleton's body from the Pelvis up,
+    """The rider's root (RIDER_ROOT) holding the Skeleton's body from the Pelvis up,
     skull removed, renamed and seated astride, before node ids are given."""
     pelvis = copy.deepcopy(find_node(vanilla_root(skeleton), "Pelvis"))
     neck = find_node(pelvis, "Neck")
@@ -951,7 +954,7 @@ def horseman_rider(skeleton):
     for node in walk([pelvis]):
         node["name"] = RIDER_PREFIX + node["name"]
     pelvis["position"] = vec(RIDER_SEAT)
-    root = none_node("Saddle-Attachment", (0, 0, 0), (0, 0, 0, 1), True)
+    root = none_node(RIDER_ROOT, (0, 0, 0), (0, 0, 0, 1), True)
     root["children"].append(pelvis)
     return root
 
@@ -968,12 +971,12 @@ def lantern_body(seed_base):
 
 
 def horseman_rider_lantern_model(skeleton, seed_base):
-    """The lantern the rider holds out, on its own root (Saddle-Attachment) because it wears the
+    """The lantern the rider holds out, on its own root (RIDER_ROOT) because it wears the
     Jack Lantern's texture: placed under his posed right hand."""
     rider = horseman_rider(skeleton)
     frames = node_frames(rider)
     hand, _ = frames[id(find_node(rider, RIDER_PREFIX + "R-Hand"))]
-    root = none_node("Saddle-Attachment", (0, 0, 0), (0, 0, 0, 1), True)
+    root = none_node(RIDER_ROOT, (0, 0, 0), (0, 0, 0, 1), True)
     drop = HORSEMAN_LANTERN_HANG + SEED_BODY[1] / 2 * K_HORSEMAN_LANTERN
     hang(lantern_body(seed_base), root, node_frames(root), (hand[0], hand[1] - drop, hand[2]))
     return finish_model(root)
@@ -1055,7 +1058,7 @@ def graft(attachment, base_root, base_name, prefix, keep=None):
 
 def rider_armor_model(skeleton, armor, prefix):
     """A piece of the Horseman's armour as the rider wears it: worn on the seated rider, whose
-    nodes carry RIDER_PREFIX, under the same Saddle-Attachment root as the rider himself."""
+    nodes carry RIDER_PREFIX, under the same RIDER_ROOT as the rider himself."""
     return graft(armor, horseman_rider(skeleton), lambda name: RIDER_PREFIX + name, prefix)
 
 
