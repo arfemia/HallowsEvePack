@@ -12,6 +12,7 @@ reputation.seasons_of_orbis_festival.rank.festival_tier_3 = Exaltado IV
 
 # ---- The festival token ----
 currency.seasons_of_orbis_festival_token.name = Ficha del Festival
+currency.seasons_of_orbis_festival_token.amount = {0, number} {0, plural, one {Ficha del Festival} other {Fichas del Festival}}
 
 # ---- The festival shelf ----
 shop.seasons_of_orbis_festival_stall.title = Tienda del Festival
