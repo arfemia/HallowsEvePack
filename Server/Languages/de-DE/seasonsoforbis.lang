@@ -12,6 +12,7 @@ reputation.seasons_of_orbis_festival.rank.festival_tier_3 = Ehrfürchtig IV
 
 # ---- The festival token ----
 currency.seasons_of_orbis_festival_token.name = Festivalmarke
+currency.seasons_of_orbis_festival_token.amount = {0, number} {0, plural, one {Festivalmarke} other {Festivalmarken}}
 
 # ---- The festival shelf ----
 shop.seasons_of_orbis_festival_stall.title = Festival-Laden

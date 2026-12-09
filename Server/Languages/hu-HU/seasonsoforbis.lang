@@ -12,6 +12,7 @@ reputation.seasons_of_orbis_festival.rank.festival_tier_3 = Magasztalt IV
 
 # ---- The festival token ----
 currency.seasons_of_orbis_festival_token.name = Fesztiválzseton
+currency.seasons_of_orbis_festival_token.amount = {0, number} {0, plural, one {Fesztiválzseton} other {Fesztiválzseton}}
 
 # ---- The festival shelf ----
 shop.seasons_of_orbis_festival_stall.title = Fesztiválbolt
