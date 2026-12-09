@@ -130,7 +130,8 @@
         "Node": "sleigh_offer",
         "When": [
           { "Type": "QuestState", "Quest": "christmas_stolen_sleigh", "State": "ACTIVE" },
-          { "Type": "NotRemembered", "Memory": "christmas_sleigh_bell_given" }
+          { "Type": "NotRemembered", "Memory": "christmas_sleigh_bell_given" },
+          { "Type": "Not", "Of": [ { "Type": "ReadyToTurnIn", "Quest": "christmas_stolen_sleigh" } ] }
         ]
       },
       {
