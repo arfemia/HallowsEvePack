@@ -1,0 +1,12 @@
+{
+  "$Comment": [
+    "What each member of the fight for Santa's stolen sleigh is told as its second phase starts at 70% of",
+    "its health: the sleigh's present opens into a gun that sweeps the camp, plated while it is shut, and",
+    "two Present Thieves join in (the fight's Phase2Behavior, Macro_Christmas_Sleigh_Phase, draws it). The",
+    "file name is the moment id. Key is a line in this pack's christmas.sleigh.lang, written bare."
+  ],
+  "Toast": {
+    "Title": { "Key": "notify.christmas_sleigh_gun" },
+    "Tone": "Warning"
+  }
+}

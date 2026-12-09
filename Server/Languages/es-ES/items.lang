@@ -164,3 +164,16 @@ Christmas_Recipe_Tomas_Loaf.description = Enseña la receta de <item is="Christm
 Christmas_Reindeer_Suit.name = Traje de Reno
 Christmas_Reindeer_Suit.description = Un hatillo de ropa de reno, con cuernos y nariz roja incluidos, a tu medida. Haz clic derecho para ponértelo y parecer uno de los renos de Papá Noel durante <color is="#ffffff">30:00</color>. Escribe /zigcostume off para quitártelo antes. Elsie la Tejedora lo vende en su tienda de Navidad. Pregúntale cómo conseguirlo.
 
+
+# Christmas - the stolen sleigh: the bell that opens the Thieves' Camp, the Thief Chief's gear and the two keepsakes.
+Christmas_Sleigh_Bell.name = Campana del Trineo
+Christmas_Sleigh_Bell.description = Una campana del trineo de Papá Noel. Hazla sonar junto a <b>Papá Noel</b> en el Templo Olvidado y te enviará a ti y a tu grupo al <b>Campamento de los Ladrones</b> mientras dure la Navidad.\n\nPapá Noel te da una cuando te pide que recuperes su trineo. Bram vende más en su tienda de Navidad cuando has ayudado a Papá Noel en Nochebuena.
+Christmas_Sleigh_Driver_Gloves.name = Guantes de Conductor de Trineo
+Christmas_Sleigh_Driver_Gloves.description = Guantes calientes para sujetar las riendas en una noche fría. Recibes un <color is="#ffffff">10%</color> menos de daño de Hielo y un poco menos de golpes y flechas mientras los llevas, y suman un poco de salud. El Jefe de los Ladrones a veces deja un par la primera vez que lo derrotas cada día.
+Christmas_Sleigh_Driver_Boots.name = Botas de Conductor de Trineo
+Christmas_Sleigh_Driver_Boots.description = Botas calientes para una larga noche en el trineo. Recibes un <color is="#ffffff">10%</color> menos de daño de Hielo y un poco menos de golpes y flechas mientras las llevas, y suman un poco de salud. El Jefe de los Ladrones a veces deja un par la primera vez que lo derrotas cada día.
+Christmas_Toy_Sleigh.name = Trineo de Juguete
+Christmas_Toy_Sleigh.description = Una pequeña copia del trineo de Papá Noel con los regalos detrás. Colócala donde quieras. Papá Noel vende una en su tienda de Navidad cuando eres Favorito de Papá Noel, y muy de vez en cuando el Jefe de los Ladrones deja una.
+Christmas_Iron_Reindeer_Figure.name = Figura de Reno de Hierro
+Christmas_Iron_Reindeer_Figure.description = Un diminuto Reno de Hierro sobre un soporte, con sus ojos rojos y todo. Colócala donde quieras. De vez en cuando el Jefe de los Ladrones deja una la primera vez que lo derrotas cada día.
+

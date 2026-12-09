@@ -1,0 +1,125 @@
+{
+  "$Comment": "An Iron Reindeer, one of the three the Thief Chief left guarding the Thieves' Camp: the camp fight's script raises them by their posts before the tent as players arrive (its guard wave, Macro_Orbis_Boss_Guards), the sleigh flies in only once all three are down, and nothing else ever spawns one. The game's Stag is a Variant of Template_Animal_Neutral, a template that flees and fights only when startled, so this role stands on Template_Predator instead, the template the game's hunters share, and carries the Stag's own attack: its ram (Attack Deer_Stag_Ram) with the Stag's _InteractionVars copied whole (the ram reads Melee_Damage, whose BaseDamage is one ram before armour, with its upward shove). Its look is the model Christmas_Iron_Reindeer (a deer of dark iron with red eyes, moving on the game deer's own animations). What a guard needs is set on top: it sees every player in the camp and turns on them at once, never flees, never naps, stays awake at night, drops nothing and leaves no memory entry. FlockArray names this role, so the three run as one herd and take turns ramming. It is in Christmas_Sleigh_Adds_Group, which the fight waits on before the sleigh comes and clears when it resets, and in no group Santa's Nice List counts. Any key the template does not declare makes the game refuse the whole role.",
+  "Type": "Variant",
+  "Reference": "Template_Predator",
+  "Modify": {
+    "Appearance": "Christmas_Iron_Reindeer",
+    "FlinchAnimation": "Hurt",
+    "FlockArray": [ "Christmas_Iron_Reindeer" ],
+    "AttitudeGroup": "PredatorsBig",
+    "DropList": "Empty",
+    "MaxHealth": 120,
+    "MaxSpeed": 10,
+    "WanderRadius": 4,
+    "ViewRange": 40,
+    "ViewSector": 360,
+    "HearingRange": 24,
+    "AbsoluteDetectionRange": 2,
+    "AlertedRange": 45,
+    "ChanceToBeAlertedWhenFlockAlerted": 100,
+    "IsMemory": false,
+    "AlertedTime": [0.5, 1],
+    "MaintainDistanceWhileAlerted": false,
+    "ThreatenDelayRange": [1, 1],
+    "ThreatenAnimation": "",
+    "FleeIfNotThreatened": false,
+    "FleeRange": 11,
+    "HardLeashDistance": 60,
+    "LeashDistance": 45,
+    "LeashMinPlayerDistance": 15,
+    "LeashTimer": [10, 15],
+    "CombatBehaviorDistance": 6,
+    "CombatDirectWeight": 0,
+    "CombatStrafeWeight": 10,
+    "CombatBackOffAfterAttack": true,
+    "CombatBackOffDistanceRange": [3, 5],
+    "CombatTurns": true,
+    "CombatTurnAttackWeight": 50,
+    "Attack": "Deer_Stag_Ram",
+    "AttackDistance": 2.5,
+    "ChaseRelativeSpeed": 0.65,
+    "CombatMovingRelativeSpeed": 0.6,
+    "AlwaysSleepAtNight": false,
+    "DayTimeNapWeight": 0,
+    "TimidDuringDay": false,
+    "_InteractionVars": {
+      "Melee_Start": {
+        "Interactions": [
+          {
+            "Parent": "NPC_Attack_Melee_Simple",
+            "Effects": {
+              "ItemPlayerAnimationsId": "Cow_Default",
+              "ItemAnimationId": "Kick"
+            },
+            "RunTime": 0.167
+          }
+        ]
+      },
+      "Melee_Selector": {
+        "Interactions": [
+          {
+            "Parent": "NPC_Attack_Selector_Left",
+            "RunTime": 0.083,
+            "Selector": {
+              "Id": "Stab",
+              "TestLineOfSight": true,
+              "ExtendTop": 0,
+              "ExtendBottom": 1,
+              "ExtendLeft": 0.5,
+              "ExtendRight": 0.5,
+              "StartDistance": 0.25,
+              "EndDistance": 2.5,
+              "YawOffset": 180
+            },
+            "Next": {
+              "Type": "Simple",
+              "RunTime": 0.167
+            }
+          }
+        ]
+      },
+      "Melee_Damage": {
+        "Interactions": [
+          {
+            "Parent": "NPC_Livestock_Kick_Damage",
+            "DamageCalculator": {
+              "Type": "Absolute",
+              "BaseDamage": {
+                "Physical": 25
+              },
+              "RandomPercentageModifier": 0.1
+            },
+            "DamageEffects": {
+              "Knockback": {
+                "Type": "Force",
+                "VelocityConfig": {
+                  "AirResistance": 0.97,
+                  "AirResistanceMax": 0.96,
+                  "GroundResistance": 0.94,
+                  "GroundResistanceMax": 0.3,
+                  "Threshold": 3,
+                  "Style": "Exp"
+                },
+                "Direction": {
+                  "X": 0,
+                  "Y": 1,
+                  "Z": 2
+                },
+                "Force": 7,
+                "VelocityType": "Set"
+              },
+              "WorldSoundEventId": "SFX_Unarmed_Impact",
+              "LocalSoundEventId": "SFX_Unarmed_Impact",
+              "WorldParticles": [
+                {
+                  "SystemId": "Impact_Sword_Basic"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "NameTranslationKey": "npcs.Christmas_Iron_Reindeer.name"
+  }
+}

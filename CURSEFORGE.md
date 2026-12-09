@@ -69,7 +69,8 @@ Each season brings a host to the Forgotten Temple with quests, a daily board, a 
 - Snowballs slow a friend for a moment and never hurt. Bram hands out a bundle free every day. The Christmas Wand turns a friend into an elf or a reindeer.
 - Santa's Nice List runs from Newcomer to Santa's Favorite, with a gift at each step and a Santa's Sack every 5,000 favor past the top.
 - **The Yeti Cave**. Buy Yeti Bait from Bram and he leads you and up to four friends to the Yeti. Back off when a ring lights up around him, step off the rings before his snowballs land, and watch for two White Wolves near the end. His Boss Kill Claim can hold the Yeti Fur Hood or Coat.
-- Fourteen achievements, nine of them each year, with the title "the Merrymaker" for five of those in one Christmas and "Santa's Favorite" at the top of the Nice List. Christmas has its own Almanac page too.
+- **The Stolen Sleigh**. After Christmas Eve the Thief Chief flies off in Santa's sleigh, and Santa hands you a Sleigh Bell to ring and follow him to the Thieves' Camp with up to four friends. Beat his Iron Reindeer, step off the rings before his shots land, and when the present on the sleigh opens into a gun, get under it or behind a pile of presents. When it crashes he fights on foot, and his Boss Kill Claim can hold the Sleigh Driver's Gloves and Boots, a Toy Sleigh or an Iron Reindeer Figure.
+- Fifteen achievements, ten of them each year, with the title "the Merrymaker" for five of those in one Christmas and "Santa's Favorite" at the top of the Nice List. Christmas has its own Almanac page too.
 
 ## Every season
 
@@ -137,7 +138,7 @@ Questions or suggestions? Join the [Discord](https://discord.gg/5NFdZsUxHZ) or l
 
 **Support Development:** [Ko-fi](https://ko-fi.com/ziggfreed)
 
-Georgio made the model for the Jack Lantern.
+Georgio made the models for the Jack Lantern, Santa's sleigh and the Iron Reindeer.
 
 Made by Ziggfreed, by [Wintergreen Solutions LLC](https://wintergreen-solutions.com).
 

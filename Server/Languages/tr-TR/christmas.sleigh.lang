@@ -1,0 +1,61 @@
+# Christmas - the stolen sleigh: Santa's quest The Stolen Sleigh and his lines for it, the Thieves' Camp
+# and its lines, the Thief Chief's fight's notices, his Boss Kill Claim, the Sleigh Bell and Toy Sleigh
+# offers, Santa's way-in line, the Sleigh Saver achievement and title, and the sleigh's part of the
+# Christmas Almanac. Keys are written bare: the library finds each one by its tail, whatever this file is
+# called. Numbers ride {0} and come from the content files, so a retune never touches a translation. The
+# names of the Thief Chief, his reindeer and Santa's parked sleigh are in npcs.lang, and the bell's, the
+# gear's and the two keepsakes' in items.lang.
+
+# ---- Santa's quest ----
+quest.christmas_stolen_sleigh.title = Çalıntı Kızak
+quest.christmas_stolen_sleigh.flavor = Hırsız Başı, hediyeler hâlâ arkadayken kızağımla uçup gitti. Kızak Çanını yanımda çal, seni Hırsız Kampı'nda peşine göndereyim. Kızağımı geri getir, sonra gel bana haber ver.
+objective.christmas.save_the_sleigh = Noel Baba'nın kızağını Hırsız Başı'ndan kurtar
+dialogue.christmas_santa.sleigh_offer.text = Kötü haber, korkarım. <b>Hırsız Başı</b> bizzat ben yükleme yaparken sinsice yaklaştı ve hediyeler hâlâ arkadayken <b>kızağımla</b> uçup gitti.\n<b>Hırsız Kampı</b>'nda saklanıyor. Şu <b>Kızak Çanını</b> al. Burada çal, seni peşine göndereyim. Arkadaşlarını getir.
+dialogue.christmas_santa.sleigh_offer.opt.accept = Geri getireceğim.
+dialogue.christmas_santa.sleigh_brief.text = <b>Beni Hırsız Kampı'na götür</b> seçeneğini seç ve <b>Kızak Çanını</b> çal. Elinden geliyorsa arkadaşlarını getir.\n<b>Demir Ren Geyikleri</b> kampı korur, onlar yere serilince o da kızağımla üstüne gelir. Çanını mı kaybettin? <b>Bram</b> onları <b>çayırda</b> satıyor.
+dialogue.christmas_santa.sleigh_ready.text = İşte kızağım, tek hediye eksik değil. Ho ho ho.\nNoel kurtuldu ve bu senin eserin. Al, bu senin için.
+dialogue.christmas_santa.sleigh_ready.opt.turnin = İşte kızağın, Noel Baba.
+
+# ---- Santa's way in ----
+dialogue.christmas_sleigh_line.opt.enter = Beni Hırsız Kampı'na götür. (bir Kızak Çanı harcar, Bram'ın dükkanından)
+
+# ---- The Thieves' Camp ----
+dungeon.christmas_thieves_camp.name = Hırsız Kampı
+dungeon.christmas_thieves_camp.description = Hırsız Başı'nın karın içindeki kampı; Noel Baba'nın kızağını hediyeler hâlâ arkadayken oraya götürdü. Arkadaşlarını getir ve sıkı giyin.
+dungeon.christmas_thieves_camp.goal = Demir Ren Geyiklerini yen, Hırsız Başı Noel Baba'nın kızağıyla üstüne dalar. Atışları düşmeden ayağının altındaki halkalardan çık, arkadaki hediye açıldığında da kızağın altına ya da bir hediye yığınının arkasına geç.
+dungeon.christmas_thieves_camp.cost_hint = Noel Arifesi'nde Noel Baba'ya yardım edince Bram dükkanında Kızak Çanı satar.
+dungeon.christmas_thieves_camp.confirm = Çanı Çal
+dungeon.christmas_thieves_camp.chest = Ödülün, düştüğü yerdeki sandıkta bekliyor.
+
+# ---- The Thief Chief's fight ----
+notify.christmas_sleigh_engaged = Hırsız Başı Noel Baba'nın kızağıyla üstüne dalıyor!
+notify.christmas_sleigh_engaged.sub = Onu indir, Noel Baba kızağını geri alsın.
+notify.christmas_sleigh_gun = Kızaktaki hediye bir silah! Açıldığında kızağın altına ya da bir hediye yığınının arkasına geç.
+notify.christmas_sleigh_crashed = Kızak düşüyor! Hırsız Başı'nı yaya bitir.
+notify.christmas_sleigh_defeated = Hırsız Başı karların içinde kayboluyor. Noel Baba'nın kızağı güvende!
+notify.christmas_sleigh_defeated.sub = Payın: {0}%, {1, number} saniyede.
+notify.christmas_sleigh_wiped = Hırsız Başı kızağı şimdilik elinde tutuyor.
+notify.christmas_sleigh_wiped.sub = Atışları düşmeden halkalardan çık, hediye açıldığında da kızağın altına ya da bir hediye yığınının arkasına geç.
+claim.christmas_sleigh_chase = Hırsız Başı: Boss Zaferi
+
+# ---- Bram's bells and Santa's toy ----
+shop.christmas_offer_sleigh_bell.title = Kızak Çanı
+shop.christmas_offer_sleigh_bell.desc = Noel Baba'nın kızağından bir yedek çan. Birini Noel Baba'nın yanında çal, seni ve arkadaşlarını Hırsız Kampı'na göndersin.
+shop.christmas_offer_toy_sleigh.title = Oyuncak Kızak
+shop.christmas_offer_toy_sleigh.desc = Noel Baba'nın kızağının, arkasında hediyelerle küçük bir kopyası. İstediğin yere koy.
+
+# ---- Achievement and title ----
+achievement.christmas_sleigh_saver.title = Kızak Kurtarıcı {0}
+achievement.christmas_sleigh_saver.desc = Hırsız Başı'nı Hırsız Kampı'nda yen ve Noel Baba'nın kızağını kurtar.
+title.christmas_sleigh_saver.name = Kızak Kurtarıcı
+title.christmas_sleigh_saver.flavor = Noel Baba'nın kızağını Hırsız Başı'ndan geri aldı.
+title.christmas_sleigh_saver.display = {0}, Kızak Kurtarıcı
+
+# ---- The stolen sleigh in the Almanac ----
+almanac.christmas.sleighs_saved = Kurtarılan kızaklar
+almanac.christmas.sleigh.title = Çalıntı Kızak
+almanac.christmas.sleigh.line = Hırsız Başı, Noel Arifesi'nden sonra Noel Baba'nın kızağıyla kaçtı. Noel Baba sana bir Kızak Çanı verir ve geri almak için seni ve arkadaşlarını Hırsız Kampı'na gönderir.
+almanac.christmas.source.sleigh_bell = Noel Baba kızağını geri almanı istediğinde sana bir tane verir, Bram da Noel Arifesi'nde Noel Baba'ya yardım ettikten sonra satar. Hırsız Kampı'na gitmek için birini Noel Baba'nın yanında çal.
+almanac.christmas.source.sleigh_gear = Hırsız Başı, onu her gün ilk yendiğinde bazen bir çift bırakır.
+almanac.christmas.source.toy_sleigh = Noel Baba'nın Gözdesi olduğunda Noel Baba'nın dükkanında satılır, Hırsız Başı da ara sıra bir tane bırakır.
+almanac.christmas.source.reindeer_figure = Hırsız Başı, onu her gün ilk yendiğinde ara sıra bir tane bırakır.

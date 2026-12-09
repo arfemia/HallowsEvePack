@@ -1,0 +1,71 @@
+{
+  "$Comment": "The stolen sleigh's gun sweep, turning left: its gun form's flight (Christmas_Sleigh_Gun_Run) starts it with the NPC Attack action (Root_Christmas_Sleigh_Sweep_Left) while it hovers over the camp's centre. In order: the frost plating comes off (Christmas_Sleigh_Plating, so the sleigh takes full damage while the present is open); the present opens (1 second); the barrels whine as they spin up (1 second); then the gun turns a full circle while 24 shots fly out, one every twelfth of a second, 15 degrees apart (Christmas_Sleigh_Shot_Y000 to _Y345, two seconds, the length of the Spin_Left animation); the present closes (1 second) and the plating goes back on. The two seconds before the first shot are the player's cue to get under the sleigh or behind a present pile: the shots leave at the gun's height pitched 20 degrees down, so they pass over anyone close under it and land in a ring about 15 blocks out. Each shot step ignores the sleigh's own pitch and heading (IgnorePitch, IgnoreYaw), so the ring is fixed to the world: a flier never hovers still, and shots aimed off its own heading would bunch up or leave gaps while it turns. Each Y config's SpawnRotationOffset Yaw is the shot's direction (0 north, rising to the left). Lifetime is how long a shot lives, in seconds, if it hits nothing. The animation sits on the Parallel, the game's own shape for a spinning attack (its Gobliterator's Out_Of_Control_Repeat): the shots run in the first branch, so the present closes only after the last shot, and the second branch only holds the two seconds. If the chain is cut short the plating stays off until the gun next turns a full circle to the end and puts it back: the fight's script puts it on only once a try, as the gun phase starts (Macro_Christmas_Sleigh_Phase, Effect). Christmas_Sleigh_Sweep_Right is the same turning the other way.",
+  "Type": "Serial",
+  "Interactions": [
+    {"Type": "ClearEntityEffect", "EntityEffectId": "Christmas_Sleigh_Plating", "Entity": "User"},
+    {
+      "Type": "Simple",
+      "RunTime": 1.0,
+      "Effects": {"ItemPlayerAnimationsId": "Christmas_Sleigh", "ItemAnimationId": "Open_Present"}
+    },
+    {
+      "Type": "Simple",
+      "RunTime": 1.0,
+      "Effects": {
+        "ItemPlayerAnimationsId": "Christmas_Sleigh",
+        "ItemAnimationId": "Spin_Up",
+        "WorldSoundEventId": "SFX_Gobliterator_Rocket_Barrage_Pre"
+      }
+    },
+    {
+      "Type": "Parallel",
+      "Effects": {"ItemPlayerAnimationsId": "Christmas_Sleigh", "ItemAnimationId": "Spin_Left"},
+      "Interactions": [
+        {
+          "Interactions": [
+            {
+              "Type": "Serial",
+              "Interactions": [
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y000", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y015", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y030", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y045", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y060", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y075", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y090", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y105", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y120", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y135", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y150", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y165", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y180", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y195", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y210", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y225", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y240", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y255", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y270", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y285", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y300", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y315", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y330", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3},
+                {"Type": "Projectile", "Config": "Christmas_Sleigh_Shot_Y345", "IgnorePitch": true, "IgnoreYaw": true, "RunTime": 0.0833, "Lifetime": 3}
+              ]
+            }
+          ]
+        },
+        {
+          "Interactions": [
+            {"Type": "Simple", "RunTime": 2.0}
+          ]
+        }
+      ]
+    },
+    {
+      "Type": "Simple",
+      "RunTime": 1.0,
+      "Effects": {"ItemPlayerAnimationsId": "Christmas_Sleigh", "ItemAnimationId": "Close_Present"}
+    },
+    {"Type": "ApplyEffect", "EffectId": "Christmas_Sleigh_Plating", "Entity": "User"}
+  ]
+}

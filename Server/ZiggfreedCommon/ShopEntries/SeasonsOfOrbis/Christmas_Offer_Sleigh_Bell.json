@@ -1,0 +1,15 @@
+{
+  "$Comment": "The Sleigh Bell (Christmas_Sleigh_Bell), the way into the Thieves' Camp, sold at Bram's stall for Christmas Coins with no limit, once a player has finished Christmas Eve (the quest id christmas_eve, from Quests/SeasonsOfOrbis/_Christmas/Eve.json), the quest that opens Santa's The Stolen Sleigh. Santa hands over the first bell when the player takes his quest; this offer is for every bell after it, including one lost to a fight that went wrong before the quest was done, so it asks for Christmas Eve rather than the sleigh quest itself. Requires is a lock, not a hide: a player who has not finished Christmas Eve still sees the offer, locked, with the quest's name in the reason. Season names the stolen sleigh's own switch (CalendarEvents/SeasonsOfOrbis/Christmas_Stolen_Sleigh.json) in place of the base's Christmas, so switching the fight off takes the bell off the stall too. Its picture is the bell. Change the price here and Santa's way-in label together.",
+  "Parent": "Christmas_Offer_Base",
+  "Season": "Christmas_Stolen_Sleigh",
+  "Shop": "Christmas_Shepherd",
+  "Text": {
+    "TitleKey": "shop.christmas_offer_sleigh_bell.title",
+    "FlavorKey": "shop.christmas_offer_sleigh_bell.desc"
+  },
+  "Icon": "Christmas_Sleigh_Bell",
+  "Listing": { "Category": "snow", "SortOrder": 40 },
+  "Cost": { "Currencies": { "Christmas_Coins": 30 } },
+  "Requires": { "Quests": [ "christmas_eve" ] },
+  "Rewards": [ { "Kind": "Item", "Params": { "Item": "Christmas_Sleigh_Bell", "Count": 1 } } ]
+}

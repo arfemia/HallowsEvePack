@@ -1,0 +1,61 @@
+# Christmas - the stolen sleigh: Santa's quest The Stolen Sleigh and his lines for it, the Thieves' Camp
+# and its lines, the Thief Chief's fight's notices, his Boss Kill Claim, the Sleigh Bell and Toy Sleigh
+# offers, Santa's way-in line, the Sleigh Saver achievement and title, and the sleigh's part of the
+# Christmas Almanac. Keys are written bare: the library finds each one by its tail, whatever this file is
+# called. Numbers ride {0} and come from the content files, so a retune never touches a translation. The
+# names of the Thief Chief, his reindeer and Santa's parked sleigh are in npcs.lang, and the bell's, the
+# gear's and the two keepsakes' in items.lang.
+
+# ---- Santa's quest ----
+quest.christmas_stolen_sleigh.title = El Trineo Robado
+quest.christmas_stolen_sleigh.flavor = El Jefe de los Ladrones se fue volando en mi trineo con los regalos aún detrás. Haz sonar tu Campana del Trineo junto a mí y te mandaré tras él al Campamento de los Ladrones. Tráeme el trineo y ven a contármelo.
+objective.christmas.save_the_sleigh = Salva el trineo de Papá Noel del Jefe de los Ladrones
+dialogue.christmas_santa.sleigh_offer.text = Malas noticias, me temo. El mismísimo <b>Jefe de los Ladrones</b> se coló mientras yo cargaba y se fue volando en mi <b>trineo</b> con los regalos aún detrás.\nSe esconde en el <b>Campamento de los Ladrones</b>. Toma esta <b>Campana del Trineo</b>. Hazla sonar aquí y te mandaré tras él. Trae amigos.
+dialogue.christmas_santa.sleigh_offer.opt.accept = Lo recuperaré.
+dialogue.christmas_santa.sleigh_brief.text = Elige <b>Llévame al Campamento de los Ladrones</b> y haz sonar tu <b>Campana del Trineo</b>. Trae amigos si puedes.\nSus <b>Renos de Hierro</b> guardan el campamento, y cuando caigan vendrá a por ti en mi trineo. ¿Has perdido la campana? <b>Bram</b> las vende en el <b>prado</b>.
+dialogue.christmas_santa.sleigh_ready.text = Ahí está mi trineo, y no falta ni un regalo. Jo, jo, jo.\nLa Navidad está salvada, y es obra tuya. Toma, esto es para ti.
+dialogue.christmas_santa.sleigh_ready.opt.turnin = Aquí tienes tu trineo, Papá Noel.
+
+# ---- Santa's way in ----
+dialogue.christmas_sleigh_line.opt.enter = Llévame al Campamento de los Ladrones. (cuesta una Campana del Trineo, de la tienda de Bram)
+
+# ---- The Thieves' Camp ----
+dungeon.christmas_thieves_camp.name = El Campamento de los Ladrones
+dungeon.christmas_thieves_camp.description = El campamento del Jefe de los Ladrones en plena nieve, donde se llevó el trineo de Papá Noel con los regalos aún detrás. Trae amigos, y abrígate bien.
+dungeon.christmas_thieves_camp.goal = Derrota a sus Renos de Hierro y el Jefe de los Ladrones se lanzará en picado con el trineo de Papá Noel. Sal de los anillos bajo tus pies antes de que lleguen sus disparos, y cuando se abra el regalo de atrás, métete bajo el trineo o detrás de una pila de regalos.
+dungeon.christmas_thieves_camp.cost_hint = Bram vende Campanas del Trineo en su tienda cuando has ayudado a Papá Noel en Nochebuena.
+dungeon.christmas_thieves_camp.confirm = Hacer sonar la Campana
+dungeon.christmas_thieves_camp.chest = Tu recompensa te espera en el cofre donde cayó.
+
+# ---- The Thief Chief's fight ----
+notify.christmas_sleigh_engaged = ¡El Jefe de los Ladrones se lanza en picado con el trineo de Papá Noel!
+notify.christmas_sleigh_engaged.sub = Derríbalo y Papá Noel recuperará su trineo.
+notify.christmas_sleigh_gun = ¡El regalo del trineo es un cañón! Cuando se abra, métete bajo el trineo o detrás de una pila de regalos.
+notify.christmas_sleigh_crashed = ¡El trineo se estrella! Acaba con el Jefe de los Ladrones a pie.
+notify.christmas_sleigh_defeated = El Jefe de los Ladrones se escabulle en la nieve. ¡El trineo de Papá Noel está a salvo!
+notify.christmas_sleigh_defeated.sub = Tu parte: {0}%, en {1, number} segundos.
+notify.christmas_sleigh_wiped = El Jefe de los Ladrones se queda con el trineo, por ahora.
+notify.christmas_sleigh_wiped.sub = Sal de los anillos antes de que lleguen sus disparos, y cuando se abra el regalo, métete bajo el trineo o detrás de una pila de regalos.
+claim.christmas_sleigh_chase = El Jefe de los Ladrones: Botín de Jefe
+
+# ---- Bram's bells and Santa's toy ----
+shop.christmas_offer_sleigh_bell.title = Campana del Trineo
+shop.christmas_offer_sleigh_bell.desc = Una campana de repuesto del trineo de Papá Noel. Haz sonar una junto a Papá Noel y te enviará a ti y a tus amigos al Campamento de los Ladrones.
+shop.christmas_offer_toy_sleigh.title = Trineo de Juguete
+shop.christmas_offer_toy_sleigh.desc = Una pequeña copia del trineo de Papá Noel con los regalos detrás. Colócalo donde quieras.
+
+# ---- Achievement and title ----
+achievement.christmas_sleigh_saver.title = Salvador del Trineo {0}
+achievement.christmas_sleigh_saver.desc = Derrota al Jefe de los Ladrones en el Campamento de los Ladrones y salva el trineo de Papá Noel.
+title.christmas_sleigh_saver.name = El Salvador del Trineo
+title.christmas_sleigh_saver.flavor = Recuperó el trineo de Papá Noel del Jefe de los Ladrones.
+title.christmas_sleigh_saver.display = {0} el Salvador del Trineo
+
+# ---- The stolen sleigh in the Almanac ----
+almanac.christmas.sleighs_saved = Trineos salvados
+almanac.christmas.sleigh.title = El Trineo Robado
+almanac.christmas.sleigh.line = El Jefe de los Ladrones se llevó el trineo de Papá Noel después de Nochebuena. Papá Noel te da una Campana del Trineo y os manda a ti y a tus amigos al Campamento de los Ladrones a recuperarlo.
+almanac.christmas.source.sleigh_bell = Papá Noel te da una cuando te pide que recuperes su trineo, y Bram las vende cuando has ayudado a Papá Noel en Nochebuena. Haz sonar una junto a Papá Noel para ir al Campamento de los Ladrones.
+almanac.christmas.source.sleigh_gear = El Jefe de los Ladrones a veces deja un par la primera vez que lo derrotas cada día.
+almanac.christmas.source.toy_sleigh = Se vende en la tienda de Papá Noel cuando eres Favorito de Papá Noel, y muy de vez en cuando el Jefe de los Ladrones deja uno.
+almanac.christmas.source.reindeer_figure = De vez en cuando el Jefe de los Ladrones deja una la primera vez que lo derrotas cada día.

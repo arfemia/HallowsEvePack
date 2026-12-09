@@ -1,0 +1,7 @@
+{
+  "$Comment": "The Thief Chief in each of his forms in the Thieves' Camp: Santa's stolen sleigh in the air (Christmas_Sleigh), its present gun open (Christmas_Sleigh_Gun) and the chief on foot after the crash (Christmas_Thief_Chief). His fight's script finds him through this group: to bind him when it raises him without a spawn marker, to keep hold of him when he changes form, and to clear him away when the fight resets. ZigRank Boss counts him as a boss for CommonLib's crowd-control rule (a CommonLib without that rule ignores the tag): a talent's stun, root, slow or push never lands on him, an ability's own does, and a taunt always does. The thieves and reindeer at his side stay ordinary (Christmas_Sleigh_Adds_Group), and the parked sleigh is a prop (Christmas_Sleigh_Prop_Group). No reputation names this group, and Santa's Nice List counts none of it. Add a role id here, written *<id>, if he gains another form. Each role id is written after a * the way the game's own groups write *Chicken: the star still matches that role (and only it: Christmas_Sleigh_Parked and Christmas_Sleigh_Thief do not end in Christmas_Sleigh), while the game works a group out again as each mod's roles load, before this pack's own, so a bare id would log a warning at every server start though the group comes out the same.",
+  "IncludeRoles": [ "*Christmas_Sleigh", "*Christmas_Sleigh_Gun", "*Christmas_Thief_Chief" ],
+  "Tags": {
+    "ZigRank": [ "Boss" ]
+  }
+}

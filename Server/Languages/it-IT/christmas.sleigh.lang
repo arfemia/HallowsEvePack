@@ -1,0 +1,61 @@
+# Christmas - the stolen sleigh: Santa's quest The Stolen Sleigh and his lines for it, the Thieves' Camp
+# and its lines, the Thief Chief's fight's notices, his Boss Kill Claim, the Sleigh Bell and Toy Sleigh
+# offers, Santa's way-in line, the Sleigh Saver achievement and title, and the sleigh's part of the
+# Christmas Almanac. Keys are written bare: the library finds each one by its tail, whatever this file is
+# called. Numbers ride {0} and come from the content files, so a retune never touches a translation. The
+# names of the Thief Chief, his reindeer and Santa's parked sleigh are in npcs.lang, and the bell's, the
+# gear's and the two keepsakes' in items.lang.
+
+# ---- Santa's quest ----
+quest.christmas_stolen_sleigh.title = La Slitta Rubata
+quest.christmas_stolen_sleigh.flavor = Il Capo dei Ladri è volato via con la mia slitta, coi regali ancora sul retro. Suona il tuo Campanello della Slitta vicino a me e ti mando a cercarlo all'Accampamento dei Ladri. Riporta indietro la mia slitta, poi vieni a dirmelo.
+objective.christmas.save_the_sleigh = Salva la slitta di Babbo Natale dal Capo dei Ladri
+dialogue.christmas_santa.sleigh_offer.text = Brutte notizie, temo. Il <b>Capo dei Ladri</b> in persona si è avvicinato di soppiatto mentre caricavo ed è volato via con la mia <b>slitta</b>, coi regali ancora sul retro.\nSi nasconde all'<b>Accampamento dei Ladri</b>. Prendi questo <b>Campanello della Slitta</b>. Suonalo qui e ti mando a cercarlo. Porta degli amici.
+dialogue.christmas_santa.sleigh_offer.opt.accept = La riprendo io.
+dialogue.christmas_santa.sleigh_brief.text = Scegli <b>Portami all'Accampamento dei Ladri</b> e suona il tuo <b>Campanello della Slitta</b>. Porta degli amici, se puoi.\nLe sue <b>Renne di Ferro</b> fanno la guardia all'accampamento, e quando sono a terra ti verrà addosso con la mia slitta. Hai perso il campanello? <b>Bram</b> li vende sul <b>prato</b>.
+dialogue.christmas_santa.sleigh_ready.text = Ecco la mia slitta, e non manca nemmeno un regalo. Oh oh oh.\nIl Natale è salvo, ed è merito tuo. Tieni, questo è per te.
+dialogue.christmas_santa.sleigh_ready.opt.turnin = Ecco la tua slitta, Babbo Natale.
+
+# ---- Santa's way in ----
+dialogue.christmas_sleigh_line.opt.enter = Portami all'Accampamento dei Ladri. (costa un Campanello della Slitta, dal negozio di Bram)
+
+# ---- The Thieves' Camp ----
+dungeon.christmas_thieves_camp.name = L'Accampamento dei Ladri
+dungeon.christmas_thieves_camp.description = L'accampamento del Capo dei Ladri nella neve, dove ha portato la slitta di Babbo Natale coi regali ancora sul retro. Porta degli amici, e copriti bene.
+dungeon.christmas_thieves_camp.goal = Batti le sue Renne di Ferro e il Capo dei Ladri piomba giù sulla slitta di Babbo Natale. Togliti dagli anelli sotto i tuoi piedi prima che arrivino i suoi colpi, e quando il regalo sul retro si apre, mettiti sotto la slitta o dietro una pila di regali.
+dungeon.christmas_thieves_camp.cost_hint = Bram vende i Campanelli della Slitta nel suo negozio dopo che hai aiutato Babbo Natale alla Vigilia di Natale.
+dungeon.christmas_thieves_camp.confirm = Suona il Campanello
+dungeon.christmas_thieves_camp.chest = La tua ricompensa ti aspetta nel forziere dove è caduto.
+
+# ---- The Thief Chief's fight ----
+notify.christmas_sleigh_engaged = Il Capo dei Ladri piomba giù sulla slitta di Babbo Natale!
+notify.christmas_sleigh_engaged.sub = Abbattilo e Babbo Natale riavrà la sua slitta.
+notify.christmas_sleigh_gun = Il regalo sulla slitta è un cannone! Quando si apre, mettiti sotto la slitta o dietro una pila di regali.
+notify.christmas_sleigh_crashed = La slitta precipita! Finisci il Capo dei Ladri a piedi.
+notify.christmas_sleigh_defeated = Il Capo dei Ladri scivola via nella neve. La slitta di Babbo Natale è salva!
+notify.christmas_sleigh_defeated.sub = La tua parte: {0}%, in {1, number} secondi.
+notify.christmas_sleigh_wiped = Il Capo dei Ladri si tiene la slitta, per ora.
+notify.christmas_sleigh_wiped.sub = Togliti dagli anelli prima che arrivino i suoi colpi, e quando il regalo si apre, mettiti sotto la slitta o dietro una pila di regali.
+claim.christmas_sleigh_chase = Il Capo dei Ladri: Uccisione Boss
+
+# ---- Bram's bells and Santa's toy ----
+shop.christmas_offer_sleigh_bell.title = Campanello della Slitta
+shop.christmas_offer_sleigh_bell.desc = Un campanello di scorta della slitta di Babbo Natale. Suonane uno vicino a Babbo Natale e manda te e i tuoi amici all'Accampamento dei Ladri.
+shop.christmas_offer_toy_sleigh.title = Slitta Giocattolo
+shop.christmas_offer_toy_sleigh.desc = Una piccola copia della slitta di Babbo Natale coi regali sul retro. Piazzala dove vuoi.
+
+# ---- Achievement and title ----
+achievement.christmas_sleigh_saver.title = Salvatore della Slitta {0}
+achievement.christmas_sleigh_saver.desc = Sconfiggi il Capo dei Ladri all'Accampamento dei Ladri e salva la slitta di Babbo Natale.
+title.christmas_sleigh_saver.name = Il Salvatore della Slitta
+title.christmas_sleigh_saver.flavor = Ha ripreso la slitta di Babbo Natale al Capo dei Ladri.
+title.christmas_sleigh_saver.display = {0} il Salvatore della Slitta
+
+# ---- The stolen sleigh in the Almanac ----
+almanac.christmas.sleighs_saved = Slitte salvate
+almanac.christmas.sleigh.title = La Slitta Rubata
+almanac.christmas.sleigh.line = Il Capo dei Ladri è scappato con la slitta di Babbo Natale dopo la Vigilia di Natale. Babbo Natale ti dà un Campanello della Slitta e manda te e i tuoi amici all'Accampamento dei Ladri a riprenderla.
+almanac.christmas.source.sleigh_bell = Babbo Natale te ne dà uno quando ti chiede di riprendere la sua slitta, e Bram li vende dopo che hai aiutato Babbo Natale alla Vigilia di Natale. Suonane uno vicino a Babbo Natale per andare all'Accampamento dei Ladri.
+almanac.christmas.source.sleigh_gear = Il Capo dei Ladri ogni tanto ne lascia un paio la prima volta che lo batti ogni giorno.
+almanac.christmas.source.toy_sleigh = In vendita nel negozio di Babbo Natale quando sei il Preferito di Babbo Natale, e una volta ogni tanto il Capo dei Ladri ne lascia una.
+almanac.christmas.source.reindeer_figure = Ogni tanto il Capo dei Ladri ne lascia una la prima volta che lo batti ogni giorno.

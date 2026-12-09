@@ -1,0 +1,40 @@
+{
+  "$Comment": [
+    "What the Thief Chief's Boss Kill Claim (Rewards/Christmas/Christmas_Sleigh_Chase) pays, for the first",
+    "win each day. Every roll is read on its own: the first has no Chance, so it always pays and the Claim",
+    "is never empty; the next four are the chances at his loot: the Sleigh Driver's Gloves (about 1 in 6),",
+    "the Sleigh Driver's Boots (1 in 10), the Iron Reindeer Figure (1 in 20) and the Toy Sleigh (3 in",
+    "100), the last two keepsakes to set on a shelf. The Claim is not scaled by each player's share of the",
+    "fight, so everyone who fought him rolls these odds. The Almanac's Christmas grid lists what this",
+    "table pays, so change them together. Mmo_Christmas_Sleigh_Chase.json adds Defense XP where MMO Skill",
+    "Tree runs. Chance is a percent from 0 to 100. A companion mod adds rolls with a file naming this",
+    "table in ContributesTo."
+  ],
+  "Name": "Christmas_Sleigh_Chase",
+  "Rolls": [
+    {
+      "Grants": {
+        "Rewards": [
+          { "Kind": "Currency", "Params": { "Currency": "Christmas_Coins", "Amount": "8" } },
+          { "Kind": "Currency", "Params": { "Currency": "Seasons_Of_Orbis_Festival_Token", "Amount": "1" } }
+        ]
+      }
+    },
+    {
+      "Chance": { "Base": 16.7 },
+      "Grants": { "Items": [ { "Item": "Christmas_Sleigh_Driver_Gloves", "Count": 1 } ] }
+    },
+    {
+      "Chance": { "Base": 10.0 },
+      "Grants": { "Items": [ { "Item": "Christmas_Sleigh_Driver_Boots", "Count": 1 } ] }
+    },
+    {
+      "Chance": { "Base": 5.0 },
+      "Grants": { "Items": [ { "Item": "Christmas_Iron_Reindeer_Figure", "Count": 1 } ] }
+    },
+    {
+      "Chance": { "Base": 3.0 },
+      "Grants": { "Items": [ { "Item": "Christmas_Toy_Sleigh", "Count": 1 } ] }
+    }
+  ]
+}

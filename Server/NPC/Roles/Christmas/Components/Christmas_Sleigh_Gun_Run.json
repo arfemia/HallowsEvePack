@@ -1,0 +1,852 @@
+{
+  "$Comment": [
+    "How Santa's stolen sleigh flies in the second phase of its fight, once the present on its back has become a gun. Its gun form's role (Christmas_Sleigh_Gun) names this file in CombatAdditionalBehaviorComponent. It is the first phase's flight (Christmas_Sleigh_Chase, which explains the dive, engage, swing, swoop, strafing run, unstick and return) without the laps and with the gun sweep added; a change to a shared move belongs in both. The role's fresh start at the swap gives every timer here its first value again.",
+    "",
+    "Gun sweep: the sweep comes first whenever it is due (FirstSweepAfter into the phase, then SweepGap after the last one began), cutting short a low fight or following a swing or a strafing run. The sleigh flies to the point 3 blocks above the camp's centre (Sweep_Point, its spawn plus 0, 3, 6, directly over the fight's entity), until it is within SweepReach or SweepApproachLimit runs out; then an even chance (SweepLeftWeight against SweepRightWeight) picks a left or a right sweep, and it keeps to that point for SweepTime while it runs the sweep once with the NPC Attack action (SweepLeft or SweepRight, the root interactions Root_Christmas_Sleigh_Sweep_Left and _Right). The sweep itself, in Christmas_Sleigh_Sweep_Left, takes the frost plating off, opens the present, spins the barrels up, turns the gun a full circle while it fires a ring of 24 shots, closes the present and puts the plating back: five seconds, inside SweepTime. The Attack skips aiming (SkipAiming, so AvoidFriendlyFire must be off) and its head is told to do nothing (HeadMotion Nothing), so the template never turns it to aim; the shots are fixed to the world, not to its heading. Then it dives.",
+    "",
+    "A flier never hovers still: it keeps moving at its template's least air speed, so it drifts a block or two round the sweep point while the sweep runs, which is why the shots ignore its heading. Every point is an Offset from where it spawned (Christmas_Sleigh_Marker, 6 blocks north of the camp's centre), the same as the first phase's flight. The timers, flags and position slots are this file's own Christmas_Sleigh_ names."
+  ],
+  "Type": "Component",
+  "Class": "Instruction",
+  "Interface": "Hytale.Instruction.Combat",
+  "DefaultState": ".Dive",
+  "Parameters": {
+    "DiveReach": {
+      "Value": 4,
+      "Description": "How close to its target a dive must bring it before it fights low."
+    },
+    "DiveTimeLimit": {
+      "Value": [ 4, 4 ],
+      "Description": "Seconds a dive may take before it fights low wherever it is."
+    },
+    "DiveSpeed": {
+      "Value": 1,
+      "Description": "Its speed on a dive, relative to its role's MotionFlyMaxHorizontalSpeed."
+    },
+    "EngageTime": {
+      "Value": [ 6, 9 ],
+      "Description": "Seconds it fights low over its target after each dive or swoop before it breaks off."
+    },
+    "SwingTime": {
+      "Value": [ 4, 6 ],
+      "Description": "Seconds each high swing lasts before it dives back."
+    },
+    "SwingLegTime": {
+      "Value": [ 1.5, 2.5 ],
+      "Description": "Seconds it flies toward one random point of the swing oval before picking another."
+    },
+    "SwingSpeed": {
+      "Value": 1,
+      "Description": "Its speed on a swing, relative to its role's MotionFlyMaxHorizontalSpeed."
+    },
+    "FirstSwoopAfter": {
+      "Value": [ 10, 10 ],
+      "Description": "Seconds into this phase before the end of a swing or strafing run may become its first swoop."
+    },
+    "SwoopGap": {
+      "Value": [ 14, 20 ],
+      "Description": "Seconds after one swoop starts before another may come."
+    },
+    "SwoopRange": {
+      "Value": 20,
+      "Description": "How close its target must be when a swing or strafing run ends for it to swoop instead of diving."
+    },
+    "SwoopLockLimit": {
+      "Value": [ 3, 3 ],
+      "Description": "Seconds it may try to lock on before it gives up the swoop and dives."
+    },
+    "FirstLineAfter": {
+      "Value": [ 12, 12 ],
+      "Description": "Seconds into this phase before a break-off may become its first strafing run."
+    },
+    "LineGap": {
+      "Value": [ 24, 30 ],
+      "Description": "Seconds after one strafing run starts before another may come."
+    },
+    "LineLegLimit": {
+      "Value": [ 4, 4 ],
+      "Description": "Seconds it may take to reach the start of a strafing run (else it gives the run up), and again to fly it, before it moves on."
+    },
+    "LineReach": {
+      "Value": 3,
+      "Description": "How close it must come to either end of a strafing run to count as there."
+    },
+    "LineSpeed": {
+      "Value": 1,
+      "Description": "Its speed on a strafing run, relative to its role's MotionFlyMaxHorizontalSpeed."
+    },
+    "LineDrop": {
+      "Value": "Root_Christmas_Sleigh_Strafe_Drop",
+      "Description": "The root interaction dropped onto each ring of a strafing run. It should fall from high above, under two seconds."
+    },
+    "PresentOpenTime": {
+      "Value": [ 1, 1 ],
+      "Description": "Seconds the present takes to open, and again for the barrels to spin up, before a strafing run starts; the length of the Open_Present and Spin_Up animations."
+    },
+    "PresentCloseTime": {
+      "Value": [ 1.2, 1.2 ],
+      "Description": "Seconds after the present starts to close before its animation slot is cleared; a little over the Close_Present animation."
+    },
+    "SweepLeft": {
+      "Value": "Root_Christmas_Sleigh_Sweep_Left",
+      "Description": "The root interaction of a sweep turning left; it must carry the Attack tag."
+    },
+    "SweepRight": {
+      "Value": "Root_Christmas_Sleigh_Sweep_Right",
+      "Description": "The root interaction of a sweep turning right; it must carry the Attack tag."
+    },
+    "SweepLeftWeight": {
+      "Value": 1,
+      "Description": "The odds of a left sweep: this weight against SweepRightWeight."
+    },
+    "SweepRightWeight": {
+      "Value": 1,
+      "Description": "The odds of a right sweep."
+    },
+    "FirstSweepAfter": {
+      "Value": [ 4, 4 ],
+      "Description": "Seconds into this phase before its first sweep."
+    },
+    "SweepGap": {
+      "Value": [ 16, 20 ],
+      "Description": "Seconds after one sweep begins before another may come."
+    },
+    "SweepApproachLimit": {
+      "Value": [ 5, 5 ],
+      "Description": "Seconds it may take to reach the sweep point before it sweeps from wherever it is."
+    },
+    "SweepReach": {
+      "Value": 1.5,
+      "Description": "How close to the sweep point it must come before it sweeps."
+    },
+    "SweepApproachSpeed": {
+      "Value": 1,
+      "Description": "Its speed flying to the sweep point, relative to its role's MotionFlyMaxHorizontalSpeed."
+    },
+    "SweepHoverSpeed": {
+      "Value": 0.4,
+      "Description": "Its speed keeping to the sweep point while it sweeps, relative to its role's MotionFlyMaxHorizontalSpeed."
+    },
+    "SweepTime": {
+      "Value": [ 6, 6 ],
+      "Description": "Seconds it keeps to the sweep point once the sweep starts; keep it over the sweep's five seconds."
+    },
+    "UnstickTime": {
+      "Value": [ 1, 1 ],
+      "Description": "Seconds it spends flying clear of a block it touched before it carries on with its move."
+    },
+    "ReturnSpeed": {
+      "Value": 1,
+      "Description": "Its speed flying back over the camp when its fight calls it back, relative to its role's MotionFlyMaxHorizontalSpeed."
+    },
+    "ReturnReach": {
+      "Value": 4,
+      "Description": "How close to the point above the camp's centre it must come before the return ends in a swing."
+    },
+    "ReturnTimeLimit": {
+      "Value": [ 6, 6 ],
+      "Description": "Seconds a return may take before it swings from wherever it is."
+    }
+  },
+  "Content": {
+    "Continue": true,
+    "Instructions": [
+      {
+        "$Comment": "Once, the first time this form fights: every timer this file waits on gets its first value and the range it restarts from.",
+        "Continue": true,
+        "Sensor": {
+          "Type": "Flag",
+          "Name": "Christmas_Sleigh_Run_Started",
+          "Set": false
+        },
+        "Actions": [
+          { "Type": "SetFlag", "Name": "Christmas_Sleigh_Run_Started" },
+          { "Type": "TimerStart", "Name": "Christmas_Sleigh_Dive", "StartValueRange": { "Compute": "DiveTimeLimit" }, "RestartValueRange": { "Compute": "DiveTimeLimit" } },
+          { "Type": "TimerStart", "Name": "Christmas_Sleigh_Swoop_Wait", "StartValueRange": { "Compute": "FirstSwoopAfter" }, "RestartValueRange": { "Compute": "SwoopGap" } },
+          { "Type": "TimerStart", "Name": "Christmas_Sleigh_Line_Wait", "StartValueRange": { "Compute": "FirstLineAfter" }, "RestartValueRange": { "Compute": "LineGap" } },
+          { "Type": "TimerStart", "Name": "Christmas_Sleigh_Sweep_Wait", "StartValueRange": { "Compute": "FirstSweepAfter" }, "RestartValueRange": { "Compute": "SweepGap" } }
+        ]
+      },
+      {
+        "$Comment": "A moment after the present started to close: its animation slot is cleared, so the closed present rests in the model's own pose and the sweep's animations play on a clean model.",
+        "Continue": true,
+        "Sensor": {
+          "Type": "And",
+          "Sensors": [
+            { "Type": "Flag", "Name": "Christmas_Sleigh_Present_Closing" },
+            { "Type": "Timer", "Name": "Christmas_Sleigh_Present_Close", "State": "Stopped" }
+          ]
+        },
+        "Actions": [
+          { "Type": "PlayAnimation", "Slot": "Action" },
+          { "Type": "SetFlag", "Name": "Christmas_Sleigh_Present_Closing", "SetTo": false }
+        ]
+      },
+      {
+        "$Comment": "Called back: its fight's script notifies it with Orbis_Boss_Leash while it is past its LeashRange. In any move but a swoop it breaks off and returns.",
+        "Sensor": {
+          "Type": "And",
+          "Sensors": [
+            { "Type": "Not", "Sensor": { "Type": "State", "State": ".Return" } },
+            { "Type": "Not", "Sensor": { "Type": "State", "State": ".Swoop" } },
+            { "Type": "Beacon", "Message": "Orbis_Boss_Leash", "Range": 100 }
+          ]
+        },
+        "Actions": [
+          { "Type": "TimerStart", "Name": "Christmas_Sleigh_Return", "StartValueRange": { "Compute": "ReturnTimeLimit" }, "RestartValueRange": { "Compute": "ReturnTimeLimit" } },
+          { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Return" },
+          { "Type": "State", "State": ".Return" }
+        ]
+      },
+      {
+        "$Comment": "Unstick, armed: its flight touched a block (the blocked flag) in any move but a swoop, and no unstick is running.",
+        "Continue": true,
+        "Sensor": {
+          "Type": "And",
+          "Sensors": [
+            { "Type": "Eval", "Expression": "blocked" },
+            { "Type": "Timer", "Name": "Christmas_Sleigh_Unstick", "State": "Stopped" },
+            { "Type": "Not", "Sensor": { "Type": "State", "State": ".Swoop" } }
+          ]
+        },
+        "Actions": [
+          { "Type": "TimerStart", "Name": "Christmas_Sleigh_Unstick", "StartValueRange": { "Compute": "UnstickTime" }, "RestartValueRange": { "Compute": "UnstickTime" } },
+          { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Unstick" }
+        ]
+      },
+      {
+        "$Comment": "Unstick, running: the template's own stuck move, a Wander toward its combat band. Every other move waits for it.",
+        "Sensor": {
+          "Type": "And",
+          "Sensors": [
+            { "Type": "Timer", "Name": "Christmas_Sleigh_Unstick", "State": "Running" },
+            { "Type": "Not", "Sensor": { "Type": "State", "State": ".Swoop" } }
+          ]
+        },
+        "BodyMotion": {
+          "Type": "Wander",
+          "DesiredAltitudeWeight": 1,
+          "RelativeSpeed": 1,
+          "MinWalkTime": 1,
+          "MaxWalkTime": 1,
+          "MaxHeadingChange": 180,
+          "TestsPerTick": 8
+        }
+      },
+      {
+        "$Comment": "Return: the present closes if it stood open, then at full speed to the point 9 blocks above the camp's centre, then a swing. Out of time (ReturnTimeLimit) it swings from wherever it is.",
+        "Sensor": {
+          "Type": "State",
+          "State": ".Return"
+        },
+        "Instructions": [
+          {
+            "Continue": true,
+            "Sensor": { "Type": "Flag", "Name": "Christmas_Sleigh_Present_Open" },
+            "Actions": [
+              { "Type": "PlayAnimation", "Animation": "Close_Present", "Slot": "Action" },
+              { "Type": "SetFlag", "Name": "Christmas_Sleigh_Present_Open", "SetTo": false },
+              { "Type": "SetFlag", "Name": "Christmas_Sleigh_Present_Closing" },
+              { "Type": "TimerStart", "Name": "Christmas_Sleigh_Present_Close", "StartValueRange": { "Compute": "PresentCloseTime" }, "RestartValueRange": { "Compute": "PresentCloseTime" } },
+              { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Present_Close" }
+            ]
+          },
+          {
+            "Continue": true,
+            "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "Leash", "Range": 0.1 }, "Offset": [ 0, 9, 6 ] },
+            "Actions": [ { "Type": "StorePosition", "Slot": "Christmas_Sleigh_Return_Point" } ]
+          },
+          {
+            "Sensor": {
+              "Type": "Or",
+              "Sensors": [
+                { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Return_Point", "Range": { "Compute": "ReturnReach" } },
+                { "Type": "Timer", "Name": "Christmas_Sleigh_Return", "State": "Stopped" }
+              ]
+            },
+            "Actions": [
+              { "Type": "TimerStart", "Name": "Christmas_Sleigh_Swing", "StartValueRange": { "Compute": "SwingTime" }, "RestartValueRange": { "Compute": "SwingTime" } },
+              { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Swing" },
+              { "Type": "State", "State": ".Swing" }
+            ]
+          },
+          {
+            "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Return_Point", "Range": 200 },
+            "BodyMotion": { "Type": "Seek", "DesiredAltitudeWeight": 0, "RelativeSpeed": { "Compute": "ReturnSpeed" }, "SlowDownDistance": 2, "StopDistance": 1 }
+          }
+        ]
+      },
+      {
+        "$Comment": "Dive: straight at a point just above its target, into sword reach.",
+        "Sensor": {
+          "Type": "State",
+          "State": ".Dive"
+        },
+        "Instructions": [
+          {
+            "Sensor": {
+              "Type": "Or",
+              "Sensors": [
+                { "Type": "Target", "Range": { "Compute": "DiveReach" } },
+                { "Type": "Timer", "Name": "Christmas_Sleigh_Dive", "State": "Stopped" }
+              ]
+            },
+            "Actions": [
+              { "Type": "TimerStart", "Name": "Christmas_Sleigh_Engage", "StartValueRange": { "Compute": "EngageTime" }, "RestartValueRange": { "Compute": "EngageTime" } },
+              { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Engage" },
+              { "Type": "State", "State": ".Engage" }
+            ]
+          },
+          {
+            "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "Target" }, "Offset": [ 0, 2, 0 ] },
+            "BodyMotion": {
+              "Type": "Seek",
+              "DesiredAltitudeWeight": 0,
+              "RelativeSpeed": { "Compute": "DiveSpeed" },
+              "SlowDownDistance": 4,
+              "StopDistance": 1
+            }
+          }
+        ]
+      },
+      {
+        "$Comment": "Engage: no move of its own, so the template's chase holds it low over its target. A due sweep cuts it short; otherwise, when EngageTime runs out, a strafing run if one is due, else a swing.",
+        "Sensor": {
+          "Type": "State",
+          "State": ".Engage"
+        },
+        "Instructions": [
+          {
+            "$Comment": "A sweep, as soon as one is due.",
+            "Sensor": { "Type": "Timer", "Name": "Christmas_Sleigh_Sweep_Wait", "State": "Stopped" },
+            "Actions": [
+              { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Sweep_Wait" },
+              { "Type": "TimerStart", "Name": "Christmas_Sleigh_Sweep_Approach", "StartValueRange": { "Compute": "SweepApproachLimit" }, "RestartValueRange": { "Compute": "SweepApproachLimit" } },
+              { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Sweep_Approach" },
+              { "Type": "State", "State": ".Sweep_Approach" }
+            ]
+          },
+          {
+            "$Comment": "A strafing run, once LineGap has passed since the last (FirstLineAfter for the first) and it has a target to aim the row at. The present starts to open now.",
+            "Sensor": {
+              "Type": "And",
+              "Sensors": [
+                { "Type": "Timer", "Name": "Christmas_Sleigh_Engage", "State": "Stopped" },
+                { "Type": "Timer", "Name": "Christmas_Sleigh_Line_Wait", "State": "Stopped" },
+                { "Type": "Target" }
+              ]
+            },
+            "Actions": [
+              { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Line_Wait" },
+              { "Type": "SetFlag", "Name": "Christmas_Sleigh_Line_Set", "SetTo": false },
+              { "Type": "SetFlag", "Name": "Christmas_Sleigh_Line_Lit", "SetTo": false },
+              { "Type": "SetFlag", "Name": "Christmas_Sleigh_Line_Spun", "SetTo": false },
+              { "Type": "SetFlag", "Name": "Christmas_Sleigh_Present_Closing", "SetTo": false },
+              { "Type": "SetFlag", "Name": "Christmas_Sleigh_Present_Open" },
+              { "Type": "PlayAnimation", "Animation": "Open_Present", "Slot": "Action" },
+              { "Type": "TimerStart", "Name": "Christmas_Sleigh_Present_Wait", "StartValueRange": { "Compute": "PresentOpenTime" }, "RestartValueRange": { "Compute": "PresentOpenTime" } },
+              { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Present_Wait" },
+              { "Type": "TimerStart", "Name": "Christmas_Sleigh_Line_Leg", "StartValueRange": { "Compute": "LineLegLimit" }, "RestartValueRange": { "Compute": "LineLegLimit" } },
+              { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Line_Leg" },
+              { "Type": "State", "State": ".Line_Approach" }
+            ]
+          },
+          {
+            "$Comment": "Otherwise a swing.",
+            "Sensor": { "Type": "Timer", "Name": "Christmas_Sleigh_Engage", "State": "Stopped" },
+            "Actions": [
+              { "Type": "TimerStart", "Name": "Christmas_Sleigh_Swing", "StartValueRange": { "Compute": "SwingTime" }, "RestartValueRange": { "Compute": "SwingTime" } },
+              { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Swing" },
+              { "Type": "State", "State": ".Swing" }
+            ]
+          }
+        ]
+      },
+      {
+        "$Comment": "Sweep, first leg: to the point 3 blocks above the camp's centre, then an even chance of a left or a right sweep.",
+        "Sensor": {
+          "Type": "State",
+          "State": ".Sweep_Approach"
+        },
+        "Instructions": [
+          {
+            "Continue": true,
+            "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "Leash", "Range": 0.1 }, "Offset": [ 0, 3, 6 ] },
+            "Actions": [ { "Type": "StorePosition", "Slot": "Christmas_Sleigh_Sweep_Point" } ]
+          },
+          {
+            "Sensor": {
+              "Type": "Or",
+              "Sensors": [
+                { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Sweep_Point", "Range": { "Compute": "SweepReach" } },
+                { "Type": "Timer", "Name": "Christmas_Sleigh_Sweep_Approach", "State": "Stopped" }
+              ]
+            },
+            "Actions": [
+              { "Type": "SetFlag", "Name": "Christmas_Sleigh_Sweep_Fired", "SetTo": false },
+              { "Type": "TimerStart", "Name": "Christmas_Sleigh_Sweep", "StartValueRange": { "Compute": "SweepTime" }, "RestartValueRange": { "Compute": "SweepTime" } },
+              { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Sweep" },
+              {
+                "Type": "Random",
+                "Actions": [
+                  { "Weight": { "Compute": "SweepLeftWeight" }, "Action": { "Type": "State", "State": ".Sweep_Left" } },
+                  { "Weight": { "Compute": "SweepRightWeight" }, "Action": { "Type": "State", "State": ".Sweep_Right" } }
+                ]
+              }
+            ]
+          },
+          {
+            "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Sweep_Point", "Range": 200 },
+            "BodyMotion": { "Type": "Seek", "DesiredAltitudeWeight": 0, "RelativeSpeed": { "Compute": "SweepApproachSpeed" }, "SlowDownDistance": 4, "StopDistance": 0.5 }
+          }
+        ]
+      },
+      {
+        "$Comment": "Sweep turning left: the sweep runs once (the Attack, then the Fired flag, in order), while it keeps to the sweep point with its head left alone, until SweepTime runs out; then it dives.",
+        "Sensor": {
+          "Type": "State",
+          "State": ".Sweep_Left"
+        },
+        "Instructions": [
+          {
+            "Sensor": { "Type": "Timer", "Name": "Christmas_Sleigh_Sweep", "State": "Stopped" },
+            "Actions": [
+              { "Type": "TimerStart", "Name": "Christmas_Sleigh_Dive", "StartValueRange": { "Compute": "DiveTimeLimit" }, "RestartValueRange": { "Compute": "DiveTimeLimit" } },
+              { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Dive" },
+              { "Type": "State", "State": ".Dive" }
+            ]
+          },
+          {
+            "Continue": true,
+            "Sensor": { "Type": "Flag", "Name": "Christmas_Sleigh_Sweep_Fired", "Set": false },
+            "ActionsBlocking": true,
+            "Actions": [
+              { "Type": "Attack", "Attack": { "Compute": "SweepLeft" }, "SkipAiming": true, "AvoidFriendlyFire": false, "AttackPauseRange": [ 0, 0 ] },
+              { "Type": "SetFlag", "Name": "Christmas_Sleigh_Sweep_Fired" }
+            ]
+          },
+          {
+            "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Sweep_Point", "Range": 200 },
+            "BodyMotion": { "Type": "Seek", "DesiredAltitudeWeight": 0, "RelativeSpeed": { "Compute": "SweepHoverSpeed" }, "SlowDownDistance": 3, "StopDistance": 0.5 },
+            "HeadMotion": { "Type": "Nothing" }
+          }
+        ]
+      },
+      {
+        "$Comment": "Sweep turning right: the same with the right sweep.",
+        "Sensor": {
+          "Type": "State",
+          "State": ".Sweep_Right"
+        },
+        "Instructions": [
+          {
+            "Sensor": { "Type": "Timer", "Name": "Christmas_Sleigh_Sweep", "State": "Stopped" },
+            "Actions": [
+              { "Type": "TimerStart", "Name": "Christmas_Sleigh_Dive", "StartValueRange": { "Compute": "DiveTimeLimit" }, "RestartValueRange": { "Compute": "DiveTimeLimit" } },
+              { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Dive" },
+              { "Type": "State", "State": ".Dive" }
+            ]
+          },
+          {
+            "Continue": true,
+            "Sensor": { "Type": "Flag", "Name": "Christmas_Sleigh_Sweep_Fired", "Set": false },
+            "ActionsBlocking": true,
+            "Actions": [
+              { "Type": "Attack", "Attack": { "Compute": "SweepRight" }, "SkipAiming": true, "AvoidFriendlyFire": false, "AttackPauseRange": [ 0, 0 ] },
+              { "Type": "SetFlag", "Name": "Christmas_Sleigh_Sweep_Fired" }
+            ]
+          },
+          {
+            "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Sweep_Point", "Range": 200 },
+            "BodyMotion": { "Type": "Seek", "DesiredAltitudeWeight": 0, "RelativeSpeed": { "Compute": "SweepHoverSpeed" }, "SlowDownDistance": 3, "StopDistance": 0.5 },
+            "HeadMotion": { "Type": "Nothing" }
+          }
+        ]
+      },
+      {
+        "$Comment": "Swing: high and fast between random points on an oval round the camp's centre, until SwingTime runs out (then Break_End).",
+        "Sensor": {
+          "Type": "State",
+          "State": ".Swing"
+        },
+        "Instructions": [
+          {
+            "Sensor": { "Type": "Timer", "Name": "Christmas_Sleigh_Swing", "State": "Stopped" },
+            "Actions": [ { "Type": "State", "State": ".Break_End" } ]
+          },
+          {
+            "Type": "Random",
+            "ExecuteFor": { "Compute": "SwingLegTime" },
+            "Instructions": [
+              {
+                "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "Leash", "Range": 0.1 }, "Offset": [ 0, 9, -6 ] },
+                "BodyMotion": { "Type": "Seek", "DesiredAltitudeWeight": 0, "RelativeSpeed": { "Compute": "SwingSpeed" }, "SlowDownDistance": 2, "StopDistance": 1 }
+              },
+              {
+                "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "Leash", "Range": 0.1 }, "Offset": [ 12, 9, -1 ] },
+                "BodyMotion": { "Type": "Seek", "DesiredAltitudeWeight": 0, "RelativeSpeed": { "Compute": "SwingSpeed" }, "SlowDownDistance": 2, "StopDistance": 1 }
+              },
+              {
+                "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "Leash", "Range": 0.1 }, "Offset": [ 15, 10, 6 ] },
+                "BodyMotion": { "Type": "Seek", "DesiredAltitudeWeight": 0, "RelativeSpeed": { "Compute": "SwingSpeed" }, "SlowDownDistance": 2, "StopDistance": 1 }
+              },
+              {
+                "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "Leash", "Range": 0.1 }, "Offset": [ 12, 9, 15 ] },
+                "BodyMotion": { "Type": "Seek", "DesiredAltitudeWeight": 0, "RelativeSpeed": { "Compute": "SwingSpeed" }, "SlowDownDistance": 2, "StopDistance": 1 }
+              },
+              {
+                "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "Leash", "Range": 0.1 }, "Offset": [ 0, 9, 20 ] },
+                "BodyMotion": { "Type": "Seek", "DesiredAltitudeWeight": 0, "RelativeSpeed": { "Compute": "SwingSpeed" }, "SlowDownDistance": 2, "StopDistance": 1 }
+              },
+              {
+                "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "Leash", "Range": 0.1 }, "Offset": [ -12, 9, 15 ] },
+                "BodyMotion": { "Type": "Seek", "DesiredAltitudeWeight": 0, "RelativeSpeed": { "Compute": "SwingSpeed" }, "SlowDownDistance": 2, "StopDistance": 1 }
+              },
+              {
+                "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "Leash", "Range": 0.1 }, "Offset": [ -15, 10, 6 ] },
+                "BodyMotion": { "Type": "Seek", "DesiredAltitudeWeight": 0, "RelativeSpeed": { "Compute": "SwingSpeed" }, "SlowDownDistance": 2, "StopDistance": 1 }
+              },
+              {
+                "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "Leash", "Range": 0.1 }, "Offset": [ -12, 9, -1 ] },
+                "BodyMotion": { "Type": "Seek", "DesiredAltitudeWeight": 0, "RelativeSpeed": { "Compute": "SwingSpeed" }, "SlowDownDistance": 2, "StopDistance": 1 }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "$Comment": "Break_End: a swing or a strafing run is over and it is high. A sweep if one is due; else a swoop when one is due and its target is within SwoopRange; else a dive.",
+        "Sensor": {
+          "Type": "State",
+          "State": ".Break_End"
+        },
+        "Instructions": [
+          {
+            "Sensor": { "Type": "Timer", "Name": "Christmas_Sleigh_Sweep_Wait", "State": "Stopped" },
+            "Actions": [
+              { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Sweep_Wait" },
+              { "Type": "TimerStart", "Name": "Christmas_Sleigh_Sweep_Approach", "StartValueRange": { "Compute": "SweepApproachLimit" }, "RestartValueRange": { "Compute": "SweepApproachLimit" } },
+              { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Sweep_Approach" },
+              { "Type": "State", "State": ".Sweep_Approach" }
+            ]
+          },
+          {
+            "Sensor": {
+              "Type": "And",
+              "Sensors": [
+                { "Type": "Timer", "Name": "Christmas_Sleigh_Swoop_Wait", "State": "Stopped" },
+                { "Type": "Target", "Range": { "Compute": "SwoopRange" } }
+              ]
+            },
+            "Actions": [
+              { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Swoop_Wait" },
+              { "Type": "TimerStart", "Name": "Christmas_Sleigh_Swoop_Lock", "StartValueRange": { "Compute": "SwoopLockLimit" }, "RestartValueRange": { "Compute": "SwoopLockLimit" } },
+              { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Swoop_Lock" },
+              { "Type": "State", "State": ".Swoop" }
+            ]
+          },
+          {
+            "Actions": [
+              { "Type": "TimerStart", "Name": "Christmas_Sleigh_Dive", "StartValueRange": { "Compute": "DiveTimeLimit" }, "RestartValueRange": { "Compute": "DiveTimeLimit" } },
+              { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Dive" },
+              { "Type": "State", "State": ".Dive" }
+            ]
+          }
+        ]
+      },
+      {
+        "$Comment": "Swoop: the game's Charge on its flier, as in the first phase: lock on, a one-second wind-up with the barrels spinning up, then 20 blocks a second down through its target's spot.",
+        "Sensor": {
+          "Type": "State",
+          "State": ".Swoop"
+        },
+        "Instructions": [
+          {
+            "Sensor": { "Type": "Target", "Range": 30 },
+            "Instructions": [
+              {
+                "Continue": true,
+                "Sensor": { "Type": "Target", "Range": 30 },
+                "BodyMotion": {
+                  "Type": "Charge",
+                  "ClearOnceOnStateChange": true,
+                  "RelativeTurnSpeed": 1,
+                  "LockedOnToleranceAngle": 10,
+                  "LockedOnDurationRange": [ 0.5, 0.5 ],
+                  "WindingUpDurationRange": [ 1, 1 ],
+                  "PostChargeDurationRange": [ 0.5, 0.5 ],
+                  "WindingUpUninterruptable": true,
+                  "WindingUpRelativeTurnSpeed": 0,
+                  "ChargeRelativeSpeed": 0,
+                  "ChargeAbsoluteSpeed": 20,
+                  "ChargeDistanceRange": [ 30, 30 ],
+                  "ChargeAccelerationDistance": 2,
+                  "ChargeDecelerationDistance": 0,
+                  "EntityStopsCharge": false,
+                  "KnockbackThreshold": 1000000,
+                  "BlockCollisionInteraction": "",
+                  "NPCCollisionInteraction": "",
+                  "PlayerCollisionInteraction": "Root_NPC_Skeleton_Burnt_Praetorian_Charge_Hit"
+                },
+                "HeadMotion": { "Type": "Aim", "RelativeTurnSpeed": 0.5 }
+              },
+              {
+                "Sensor": { "Type": "ChargeState", "States": [ "LostTarget", "Aiming", "LockedOn", "InStopRange" ] },
+                "Instructions": [
+                  {
+                    "Sensor": { "Type": "Timer", "Name": "Christmas_Sleigh_Swoop_Lock", "State": "Stopped" },
+                    "Actions": [
+                      { "Type": "TimerStart", "Name": "Christmas_Sleigh_Dive", "StartValueRange": { "Compute": "DiveTimeLimit" }, "RestartValueRange": { "Compute": "DiveTimeLimit" } },
+                      { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Dive" },
+                      { "Type": "State", "State": ".Dive" }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Sensor": { "Type": "ChargeState", "States": [ "WindingUp" ] },
+                "Instructions": [
+                  {
+                    "Continue": true,
+                    "Sensor": { "Type": "Any", "Once": true },
+                    "Actions": [
+                      { "Type": "PlayAnimation", "Animation": "Spin_Up", "Slot": "Action" },
+                      { "Type": "PlaySound", "SoundEventId": "SFX_Gobliterator_Rocket_Barrage_Pre" },
+                      { "Type": "ApplyEntityEffect", "UseTarget": false, "EntityEffect": "Hallows_Eve_Horseman_Swoop_Glow" }
+                    ]
+                  },
+                  {
+                    "Sensor": { "Type": "Target", "Once": true },
+                    "Actions": [
+                      {
+                        "Type": "ProjectToGround",
+                        "Actions": [
+                          {
+                            "Type": "ForEach",
+                            "Actions": [
+                              { "Type": "SpawnParticles", "PositionSource": "Sensor", "ParticleSystem": "Feastmaster_Slam_Warning", "Scale": 1.7 }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Sensor": { "Type": "ChargeState", "Once": true, "States": [ "Obstructed", "Finished", "EntityHit", "Knockback" ] },
+                "Actions": [
+                  { "Type": "PlayAnimation", "Slot": "Action" },
+                  { "Type": "TimerStart", "Name": "Christmas_Sleigh_Engage", "StartValueRange": { "Compute": "EngageTime" }, "RestartValueRange": { "Compute": "EngageTime" } },
+                  { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Engage" },
+                  { "Type": "State", "State": ".Engage" }
+                ]
+              }
+            ]
+          },
+          {
+            "Actions": [
+              { "Type": "TimerStart", "Name": "Christmas_Sleigh_Dive", "StartValueRange": { "Compute": "DiveTimeLimit" }, "RestartValueRange": { "Compute": "DiveTimeLimit" } },
+              { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Dive" },
+              { "Type": "State", "State": ".Dive" }
+            ]
+          }
+        ]
+      },
+      {
+        "$Comment": "Strafing run, first leg, as in the first phase: the start 10 above where its target stands and Line_Far are stored; it climbs to the start while the present opens and the barrels spin up, then chooses the row's direction from the start and begins the pass, or gives the run up if it cannot reach the start in time.",
+        "Sensor": {
+          "Type": "State",
+          "State": ".Line_Approach"
+        },
+        "Instructions": [
+          {
+            "Continue": true,
+            "Sensor": { "Type": "Flag", "Name": "Christmas_Sleigh_Line_Set", "Set": false },
+            "Instructions": [
+              {
+                "Continue": true,
+                "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "Target" }, "Offset": [ 0, 10, 0 ] },
+                "Actions": [ { "Type": "StorePosition", "Slot": "Christmas_Sleigh_Line_Mid" } ]
+              },
+              {
+                "Continue": true,
+                "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "Leash", "Range": 0.1 }, "Offset": [ 0, 0, -194 ] },
+                "Actions": [ { "Type": "StorePosition", "Slot": "Christmas_Sleigh_Line_Far" } ]
+              },
+              {
+                "Continue": true,
+                "Actions": [ { "Type": "SetFlag", "Name": "Christmas_Sleigh_Line_Set" } ]
+              }
+            ]
+          },
+          {
+            "Continue": true,
+            "Sensor": {
+              "Type": "And",
+              "Sensors": [
+                { "Type": "Flag", "Name": "Christmas_Sleigh_Line_Spun", "Set": false },
+                { "Type": "Timer", "Name": "Christmas_Sleigh_Present_Wait", "State": "Stopped" }
+              ]
+            },
+            "Actions": [
+              { "Type": "PlayAnimation", "Animation": "Spin_Up", "Slot": "Action" },
+              { "Type": "SetFlag", "Name": "Christmas_Sleigh_Line_Spun" },
+              { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Present_Wait" }
+            ]
+          },
+          {
+            "$Comment": "Spun up and at the start, which stands over the spot its target stood on: the camp half is that spot's (within 200 blocks of Line_Far means the north half, so the row runs south; else north), the far end is stored 22 blocks from the start toward the camp's middle, and the pass begins at full speed.",
+            "Sensor": {
+              "Type": "And",
+              "Sensors": [
+                { "Type": "Flag", "Name": "Christmas_Sleigh_Line_Spun" },
+                { "Type": "Timer", "Name": "Christmas_Sleigh_Present_Wait", "State": "Stopped" },
+                { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Line_Mid", "Range": { "Compute": "LineReach" } }
+              ]
+            },
+            "Instructions": [
+              {
+                "Continue": true,
+                "Actions": [ { "Type": "SetFlag", "Name": "Christmas_Sleigh_Line_South", "SetTo": false } ]
+              },
+              {
+                "Continue": true,
+                "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Line_Far", "Range": 200 },
+                "Actions": [ { "Type": "SetFlag", "Name": "Christmas_Sleigh_Line_South" } ]
+              },
+              {
+                "Continue": true,
+                "Sensor": { "Type": "Flag", "Name": "Christmas_Sleigh_Line_South" },
+                "Instructions": [
+                  {
+                    "Continue": true,
+                    "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Line_Mid", "Range": 200 }, "Offset": [ 0, 0, 22 ] },
+                    "Actions": [ { "Type": "StorePosition", "Slot": "Christmas_Sleigh_Line_End" } ]
+                  }
+                ]
+              },
+              {
+                "Continue": true,
+                "Sensor": { "Type": "Flag", "Name": "Christmas_Sleigh_Line_South", "Set": false },
+                "Instructions": [
+                  {
+                    "Continue": true,
+                    "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Line_Mid", "Range": 200 }, "Offset": [ 0, 0, -22 ] },
+                    "Actions": [ { "Type": "StorePosition", "Slot": "Christmas_Sleigh_Line_End" } ]
+                  }
+                ]
+              },
+              {
+                "Actions": [
+                  { "Type": "PlayAnimation", "Animation": "Full_Speed", "Slot": "Action" },
+                  { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Line_Leg" },
+                  { "Type": "State", "State": ".Line_Pass" }
+                ]
+              }
+            ]
+          },
+          {
+            "$Comment": "Spun up but the leg took too long to reach the start: the run is given up, the present closes and the break-off ends.",
+            "Sensor": {
+              "Type": "And",
+              "Sensors": [
+                { "Type": "Flag", "Name": "Christmas_Sleigh_Line_Spun" },
+                { "Type": "Timer", "Name": "Christmas_Sleigh_Present_Wait", "State": "Stopped" },
+                { "Type": "Timer", "Name": "Christmas_Sleigh_Line_Leg", "State": "Stopped" }
+              ]
+            },
+            "Actions": [
+              { "Type": "PlayAnimation", "Animation": "Close_Present", "Slot": "Action" },
+              { "Type": "SetFlag", "Name": "Christmas_Sleigh_Present_Open", "SetTo": false },
+              { "Type": "SetFlag", "Name": "Christmas_Sleigh_Present_Closing" },
+              { "Type": "TimerStart", "Name": "Christmas_Sleigh_Present_Close", "StartValueRange": { "Compute": "PresentCloseTime" }, "RestartValueRange": { "Compute": "PresentCloseTime" } },
+              { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Present_Close" },
+              { "Type": "State", "State": ".Break_End" }
+            ]
+          },
+          {
+            "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Line_Mid", "Range": 200 },
+            "BodyMotion": { "Type": "Seek", "DesiredAltitudeWeight": 0, "RelativeSpeed": { "Compute": "LineSpeed" }, "SlowDownDistance": 2, "StopDistance": 1 }
+          }
+        ]
+      },
+      {
+        "$Comment": "Strafing run, second leg, as in the first phase: six rings and their snowballs from the start toward the camp's middle, the pass over them, the present closing at the far end.",
+        "Sensor": {
+          "Type": "State",
+          "State": ".Line_Pass"
+        },
+        "Instructions": [
+          {
+            "Continue": true,
+            "Sensor": { "Type": "Flag", "Name": "Christmas_Sleigh_Line_Lit", "Set": false },
+            "Instructions": [
+              {
+                "Continue": true,
+                "Sensor": { "Type": "Flag", "Name": "Christmas_Sleigh_Line_South" },
+                "Instructions": [
+                  {
+                    "Continue": true,
+                    "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Line_Mid", "Range": 200 },
+                    "Actions": [
+                      { "Type": "AdjustPosition", "Offset": [ 0, 0, 0 ], "Actions": [ { "Type": "ProjectToGround", "Actions": [ { "Type": "ForEach", "Actions": [ { "Type": "SpawnParticles", "PositionSource": "Sensor", "ParticleSystem": "Stalactite_Ground_Indicator" } ] }, { "Type": "ForEach", "Actions": [ { "Type": "SpawnInteraction", "PositionSource": "Sensor", "Interaction": { "Compute": "LineDrop" }, "OrientationSource": "Absolute" } ] } ] } ] },
+                      { "Type": "AdjustPosition", "Offset": [ 0, 0, 4 ], "Actions": [ { "Type": "ProjectToGround", "Actions": [ { "Type": "ForEach", "Actions": [ { "Type": "SpawnParticles", "PositionSource": "Sensor", "ParticleSystem": "Stalactite_Ground_Indicator" } ] }, { "Type": "ForEach", "Actions": [ { "Type": "SpawnInteraction", "PositionSource": "Sensor", "Interaction": { "Compute": "LineDrop" }, "OrientationSource": "Absolute" } ] } ] } ] },
+                      { "Type": "AdjustPosition", "Offset": [ 0, 0, 8 ], "Actions": [ { "Type": "ProjectToGround", "Actions": [ { "Type": "ForEach", "Actions": [ { "Type": "SpawnParticles", "PositionSource": "Sensor", "ParticleSystem": "Stalactite_Ground_Indicator" } ] }, { "Type": "ForEach", "Actions": [ { "Type": "SpawnInteraction", "PositionSource": "Sensor", "Interaction": { "Compute": "LineDrop" }, "OrientationSource": "Absolute" } ] } ] } ] },
+                      { "Type": "AdjustPosition", "Offset": [ 0, 0, 12 ], "Actions": [ { "Type": "ProjectToGround", "Actions": [ { "Type": "ForEach", "Actions": [ { "Type": "SpawnParticles", "PositionSource": "Sensor", "ParticleSystem": "Stalactite_Ground_Indicator" } ] }, { "Type": "ForEach", "Actions": [ { "Type": "SpawnInteraction", "PositionSource": "Sensor", "Interaction": { "Compute": "LineDrop" }, "OrientationSource": "Absolute" } ] } ] } ] },
+                      { "Type": "AdjustPosition", "Offset": [ 0, 0, 16 ], "Actions": [ { "Type": "ProjectToGround", "Actions": [ { "Type": "ForEach", "Actions": [ { "Type": "SpawnParticles", "PositionSource": "Sensor", "ParticleSystem": "Stalactite_Ground_Indicator" } ] }, { "Type": "ForEach", "Actions": [ { "Type": "SpawnInteraction", "PositionSource": "Sensor", "Interaction": { "Compute": "LineDrop" }, "OrientationSource": "Absolute" } ] } ] } ] },
+                      { "Type": "AdjustPosition", "Offset": [ 0, 0, 20 ], "Actions": [ { "Type": "ProjectToGround", "Actions": [ { "Type": "ForEach", "Actions": [ { "Type": "SpawnParticles", "PositionSource": "Sensor", "ParticleSystem": "Stalactite_Ground_Indicator" } ] }, { "Type": "ForEach", "Actions": [ { "Type": "SpawnInteraction", "PositionSource": "Sensor", "Interaction": { "Compute": "LineDrop" }, "OrientationSource": "Absolute" } ] } ] } ] }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Continue": true,
+                "Sensor": { "Type": "Flag", "Name": "Christmas_Sleigh_Line_South", "Set": false },
+                "Instructions": [
+                  {
+                    "Continue": true,
+                    "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Line_Mid", "Range": 200 },
+                    "Actions": [
+                      { "Type": "AdjustPosition", "Offset": [ 0, 0, 0 ], "Actions": [ { "Type": "ProjectToGround", "Actions": [ { "Type": "ForEach", "Actions": [ { "Type": "SpawnParticles", "PositionSource": "Sensor", "ParticleSystem": "Stalactite_Ground_Indicator" } ] }, { "Type": "ForEach", "Actions": [ { "Type": "SpawnInteraction", "PositionSource": "Sensor", "Interaction": { "Compute": "LineDrop" }, "OrientationSource": "Absolute" } ] } ] } ] },
+                      { "Type": "AdjustPosition", "Offset": [ 0, 0, -4 ], "Actions": [ { "Type": "ProjectToGround", "Actions": [ { "Type": "ForEach", "Actions": [ { "Type": "SpawnParticles", "PositionSource": "Sensor", "ParticleSystem": "Stalactite_Ground_Indicator" } ] }, { "Type": "ForEach", "Actions": [ { "Type": "SpawnInteraction", "PositionSource": "Sensor", "Interaction": { "Compute": "LineDrop" }, "OrientationSource": "Absolute" } ] } ] } ] },
+                      { "Type": "AdjustPosition", "Offset": [ 0, 0, -8 ], "Actions": [ { "Type": "ProjectToGround", "Actions": [ { "Type": "ForEach", "Actions": [ { "Type": "SpawnParticles", "PositionSource": "Sensor", "ParticleSystem": "Stalactite_Ground_Indicator" } ] }, { "Type": "ForEach", "Actions": [ { "Type": "SpawnInteraction", "PositionSource": "Sensor", "Interaction": { "Compute": "LineDrop" }, "OrientationSource": "Absolute" } ] } ] } ] },
+                      { "Type": "AdjustPosition", "Offset": [ 0, 0, -12 ], "Actions": [ { "Type": "ProjectToGround", "Actions": [ { "Type": "ForEach", "Actions": [ { "Type": "SpawnParticles", "PositionSource": "Sensor", "ParticleSystem": "Stalactite_Ground_Indicator" } ] }, { "Type": "ForEach", "Actions": [ { "Type": "SpawnInteraction", "PositionSource": "Sensor", "Interaction": { "Compute": "LineDrop" }, "OrientationSource": "Absolute" } ] } ] } ] },
+                      { "Type": "AdjustPosition", "Offset": [ 0, 0, -16 ], "Actions": [ { "Type": "ProjectToGround", "Actions": [ { "Type": "ForEach", "Actions": [ { "Type": "SpawnParticles", "PositionSource": "Sensor", "ParticleSystem": "Stalactite_Ground_Indicator" } ] }, { "Type": "ForEach", "Actions": [ { "Type": "SpawnInteraction", "PositionSource": "Sensor", "Interaction": { "Compute": "LineDrop" }, "OrientationSource": "Absolute" } ] } ] } ] },
+                      { "Type": "AdjustPosition", "Offset": [ 0, 0, -20 ], "Actions": [ { "Type": "ProjectToGround", "Actions": [ { "Type": "ForEach", "Actions": [ { "Type": "SpawnParticles", "PositionSource": "Sensor", "ParticleSystem": "Stalactite_Ground_Indicator" } ] }, { "Type": "ForEach", "Actions": [ { "Type": "SpawnInteraction", "PositionSource": "Sensor", "Interaction": { "Compute": "LineDrop" }, "OrientationSource": "Absolute" } ] } ] } ] }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Continue": true,
+                "Actions": [ { "Type": "SetFlag", "Name": "Christmas_Sleigh_Line_Lit" } ]
+              }
+            ]
+          },
+          {
+            "Sensor": {
+              "Type": "Or",
+              "Sensors": [
+                { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Line_End", "Range": { "Compute": "LineReach" } },
+                { "Type": "Timer", "Name": "Christmas_Sleigh_Line_Leg", "State": "Stopped" }
+              ]
+            },
+            "Actions": [
+              { "Type": "PlayAnimation", "Animation": "Close_Present", "Slot": "Action" },
+              { "Type": "SetFlag", "Name": "Christmas_Sleigh_Present_Open", "SetTo": false },
+              { "Type": "SetFlag", "Name": "Christmas_Sleigh_Present_Closing" },
+              { "Type": "TimerStart", "Name": "Christmas_Sleigh_Present_Close", "StartValueRange": { "Compute": "PresentCloseTime" }, "RestartValueRange": { "Compute": "PresentCloseTime" } },
+              { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Present_Close" },
+              { "Type": "State", "State": ".Break_End" }
+            ]
+          },
+          {
+            "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Line_End", "Range": 200 },
+            "BodyMotion": { "Type": "Seek", "DesiredAltitudeWeight": 0, "RelativeSpeed": { "Compute": "LineSpeed" }, "SlowDownDistance": 2, "StopDistance": 1 }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$Comment": "Adds 600 to the stolen sleigh's maximum health while its fight has at least 4 players in it: its fight's script applies it as the sleigh rises, one step per player up to 5, then refills it (Christmas_Sleigh_Scale_TopUp), since a higher maximum leaves its current health where it was. It stays on through the whole fight, the gun form and the Thief Chief on foot included, since all three are one creature. Amount is the health one more player adds; change the four steps together.",
+  "RawStatModifiers": {
+    "Health": [
+      {
+        "Amount": 600,
+        "CalculationType": "Additive",
+        "Target": "Max"
+      }
+    ]
+  },
+  "OverlapBehavior": "Ignore",
+  "Infinite": true,
+  "RemovalBehavior": "Infinite"
+}

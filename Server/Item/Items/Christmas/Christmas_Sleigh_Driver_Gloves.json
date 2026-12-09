@@ -1,0 +1,35 @@
+{
+  "$Comment": "The Sleigh Driver's Gloves, one of the two pieces of Santa's driving gear the Thief Chief's Boss Kill Claim can pay (ZiggfreedCommon/Lootables/SeasonsOfOrbis/Christmas_Sleigh_Chase.json). A full item body with no Parent, so it inherits no recipe and nobody crafts it: it wears the game's own wool gloves (Armor_Wool_Hands's model) in Santa red with white fur cuffs (Items/Christmas/Sleigh_Driver/Hands_Texture.png and its icon, which tools/derive_art.py recolours from the game's wool texture and icon), with a little more armour than wool gloves: 10% less Ice damage, the cold the sleigh's gun fires, and more Health. It belongs to no gear set. Raise or lower an Amount to tune it. Tags.ZigLevel asks for Defense 35 to wear it (the best level the player ever reached), behind MMO Skill Tree's Gear levels switch (Tags.ZigLevelFeature); gear a player already had when gear levels arrived keeps working for them, and a server owner frees or retunes it with a ZigLevel group gate in mods/ziggfreedcommon/use-gates.json.",
+  "TranslationProperties": {
+    "Name": "items.Christmas_Sleigh_Driver_Gloves.name",
+    "Description": "items.Christmas_Sleigh_Driver_Gloves.description"
+  },
+  "Quality": "Rare",
+  "ItemLevel": 35,
+  "PlayerAnimationsId": "Block",
+  "ItemSoundSetId": "ISS_Armor_Cloth",
+  "Categories": ["Items.Armors"],
+  "Icon": "Icons/ItemsGenerated/Christmas_Sleigh_Driver_Gloves.png",
+  "IconProperties": {"Rotation": [22.5, 45, 22.5], "Scale": 0.71, "Translation": [-0.9, -11.7]},
+  "Model": "Items/Armors/Wool/Hands.blockymodel",
+  "Texture": "Items/Christmas/Sleigh_Driver/Hands_Texture.png",
+  "Interactions": {
+    "Primary": {"Interactions": [{"Type": "EquipItem"}]},
+    "Secondary": {"Interactions": [{"Type": "EquipItem"}]}
+  },
+  "Armor": {
+    "ArmorSlot": "Hands",
+    "BaseDamageResistance": 0,
+    "DamageResistance": {
+      "Physical": [{"Amount": 0.04, "CalculationType": "Percent"}],
+      "Projectile": [{"Amount": 0.06, "CalculationType": "Percent"}],
+      "Ice": [{"Amount": 0.10, "CalculationType": "Percent"}]
+    },
+    "StatModifiers": {
+      "Health": [{"Amount": 8, "CalculationType": "Additive"}]
+    }
+  },
+  "MaxDurability": 140,
+  "DurabilityLossOnHit": 0.5,
+  "Tags": {"Type": ["Armor"], "Family": ["Christmas"], "ZigLevel": ["Defense:35"], "ZigLevelFeature": ["mmoskilltree:Gear_Levels"]}
+}

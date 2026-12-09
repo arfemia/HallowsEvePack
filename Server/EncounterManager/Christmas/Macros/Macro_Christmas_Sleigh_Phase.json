@@ -1,0 +1,216 @@
+{
+  "$Comment": [
+    "One of the stolen sleigh's later phases: its fight's Phase2Behavior (the present gun) and",
+    "Phase3Behavior (the crash, the Thief Chief on foot) both run this, each forwarded its own settings",
+    "(Christmas_Sleigh_Encounter.json). The swap of form itself is the transition's (the game's",
+    "Gobliterator macro); this macro does what follows it.",
+    "",
+    "The first moment the phase sees the boss bound in the Boss slot, it raises ArmedFlag (so all of this",
+    "happens once per try), runs ClearInteraction where he stands (none when empty: the crash takes the",
+    "present gun's plating off this way), puts Effect on him (none when empty: the gun phase puts the",
+    "plating on), moves the music to MusicPhase, raises AddCount of AddRole around the fight's entity and",
+    "PropCount of PropRole PropDistance blocks from it (none when either is empty: the crash parks Santa's",
+    "sleigh there), and shows every member Moment.",
+    "",
+    "With LandedFlag named, the phase also lands him: the transition into it left him invulnerable, and",
+    "LandingSeconds later he can be hurt again and ClearInteraction runs once more where he stands. The",
+    "swap to his foot form already ends any sweep still running as the sleigh crashed, so this second",
+    "clear is only a safety, in case anything left plating on him. With LandedFlag empty nothing of the",
+    "landing runs. Give each phase its own ArmedFlag, LandedFlag and LandingTimer,",
+    "and clear every flag here in Macro_Christmas_Sleigh_Reset, so the next try plays them again."
+  ],
+  "Class": "Instruction",
+  "Type": "Component",
+  "Interface": "Hytale.Instruction.Encounter.Phase.Behavior",
+  "Parameters": {
+    "ArmedFlag": {
+      "Value": "Christmas_Sleigh_P2_Armed",
+      "Description": "The flag that marks this phase's start as played, so it plays once per try."
+    },
+    "Effect": {
+      "Value": "",
+      "Description": "The effect put on the boss as the phase starts. Empty puts none."
+    },
+    "ClearInteraction": {
+      "Value": "",
+      "Description": "The root interaction run where the boss stands as the phase starts (and again as he lands), to take an effect off him. Empty runs none."
+    },
+    "LandingSeconds": {
+      "Value": [ 2, 2 ],
+      "Description": "Seconds the boss stays invulnerable after the transition into this phase, when LandedFlag is named."
+    },
+    "LandedFlag": {
+      "Value": "",
+      "Description": "The flag that marks the landing as done. Empty skips the landing, for a phase whose transition leaves the boss open to hits."
+    },
+    "LandingTimer": {
+      "Value": "Christmas_Sleigh_P3_Landing",
+      "Description": "The timer holding LandingSeconds. Give each phase that lands its own name."
+    },
+    "AddRole": {
+      "Value": "",
+      "Description": "The creature that rises around the fight's entity as the phase starts. Empty raises none."
+    },
+    "AddCount": {
+      "Value": [ 2, 2 ],
+      "Description": "How many of AddRole rise, as a [min, max] range."
+    },
+    "PropRole": {
+      "Value": "",
+      "Description": "A still prop raised as the phase starts. Empty raises none."
+    },
+    "PropCount": {
+      "Value": [ 1, 1 ],
+      "Description": "How many of PropRole rise, as a [min, max] range."
+    },
+    "PropDistance": {
+      "Value": [ 6, 6 ],
+      "Description": "Blocks from the fight's entity to where PropRole stands, as a [min, max] range."
+    },
+    "MusicPhase": {
+      "Value": "Phase2",
+      "Description": "The music's phase as this phase starts: Phase2 or Phase3."
+    },
+    "Moment": {
+      "Value": "",
+      "Description": "The FeedbackMoment every member is shown as the phase starts. Empty shows nothing."
+    },
+    "Range": {
+      "Value": 80,
+      "Description": "How far from the script's entity the boss is looked for."
+    }
+  },
+  "Content": {
+    "Continue": true,
+    "Sensor": {
+      "Type": "Any"
+    },
+    "Instructions": [
+      {
+        "$Comment": "As the phase starts: the clear, the effect, the music, the adds, the prop, the landing timer and the news, once.",
+        "Continue": true,
+        "Sensor": {
+          "Type": "And",
+          "Sensors": [
+            {
+              "Type": "Target",
+              "TargetSlot": "Boss",
+              "Range": { "Compute": "Range" }
+            },
+            {
+              "Type": "Flag",
+              "Name": { "Compute": "ArmedFlag" },
+              "Set": false
+            }
+          ]
+        },
+        "Actions": [
+          {
+            "Type": "SetFlag",
+            "Name": { "Compute": "ArmedFlag" }
+          },
+          {
+            "Enabled": { "Compute": "!isEmpty(ClearInteraction)" },
+            "Type": "SpawnInteraction",
+            "PositionSource": "Sensor",
+            "Interaction": { "Compute": "ClearInteraction" },
+            "OrientationSource": "Absolute"
+          },
+          {
+            "Enabled": { "Compute": "!isEmpty(Effect)" },
+            "Type": "ApplyEntityEffect",
+            "EntityEffect": { "Compute": "Effect" },
+            "UseTarget": true
+          },
+          {
+            "Type": "SetEncounterAudioState",
+            "AudioState": "AudioState_Goblin_Boss_Phase",
+            "Value": { "Compute": "MusicPhase" }
+          },
+          {
+            "Enabled": { "Compute": "!isEmpty(AddRole)" },
+            "Type": "Spawn",
+            "Kind": { "Compute": "AddRole" },
+            "SpawnAngle": 360,
+            "DistanceRange": [ 4, 8 ],
+            "CountRange": { "Compute": "AddCount" }
+          },
+          {
+            "Enabled": { "Compute": "!isEmpty(PropRole)" },
+            "Type": "Spawn",
+            "Kind": { "Compute": "PropRole" },
+            "SpawnAngle": 360,
+            "DistanceRange": { "Compute": "PropDistance" },
+            "CountRange": { "Compute": "PropCount" }
+          },
+          {
+            "$Comment": "A timer starts only once in the script's life, so every try re-arms it with TimerRestart.",
+            "Enabled": { "Compute": "!isEmpty(LandedFlag)" },
+            "Type": "TimerStart",
+            "Name": { "Compute": "LandingTimer" },
+            "StartValueRange": { "Compute": "LandingSeconds" },
+            "RestartValueRange": { "Compute": "LandingSeconds" },
+            "Repeating": false
+          },
+          {
+            "Enabled": { "Compute": "!isEmpty(LandedFlag)" },
+            "Type": "TimerRestart",
+            "Name": { "Compute": "LandingTimer" }
+          },
+          {
+            "Enabled": { "Compute": "!isEmpty(Moment)" },
+            "Type": "ZigFeedback",
+            "Moment": { "Compute": "Moment" },
+            "ToMembers": true
+          }
+        ]
+      },
+      {
+        "$Comment": "He has landed: he can be hurt again, and anything still on him from the flight comes off.",
+        "Enabled": { "Compute": "!isEmpty(LandedFlag)" },
+        "Continue": true,
+        "Sensor": {
+          "Type": "And",
+          "Sensors": [
+            {
+              "Type": "Target",
+              "TargetSlot": "Boss",
+              "Range": { "Compute": "Range" }
+            },
+            {
+              "Type": "Flag",
+              "Name": { "Compute": "ArmedFlag" }
+            },
+            {
+              "Type": "Flag",
+              "Name": { "Compute": "LandedFlag" },
+              "Set": false
+            },
+            {
+              "Type": "Timer",
+              "Name": { "Compute": "LandingTimer" },
+              "State": "Stopped"
+            }
+          ]
+        },
+        "Actions": [
+          {
+            "Type": "SetTargetNPCInvulnerable",
+            "Invulnerable": false
+          },
+          {
+            "Enabled": { "Compute": "!isEmpty(ClearInteraction)" },
+            "Type": "SpawnInteraction",
+            "PositionSource": "Sensor",
+            "Interaction": { "Compute": "ClearInteraction" },
+            "OrientationSource": "Absolute"
+          },
+          {
+            "Type": "SetFlag",
+            "Name": { "Compute": "LandedFlag" }
+          }
+        ]
+      }
+    ]
+  }
+}

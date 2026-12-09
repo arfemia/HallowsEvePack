@@ -162,3 +162,16 @@ Christmas_Recipe_Tomas_Loaf.name = Rezept: Tomas' Weihnachtsbrot
 Christmas_Recipe_Tomas_Loaf.description = Lehrt das Rezept für <item is="Christmas_Tomas_Loaf"/>. Back es auf einem Kochherd aus Teig und Baumharz, <color is="#ffffff">2</color> auf einmal.\n\nStellt sofort <color is="#ffffff">5%</color> Gesundheit wieder her und gewährt:\n\n• <color is="#ffffff">Flinke Füße</color>\n• <color is="#ffffff">Innere Wärme</color>\n\nDauer: <color is="#ffffff">10:00</color>
 Christmas_Reindeer_Suit.name = Rentieranzug
 Christmas_Reindeer_Suit.description = Ein Bündel Rentierkleidung, Geweih und rote Nase inklusive, genau deine Größe. Klick mit rechts, um den Anzug anzuziehen und für <color is="#ffffff">30:00</color> wie eines der Rentiere des Weihnachtsmanns auszusehen. Gib /zigcostume off ein, um ihn früher auszuziehen. Elsie die Weberin verkauft ihn in ihrem Weihnachtsladen. Frag sie, wie du ihn verdienst.
+
+# Christmas - the stolen sleigh: the bell that opens the Thieves' Camp, the Thief Chief's gear and the two keepsakes.
+Christmas_Sleigh_Bell.name = Schlittenglocke
+Christmas_Sleigh_Bell.description = Eine Glocke vom eigenen Schlitten des Weihnachtsmanns. Läute sie beim <b>Weihnachtsmann</b> im Vergessenen Tempel, dann schickt er dich und deine Gruppe zum <b>Diebeslager</b>, solange Weihnachten läuft.\n\nDer Weihnachtsmann gibt dir eine, wenn er dich bittet, seinen Schlitten zurückzuholen. Bram verkauft weitere in seinem Weihnachtsladen, sobald du dem Weihnachtsmann an Heiligabend geholfen hast.
+Christmas_Sleigh_Driver_Gloves.name = Schlittenfahrer-Handschuhe
+Christmas_Sleigh_Driver_Gloves.description = Warme Handschuhe, um in einer kalten Nacht die Zügel zu halten. Solange du sie trägst, erleidest du <color is="#ffffff">10%</color> weniger Eisschaden und etwas weniger durch Schläge und Pfeile, und sie geben dir etwas mehr Gesundheit. Der Geschenkdieb-Chef lässt manchmal ein Paar zurück, wenn du ihn zum ersten Mal am Tag besiegst.
+Christmas_Sleigh_Driver_Boots.name = Schlittenfahrer-Stiefel
+Christmas_Sleigh_Driver_Boots.description = Warme Stiefel für eine lange Nacht auf dem Schlitten. Solange du sie trägst, erleidest du <color is="#ffffff">10%</color> weniger Eisschaden und etwas weniger durch Schläge und Pfeile, und sie geben dir etwas mehr Gesundheit. Der Geschenkdieb-Chef lässt manchmal ein Paar zurück, wenn du ihn zum ersten Mal am Tag besiegst.
+Christmas_Toy_Sleigh.name = Spielzeugschlitten
+Christmas_Toy_Sleigh.description = Eine kleine Kopie vom Schlitten des Weihnachtsmanns, mit den Geschenken hinten drauf. Stell sie auf, wo du willst. Der Weihnachtsmann verkauft einen in seinem Weihnachtsladen, sobald du sein Liebling bist, und ganz selten lässt der Geschenkdieb-Chef einen zurück.
+Christmas_Iron_Reindeer_Figure.name = Eisenrentier-Figur
+Christmas_Iron_Reindeer_Figure.description = Ein winziges Eisenrentier auf einem Sockel, mit roten Augen und allem. Stell es auf, wo du willst. Hin und wieder lässt der Geschenkdieb-Chef eines zurück, wenn du ihn zum ersten Mal am Tag besiegst.
+

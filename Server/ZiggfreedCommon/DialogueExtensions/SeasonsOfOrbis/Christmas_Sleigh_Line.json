@@ -1,0 +1,31 @@
+{
+  "Name": "Christmas_Sleigh_Line",
+  "$Comment": [
+    "Santa's way into the Thieves' Camp, one line on his conversation once the player has taken his quest",
+    "The Stolen Sleigh (christmas_stolen_sleigh): its Conditions show it while that quest is carried,",
+    "waiting to be collected or done, so the camp stays open for the rest of the run after the first win.",
+    "",
+    "It lands on the screens his conversation opens on, after a screen's own lines and before the goodbye",
+    "group, so goodbye stays last. Season names the stolen sleigh's switch",
+    "(CalendarEvents/SeasonsOfOrbis/Christmas_Stolen_Sleigh.json), live while Christmas runs; switch that",
+    "off and the line is gone. Open is the Dungeon destination: picking it opens CommonLib's confirm screen",
+    "with the camp's name and description, the Sleigh Bell, how many the player holds and how many it",
+    "takes; its button spends the bell and sends the player in with their party, and with none the button",
+    "is off and the screen says where Sleigh Bells come from (the dungeon's HintKey). A partymate",
+    "following into a camp their party already holds skips the screen and walks in free. The label names",
+    "the price, since option labels take no number from the file: change it with the dungeon's EntryCost."
+  ],
+  "Season": "Christmas_Stolen_Sleigh",
+  "Dialogues": { "Ids": [ "Christmas_Santa" ] },
+  "Options": [
+    {
+      "LabelKey": "dialogue.christmas_sleigh_line.opt.enter",
+      "Style": "accept",
+      "Presentation": { "Icon": { "Item": "Christmas_Sleigh_Bell" } },
+      "Conditions": [
+        { "Type": "QuestState", "Quest": "christmas_stolen_sleigh", "States": [ "ACTIVE", "COMPLETED_UNCLAIMED", "COMPLETED", "ON_COOLDOWN" ] }
+      ],
+      "Open": { "Type": "Dungeon", "Dungeon": "Christmas_Thieves_Camp" }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$Comment": "One snowball of the stolen sleigh's strafing run, falling straight down onto a ring its flight marked along the row (the Yeti's snowball does the same): it appears 10 blocks above the ring, pointed down, and drops at 6 blocks a second, so a player has about a second and a half after the ring lights to step off it. It is drawn as the Yeti's big lump of snow (Christmas_Yeti_Snowball), which changes nothing it hits. It bursts as Christmas_Sleigh_Strafe_Burst (players only) on whatever it strikes.",
+  "Model": "Christmas_Yeti_Snowball",
+  "SpawnRotationOffset": {"Pitch": -90, "Roll": 0},
+  "Physics": {
+    "Type": "Standard",
+    "Gravity": 0,
+    "TerminalVelocityAir": 50,
+    "TerminalVelocityWater": 15,
+    "RotationMode": "VelocityDamped",
+    "Bounciness": 0.0,
+    "SticksVertically": true
+  },
+  "LaunchForce": 6,
+  "SpawnOffset": {"Z": 10},
+  "UseModelScale": true,
+  "Interactions": {
+    "ProjectileHit": {
+      "Interactions": [
+        "Christmas_Sleigh_Strafe_Burst",
+        {"Type": "RemoveEntity", "Entity": "User"}
+      ]
+    },
+    "ProjectileMiss": {
+      "Interactions": [
+        "Christmas_Sleigh_Strafe_Burst",
+        {"Type": "RemoveEntity", "Entity": "User"}
+      ]
+    }
+  }
+}

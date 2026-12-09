@@ -1,0 +1,4 @@
+{
+  "$Comment": "One snowball of the stolen sleigh's strafing run, the id its flight (Christmas_Sleigh_Chase and Christmas_Sleigh_Gun_Run, LineDrop) spawns at each ringed spot along the row. It runs Christmas_Sleigh_Strafe_Drop.",
+  "Interactions": ["Christmas_Sleigh_Strafe_Drop"]
+}

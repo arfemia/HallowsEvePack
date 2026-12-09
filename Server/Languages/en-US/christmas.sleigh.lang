@@ -1,0 +1,61 @@
+# Christmas - the stolen sleigh: Santa's quest The Stolen Sleigh and his lines for it, the Thieves' Camp
+# and its lines, the Thief Chief's fight's notices, his Boss Kill Claim, the Sleigh Bell and Toy Sleigh
+# offers, Santa's way-in line, the Sleigh Saver achievement and title, and the sleigh's part of the
+# Christmas Almanac. Keys are written bare: the library finds each one by its tail, whatever this file is
+# called. Numbers ride {0} and come from the content files, so a retune never touches a translation. The
+# names of the Thief Chief, his reindeer and Santa's parked sleigh are in npcs.lang, and the bell's, the
+# gear's and the two keepsakes' in items.lang.
+
+# ---- Santa's quest ----
+quest.christmas_stolen_sleigh.title = The Stolen Sleigh
+quest.christmas_stolen_sleigh.flavor = The Thief Chief flew off in my sleigh with the presents still on the back. Ring your Sleigh Bell by me and I'll send you after him to the Thieves' Camp. Bring my sleigh back, then come and tell me.
+objective.christmas.save_the_sleigh = Save Santa's sleigh from the Thief Chief
+dialogue.christmas_santa.sleigh_offer.text = Bad news, I'm afraid. The <b>Thief Chief</b> himself crept up while I was loading and flew off in my <b>sleigh</b> with the presents still on the back.\nHe's hiding out at the <b>Thieves' Camp</b>. Take this <b>Sleigh Bell</b>. Ring it here and I'll send you after him. Bring friends.
+dialogue.christmas_santa.sleigh_offer.opt.accept = I'll get it back.
+dialogue.christmas_santa.sleigh_brief.text = Pick <b>Take me to the Thieves' Camp</b> and ring your <b>Sleigh Bell</b>. Bring friends if you can.\nHis <b>Iron Reindeer</b> guard the camp, and once they're down he'll come at you in my sleigh. Lost your bell? <b>Bram</b> sells them on the <b>meadow</b>.
+dialogue.christmas_santa.sleigh_ready.text = There's my sleigh, and not one present missing. Ho ho ho.\nThat's Christmas saved, and that's your doing. Here, this is for you.
+dialogue.christmas_santa.sleigh_ready.opt.turnin = Here's your sleigh, Santa.
+
+# ---- Santa's way in ----
+dialogue.christmas_sleigh_line.opt.enter = Take me to the Thieves' Camp. (costs a Sleigh Bell, from Bram's shop)
+
+# ---- The Thieves' Camp ----
+dungeon.christmas_thieves_camp.name = The Thieves' Camp
+dungeon.christmas_thieves_camp.description = The Thief Chief's camp out in the snow, where he took Santa's sleigh with the presents still on the back. Bring friends, and wrap up warm.
+dungeon.christmas_thieves_camp.goal = Beat his Iron Reindeer and the Thief Chief swoops in on Santa's sleigh. Step off the rings under your feet before his shots land, and when the present on the back opens, get under the sleigh or behind a pile of presents.
+dungeon.christmas_thieves_camp.cost_hint = Bram sells Sleigh Bells at his shop once you've helped Santa on Christmas Eve.
+dungeon.christmas_thieves_camp.confirm = Ring the Bell
+dungeon.christmas_thieves_camp.chest = Your reward waits in the chest where he fell.
+
+# ---- The Thief Chief's fight ----
+notify.christmas_sleigh_engaged = The Thief Chief swoops in on Santa's sleigh!
+notify.christmas_sleigh_engaged.sub = Bring him down and Santa gets his sleigh back.
+notify.christmas_sleigh_gun = The present on the sleigh is a gun! When it opens, get under the sleigh or behind a pile of presents.
+notify.christmas_sleigh_crashed = The sleigh comes down! Finish the Thief Chief on foot.
+notify.christmas_sleigh_defeated = The Thief Chief slips off into the snow. Santa's sleigh is safe!
+notify.christmas_sleigh_defeated.sub = Your share: {0}%, in {1, number} seconds.
+notify.christmas_sleigh_wiped = The Thief Chief keeps the sleigh, for now.
+notify.christmas_sleigh_wiped.sub = Step off the rings before his shots land, and when the present opens, get under the sleigh or behind a pile of presents.
+claim.christmas_sleigh_chase = The Thief Chief: Boss Kill
+
+# ---- Bram's bells and Santa's toy ----
+shop.christmas_offer_sleigh_bell.title = Sleigh Bell
+shop.christmas_offer_sleigh_bell.desc = A spare bell off Santa's sleigh. Ring one by Santa and he sends you and your friends to the Thieves' Camp.
+shop.christmas_offer_toy_sleigh.title = Toy Sleigh
+shop.christmas_offer_toy_sleigh.desc = A little copy of Santa's sleigh with the presents on the back. Place it anywhere you like.
+
+# ---- Achievement and title ----
+achievement.christmas_sleigh_saver.title = Sleigh Saver {0}
+achievement.christmas_sleigh_saver.desc = Beat the Thief Chief in the Thieves' Camp and save Santa's sleigh.
+title.christmas_sleigh_saver.name = The Sleigh Saver
+title.christmas_sleigh_saver.flavor = Got Santa's sleigh back from the Thief Chief.
+title.christmas_sleigh_saver.display = {0} the Sleigh Saver
+
+# ---- The stolen sleigh in the Almanac ----
+almanac.christmas.sleighs_saved = Sleighs saved
+almanac.christmas.sleigh.title = The Stolen Sleigh
+almanac.christmas.sleigh.line = The Thief Chief made off with Santa's sleigh after Christmas Eve. Santa gives you a Sleigh Bell and sends you and your friends to the Thieves' Camp to get it back.
+almanac.christmas.source.sleigh_bell = Santa gives you one when he asks you to get his sleigh back, and Bram sells them once you've helped Santa on Christmas Eve. Ring one by Santa to go to the Thieves' Camp.
+almanac.christmas.source.sleigh_gear = The Thief Chief sometimes leaves a pair behind the first time you beat him each day.
+almanac.christmas.source.toy_sleigh = Sold at Santa's shop once you're Santa's Favorite, and once in a long while the Thief Chief leaves one behind.
+almanac.christmas.source.reindeer_figure = Once in a while the Thief Chief leaves one behind the first time you beat him each day.

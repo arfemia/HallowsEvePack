@@ -1,0 +1,17 @@
+{
+  "$Comment": "The spot Santa's stolen sleigh rises from (Christmas_Sleigh) in the Thieves' Camp. It stands in the camp's prefab as a marker entity between the tent and the camp's centre, near the fight's own entity, so every fresh copy of the camp brings a fresh one, and the sleigh's flight points are measured from it. ManualTrigger means it never spawns the sleigh on its own: only the fight's script raises it, once the Iron Reindeer guarding the camp are down, and only while its last spawn is gone. RealtimeRespawn and RealtimeRespawnTime are the respawn form every marker must write; a marker that only fires on request never reads them. DeactivationDistance and DeactivationTime are wide so the sleigh is never packed back into the marker mid-fight.",
+  "Model": "NPC_Spawn_Marker",
+  "NPCs": [
+    {
+      "Name": "Christmas_Sleigh",
+      "Weight": 100,
+      "RealtimeRespawnTime": 10
+    }
+  ],
+  "ExclusionRadius": 0,
+  "RealtimeRespawn": true,
+  "MaxDropHeight": 4,
+  "DeactivationDistance": 128,
+  "DeactivationTime": 150,
+  "ManualTrigger": true
+}

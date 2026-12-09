@@ -1,0 +1,41 @@
+{
+  "$Comment": "The stolen sleigh's present-gun animations, played by its gun sweep (Christmas_Sleigh_Sweep_Left and _Right name this file as ItemPlayerAnimationsId, each step naming one entry as ItemAnimationId). Each entry plays one of the sleigh's hand-made .blockyanim files (Common/NPC/Christmas/Sleigh/Animations/) on the flying sleigh's own nodes: the present's doors open and close, the barrels spin up, and the gun turns a full circle left or right while it spins (two seconds, the same two seconds the sweep's 24 shots take). The flying sleigh's model (Models/Christmas/NPC/Christmas_Sleigh.json) carries the same six names as AnimationSets, which its strafing run plays. Looping is off for the doors, which hold their last frame; the spinning ones loop. WiggleWeights is required by the game and does nothing on an NPC.",
+  "WiggleWeights": {
+    "Pitch": 2.5,
+    "PitchDeceleration": 0.1,
+    "Roll": 0.1,
+    "RollDeceleration": 0.1,
+    "X": 2.5,
+    "XDeceleration": 0.1,
+    "Y": 0.1,
+    "YDeceleration": 0.1,
+    "Z": 0.1,
+    "ZDeceleration": 0.1
+  },
+  "Animations": {
+    "Open_Present": {
+      "ThirdPerson": "NPC/Christmas/Sleigh/Animations/Open_Present.blockyanim",
+      "Looping": false
+    },
+    "Spin_Up": {
+      "ThirdPerson": "NPC/Christmas/Sleigh/Animations/Start_Spinning_Barrels.blockyanim",
+      "Looping": true
+    },
+    "Full_Speed": {
+      "ThirdPerson": "NPC/Christmas/Sleigh/Animations/Spinning_Barrels_Full_Speed.blockyanim",
+      "Looping": true
+    },
+    "Spin_Left": {
+      "ThirdPerson": "NPC/Christmas/Sleigh/Animations/Spinning_Barrels_Full_Speed_Spin_Left.blockyanim",
+      "Looping": true
+    },
+    "Spin_Right": {
+      "ThirdPerson": "NPC/Christmas/Sleigh/Animations/Spinning_Barrels_Full_Speed_Spin_Right.blockyanim",
+      "Looping": true
+    },
+    "Close_Present": {
+      "ThirdPerson": "NPC/Christmas/Sleigh/Animations/Close_Present.blockyanim",
+      "Looping": false
+    }
+  }
+}

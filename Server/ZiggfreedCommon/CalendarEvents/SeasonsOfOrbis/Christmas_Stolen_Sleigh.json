@@ -1,0 +1,18 @@
+{
+  "$Comment": [
+    "The stolen sleigh's switch: live while Christmas runs. The file name is the event id. It is a",
+    "condition, not a run, so it has no dates, attendance, Almanac page or banner; Christmas carries its own.",
+    "",
+    "Every file that belongs to the fight for Santa's sleigh names it as its Season: the Thieves' Camp",
+    "(Dungeons/Christmas_Thieves_Camp.json), Santa's quest The Stolen Sleigh",
+    "(Quests/SeasonsOfOrbis/_Christmas/Stolen_Sleigh.json), his way-in line",
+    "(DialogueExtensions/SeasonsOfOrbis/Christmas_Sleigh_Line.json), and the Sleigh Bell and Toy Sleigh",
+    "offers. Set Enabled false here, or write \"Christmas_Stolen_Sleigh\": { \"Enabled\": false } in",
+    "mods/ziggfreedcommon/calendar.json, and all of them vanish while the rest of Christmas runs as before:",
+    "Santa offers no sleigh quest, his line and the two offers are gone, and the camp cannot be opened.",
+    "The Sleigh Saver achievement stays, as every achievement does, and the Almanac's sleigh items show",
+    "locked. /zigcalendar status Christmas_Stolen_Sleigh shows what the server reads."
+  ],
+  "Enabled": true,
+  "Live": { "AnyOf": [ "Christmas" ] }
+}

@@ -1,0 +1,5 @@
+{
+  "$Comment": "The stolen sleigh's gun sweep turning right, the attack its gun form's flight (Christmas_Sleigh_Gun_Run, SweepRight) starts with the NPC Attack action once it hovers over the camp's centre. It runs Christmas_Sleigh_Sweep_Right. The Attack tag is what lets an NPC's Attack action use it at all (the game refuses an untagged one).",
+  "Interactions": ["Christmas_Sleigh_Sweep_Right"],
+  "Tags": {"Attack": ["Ranged"]}
+}

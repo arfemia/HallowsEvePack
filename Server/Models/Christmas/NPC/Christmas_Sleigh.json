@@ -1,0 +1,74 @@
+{
+  "$Comment": "Santa's stolen sleigh in the air, with the Thief Chief in its seat: the look both of the boss's flying forms wear (the chase and the present gun). The sleigh is the artist's own model, texture and animations (Common/NPC/Christmas/Sleigh/), with no game parent, the way the game's own Tank is built: its own Model, Texture, HitBox, EyeHeight and Scale. tools/derive_art.py writes Sleigh_Flying.blockymodel, the sleigh without its light strings and the present on the seat, so the sleigh and its rider together stay under the client's node limit (the parked sleigh keeps the lights). DefaultAttachments seat the Thief Chief: the Trork body in the Chieftain's skin, his red chest, tusks and eyes, and the Santa hat, which GradientSet and GradientId tint red as on the game's Christmas Trork; each hangs from the sleigh's Origin node, so he rides with it. AnimationSets name the six animations the fight plays by name: Open_Present lifts the lid and raises the gun, Spin_Up starts the barrels turning, Full_Speed spins them fast, Spin_Left and Spin_Right also swing the gun a full turn, Close_Present lowers the gun and shuts the lid; the open and close play once, the rest loop. Alerted is the one the game's flying template plays by name when it first spots a player: it names Rest.blockyanim, which moves nothing, so the sleigh carries straight on. MinScale and MaxScale fix its size; the game scales the hitbox, the eye height and the camera with it, so at 2 the sleigh is three blocks across. Light is a warm model light that moves with it; each hex digit is a red, green or blue level from 0 to f.",
+  "Model": "NPC/Christmas/Sleigh/Sleigh_Flying.blockymodel",
+  "Texture": "NPC/Christmas/Sleigh/Sleigh1_Texture.png",
+  "MinScale": 2,
+  "MaxScale": 2,
+  "HitBox": {
+    "Min": {"X": -0.75, "Y": 0, "Z": -0.75},
+    "Max": {"X": 0.75, "Y": 1.2, "Z": 0.75}
+  },
+  "EyeHeight": 1.3,
+  "DefaultAttachments": [
+    {
+      "Model": "NPC/Christmas/Thief_Chief/Thief_Chief_Rider.blockymodel",
+      "Texture": "NPC/Intelligent/Trork/Models/Model_Textures/Chieftain.png"
+    },
+    {
+      "Model": "NPC/Christmas/Thief_Chief/Thief_Chief_Rider_Chest.blockymodel",
+      "Texture": "NPC/Christmas/Thief_Chief/Chest_Red_Texture.png"
+    },
+    {
+      "Model": "NPC/Christmas/Thief_Chief/Thief_Chief_Rider_Tusks.blockymodel",
+      "Texture": "NPC/Intelligent/Trork/Models/Attachments/Chieftain/Tusks_Texture.png"
+    },
+    {
+      "Model": "NPC/Christmas/Thief_Chief/Thief_Chief_Rider_Eyes.blockymodel",
+      "Texture": "NPC/Intelligent/Trork/Models/Attachments/Eyes/Eyes_Textures/Orange.png"
+    },
+    {
+      "Model": "NPC/Christmas/Thief_Chief/Thief_Chief_Rider_Hat.blockymodel",
+      "Texture": "Cosmetics/Head/SantaHat_Texture/SantaHat_Greyscale_Texture.png",
+      "GradientSet": "Colored_Cotton",
+      "GradientId": "Red"
+    }
+  ],
+  "AnimationSets": {
+    "Open_Present": {
+      "Animations": [
+        {"Animation": "NPC/Christmas/Sleigh/Animations/Open_Present.blockyanim", "Looping": false}
+      ]
+    },
+    "Spin_Up": {
+      "Animations": [
+        {"Animation": "NPC/Christmas/Sleigh/Animations/Start_Spinning_Barrels.blockyanim"}
+      ]
+    },
+    "Full_Speed": {
+      "Animations": [
+        {"Animation": "NPC/Christmas/Sleigh/Animations/Spinning_Barrels_Full_Speed.blockyanim"}
+      ]
+    },
+    "Spin_Left": {
+      "Animations": [
+        {"Animation": "NPC/Christmas/Sleigh/Animations/Spinning_Barrels_Full_Speed_Spin_Left.blockyanim"}
+      ]
+    },
+    "Spin_Right": {
+      "Animations": [
+        {"Animation": "NPC/Christmas/Sleigh/Animations/Spinning_Barrels_Full_Speed_Spin_Right.blockyanim"}
+      ]
+    },
+    "Close_Present": {
+      "Animations": [
+        {"Animation": "NPC/Christmas/Sleigh/Animations/Close_Present.blockyanim", "Looping": false}
+      ]
+    },
+    "Alerted": {
+      "Animations": [
+        {"Animation": "NPC/Christmas/Sleigh/Animations/Rest.blockyanim", "Looping": false}
+      ]
+    }
+  },
+  "Light": { "Color": "#b85" }
+}

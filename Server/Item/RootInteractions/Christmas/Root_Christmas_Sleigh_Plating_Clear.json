@@ -1,0 +1,4 @@
+{
+  "$Comment": "Takes the stolen sleigh's frost plating (Christmas_Sleigh_Plating) off it, the id its fight's script spawns where the boss stands when the sleigh crashes, again when the chief lands and when the fight resets. It runs Christmas_Sleigh_Plating_Clear.",
+  "Interactions": ["Christmas_Sleigh_Plating_Clear"]
+}

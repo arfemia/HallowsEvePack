@@ -162,3 +162,16 @@ Christmas_Recipe_Tomas_Loaf.name = Recept: Tomas karácsonyi kalácsa
 Christmas_Recipe_Tomas_Loaf.description = Megtanítja a(z) <item is="Christmas_Tomas_Loaf"/> receptjét. Süsd meg egy Szakács Tűzhelyen tésztából és fanedvből, egyszerre <color is="#ffffff">2</color> darabot.\n\nAzonnal visszaad <color is="#ffffff">5%</color> életerőt, és ad:\n\n• <color is="#ffffff">Fürge Láb</color>\n• <color is="#ffffff">Belső Melegség</color>\n\nIdőtartam: <color is="#ffffff">10:00</color>
 Christmas_Reindeer_Suit.name = Rénszarvas-ruha
 Christmas_Reindeer_Suit.description = Egy köteg rénszarvasruha, agancsot és piros orrot is beleértve, pont a te méretedre. Kattints jobb gombbal a felvételéhez, és <color is="#ffffff">30:00</color> ideig a Mikulás egyik rénszarvasának nézel ki. Írd be: /zigcostume off, hogy hamarabb levedd. Elsie, a Takács árulja a karácsonyi boltjában. Kérdezd meg, hogyan szerezheted meg.
+
+# Christmas - the stolen sleigh: the bell that opens the Thieves' Camp, the Thief Chief's gear and the two keepsakes.
+Christmas_Sleigh_Bell.name = Szánharang
+Christmas_Sleigh_Bell.description = Egy harang a Mikulás saját szánjáról. Csilingeltesd meg a <b>Mikulásnál</b> a Feledett Templomban, és a csapatoddal együtt elküld a <b>Lopók Táborába</b>, amíg tart a karácsony.\n\nA Mikulás ad egyet, amikor megkér, hogy szerezd vissza a szánját. Bram többet is árul a karácsonyi boltjában, ha már segítettél a Mikulásnak Szentestén.
+Christmas_Sleigh_Driver_Gloves.name = Szánhajtó Kesztyű
+Christmas_Sleigh_Driver_Gloves.description = Meleg kesztyű, hogy hideg éjszakán is megfogd a gyeplőt. Amíg viseled, <color is="#ffffff">10%</color>-kal kevesebb Jég sebzést szenvedsz, ütésből és nyílból is egy kicsivel kevesebbet, és egy kis életerőt is ad. Az Ajándéklopók Főnöke néha hagy hátra egy párat, amikor először győzöd le minden nap.
+Christmas_Sleigh_Driver_Boots.name = Szánhajtó Csizma
+Christmas_Sleigh_Driver_Boots.description = Meleg csizma egy hosszú éjszakára a szánon. Amíg viseled, <color is="#ffffff">10%</color>-kal kevesebb Jég sebzést szenvedsz, ütésből és nyílból is egy kicsivel kevesebbet, és egy kis életerőt is ad. Az Ajándéklopók Főnöke néha hagy hátra egy párat, amikor először győzöd le minden nap.
+Christmas_Toy_Sleigh.name = Játékszán
+Christmas_Toy_Sleigh.description = A Mikulás szánjának kis mása, ajándékokkal a hátulján. Tedd le, ahová csak akarod. A Mikulás árul egyet a karácsonyi boltjában, ha már a Mikulás Kedvence vagy, és nagyon ritkán az Ajándéklopók Főnöke is hagy hátra egyet.
+Christmas_Iron_Reindeer_Figure.name = Vas Rénszarvas-figura
+Christmas_Iron_Reindeer_Figure.description = Egy apró Vas Rénszarvas egy talapzaton, piros szemmel, mindennel. Tedd le, ahová csak akarod. Az Ajándéklopók Főnöke néha hagy hátra egyet, amikor először győzöd le minden nap.
+

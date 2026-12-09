@@ -164,3 +164,16 @@ Christmas_Recipe_Tomas_Loaf.description = <item is="Christmas_Tomas_Loaf"/> tari
 Christmas_Reindeer_Suit.name = Ren Geyiği Kıyafeti
 Christmas_Reindeer_Suit.description = Boynuzları ve kırmızı burnuyla birlikte, tam senin bedenine ren geyiği giysilerinden bir deste. Giymek için sağ tıkla, <color is="#ffffff">30:00</color> boyunca Noel Baba'nın ren geyiklerinden biri gibi görünürsün. Daha erken çıkarmak için /zigcostume off yaz. Elsie Noel dükkanında satar. Nasıl kazanacağını ona sor.
 
+
+# Christmas - the stolen sleigh: the bell that opens the Thieves' Camp, the Thief Chief's gear and the two keepsakes.
+Christmas_Sleigh_Bell.name = Kızak Çanı
+Christmas_Sleigh_Bell.description = Noel Baba'nın kendi kızağından bir çan. Unutulmuş Tapınak'ta <b>Noel Baba</b>'nın yanında çal, Noel sürerken seni ve grubunu <b>Hırsız Kampı</b>'na göndersin.\n\nNoel Baba kızağını geri almanı istediğinde sana bir tane verir. Bram da Noel Arifesi'nde Noel Baba'ya yardım ettikten sonra Noel dükkanında daha fazlasını satar.
+Christmas_Sleigh_Driver_Gloves.name = Kızakçının Eldivenleri
+Christmas_Sleigh_Driver_Gloves.description = Soğuk bir gecede dizgini tutmak için sıcak eldivenler. Giyerken <color is="#ffffff">10%</color> daha az Buz hasarı alırsın, darbelerden ve oklardan da biraz daha az, bir de biraz can verirler. Hırsız Başı, onu her gün ilk yendiğinde bazen bir çift bırakır.
+Christmas_Sleigh_Driver_Boots.name = Kızakçının Botları
+Christmas_Sleigh_Driver_Boots.description = Kızakta uzun bir gece için sıcak botlar. Giyerken <color is="#ffffff">10%</color> daha az Buz hasarı alırsın, darbelerden ve oklardan da biraz daha az, bir de biraz can verirler. Hırsız Başı, onu her gün ilk yendiğinde bazen bir çift bırakır.
+Christmas_Toy_Sleigh.name = Oyuncak Kızak
+Christmas_Toy_Sleigh.description = Noel Baba'nın kızağının, arkasında hediyelerle küçük bir kopyası. İstediğin yere koy. Noel Baba'nın Gözdesi olduğunda Noel dükkanında bir tane satar, Hırsız Başı da ara sıra bir tane bırakır.
+Christmas_Iron_Reindeer_Figure.name = Demir Ren Geyiği Figürü
+Christmas_Iron_Reindeer_Figure.description = Bir ayağın üstünde minik bir Demir Ren Geyiği, kırmızı gözleriyle birlikte. İstediğin yere koy. Hırsız Başı, onu her gün ilk yendiğinde ara sıra bir tane bırakır.
+

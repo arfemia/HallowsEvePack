@@ -1,0 +1,32 @@
+{
+  "$Comment": "One shot of the stolen sleigh's gun sweep, the base its 24 aimed shots (Christmas_Sleigh_Shot_Y000 to _Y345) take as Parent; the sweep (Christmas_Sleigh_Sweep_Left and _Right) fires those, never this one. It looks like the snowball a player throws (the game's Rubble_Ice), flies straight (Gravity 0) at LaunchForce blocks a second from the gun's height, pitched 20 degrees down, 1.5 blocks out along its path (SpawnOffset Z; the game's forward is minus Z), so it passes over anyone close under the sleigh and lands about 15 blocks out, and bursts as Christmas_Sleigh_Shot_Burst (players only) on whatever it strikes, a present pile included. A child's SpawnRotationOffset and SpawnOffset replace these whole, so each Y config restates its Pitch: to aim the ring nearer or farther, change Pitch in all 24 together.",
+  "Model": "Rubble_Ice",
+  "UseModelScale": true,
+  "Physics": {
+    "Type": "Standard",
+    "Gravity": 0,
+    "TerminalVelocityAir": 50,
+    "TerminalVelocityWater": 15,
+    "RotationMode": "VelocityDamped",
+    "Bounciness": 0.0,
+    "SticksVertically": true
+  },
+  "LaunchForce": 30,
+  "SpawnOffset": {"X": 0, "Y": 0, "Z": -1.5},
+  "SpawnRotationOffset": {"Pitch": -20, "Yaw": 0, "Roll": 0},
+  "LaunchWorldSoundEventId": "SFX_Staff_Ice_Shoot",
+  "Interactions": {
+    "ProjectileHit": {
+      "Interactions": [
+        "Christmas_Sleigh_Shot_Burst",
+        {"Type": "RemoveEntity", "Entity": "User"}
+      ]
+    },
+    "ProjectileMiss": {
+      "Interactions": [
+        "Christmas_Sleigh_Shot_Burst",
+        {"Type": "RemoveEntity", "Entity": "User"}
+      ]
+    }
+  }
+}

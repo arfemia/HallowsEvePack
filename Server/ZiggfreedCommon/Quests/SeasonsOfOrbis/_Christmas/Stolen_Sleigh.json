@@ -1,0 +1,62 @@
+{
+  "$Comment": [
+    "The Stolen Sleigh: Santa's quest after Christmas Eve. The Thief Chief has taken Santa's sleigh to the",
+    "Thieves' Camp; beat him there (ZiggfreedCommon/Dungeons/Christmas_Thieves_Camp.json), then report back",
+    "to Santa. The _Christmas folder makes the id christmas_stolen_sleigh. Santa offers it on his",
+    "sleigh_offer screen once Christmas Eve is done and collected (Requires.Quests), and taking it there",
+    "hands the player one free Sleigh Bell, the camp's price, once a run (his conversation remembers it,",
+    "so taking the quest again after abandoning it pays no second bell); a player who takes it from his",
+    "quest list gets that bell on the same screen the next time they talk to him. While it is carried his",
+    "conversation opens on sleigh_brief, and his way-in line (DialogueExtensions/SeasonsOfOrbis/",
+    "Christmas_Sleigh_Line.json) shows under his words from then on.",
+    "",
+    "Season names the stolen sleigh's own switch (CalendarEvents/SeasonsOfOrbis/Christmas_Stolen_Sleigh.json),",
+    "live while Christmas runs, in place of the base's Christmas: switch it off and this quest is never",
+    "offered, while the rest of Santa's story plays as before.",
+    "",
+    "ENCOUNTER_DEFEATED names the fight's script with MatchMode EXACT, and every player the fight credits",
+    "counts the win; only players carrying the quest when the chief falls move it. Npc.TurnInId, from the",
+    "base, adds the report-back step to Santa. Repeat.PerRun brings it back once in each Christmas, like",
+    "Christmas Eve. Its Claim pays Christmas Coins, festival tokens, favor on Santa's Nice List and",
+    "Festival Favor.",
+    "",
+    "The XP rows are MMO Skill Tree's: Defense XP for the fight, paid only where that mod runs. Each row's",
+    "own Requires, the hytale:mod_installed gate, leaves it out on a server without it, unpaid and unshown,",
+    "and the rest of the quest pays."
+  ],
+  "Name": "Stolen_Sleigh",
+  "Parent": "Christmas_Quest_Base",
+  "Season": "Christmas_Stolen_Sleigh",
+  "Listing": {
+    "Icon": "Christmas_Toy_Sleigh",
+    "Category": "main",
+    "SortOrder": 55,
+    "Chains": [ { "Id": "christmas_story", "Tier": 6 } ]
+  },
+  "Requires": { "Quests": [ "christmas_eve" ] },
+  "Repeat": {
+    "PerRun": { "Event": "Christmas", "Times": 1 }
+  },
+  "Objectives": {
+    "save_the_sleigh": {
+      "Kind": "ENCOUNTER_DEFEATED",
+      "Target": "Christmas_Sleigh_Encounter",
+      "MatchMode": "EXACT",
+      "Amount": 1,
+      "TextKey": "objective.christmas.save_the_sleigh",
+      "Order": 1
+    }
+  },
+  "Rewards": {
+    "Claim": [
+      { "Kind": "Currency", "Params": { "Currency": "Christmas_Coins", "Amount": "40" } },
+      { "Kind": "Currency", "Params": { "Currency": "Seasons_Of_Orbis_Festival_Token", "Amount": "3" } },
+      { "Kind": "Reputation", "Params": { "Reputation": "Christmas_Nice_List", "Amount": 400 } },
+      { "Kind": "Reputation", "Params": { "Reputation": "Seasons_Of_Orbis_Festival", "Amount": 250 } },
+      { "Kind": "Track", "Params": { "Track": "Defense", "Price": "Seasons_Of_Orbis_Quest_Finale" },
+        "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } },
+      { "Kind": "Track", "Params": { "Track": "Defense", "Price": "Seasons_Of_Orbis_Quest" },
+        "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$Comment": "Santa's sleigh on the ground after the crash, with nobody in it: the prop the fight leaves standing near the camp's centre when the Thief Chief tumbles out. It is the artist's full sleigh (Sleigh.blockymodel, his model as he made it, which tools/derive_art.py copies from its seed), light strings and all, in his texture, at the flying sleigh's size and hitbox. A thin black smoke rises out of the present box in the back (Particles: the game's Smoke_Black on the Present node; Scale makes it bigger or smaller, and removing the entry stops it). No animations: it stands still, lid shut.",
+  "Model": "NPC/Christmas/Sleigh/Sleigh.blockymodel",
+  "Texture": "NPC/Christmas/Sleigh/Sleigh1_Texture.png",
+  "MinScale": 2,
+  "MaxScale": 2,
+  "HitBox": {
+    "Min": {"X": -0.75, "Y": 0, "Z": -0.75},
+    "Max": {"X": 0.75, "Y": 1.2, "Z": 0.75}
+  },
+  "EyeHeight": 1.3,
+  "Particles": [
+    {
+      "SystemId": "Smoke_Black",
+      "TargetNodeName": "Present",
+      "Scale": 0.5
+    }
+  ]
+}

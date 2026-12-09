@@ -162,3 +162,16 @@ Christmas_Recipe_Tomas_Loaf.name = Recette : Pain de Noël de Tomas
 Christmas_Recipe_Tomas_Loaf.description = Apprend la recette suivante : <item is="Christmas_Tomas_Loaf"/>. À cuire sur une Cuisinière du chef avec de la pâte et de la sève d'arbre, <color is="#ffffff">2</color> à la fois.\n\nRestaure instantanément <color is="#ffffff">5 %</color> de santé et confère :\n\n• <color is="#ffffff">Pieds rapides</color>\n• <color is="#ffffff">Chaleur intérieure</color>\n\nDurée : <color is="#ffffff">10:00</color>
 Christmas_Reindeer_Suit.name = Tenue de renne
 Christmas_Reindeer_Suit.description = Un paquet de vêtements de renne, bois et nez rouge compris, juste à votre taille. Faites un clic droit pour l'enfiler et ressembler à l'un des rennes du Père Noël pendant <color is="#ffffff">30:00</color>. Tapez /zigcostume off pour l'enlever plus tôt. Elsie la Tisserande la vend dans sa boutique de Noël. Demandez-lui comment l'obtenir.
+
+# Christmas - the stolen sleigh: the bell that opens the Thieves' Camp, the Thief Chief's gear and the two keepsakes.
+Christmas_Sleigh_Bell.name = Grelot de traîneau
+Christmas_Sleigh_Bell.description = Un grelot du traîneau même du Père Noël. Faites-le sonner près du <b>Père Noël</b> dans le Temple de l'Oubli et il vous envoie, vous et votre groupe, au <b>Camp des Voleurs</b> pendant Noël.\n\nLe Père Noël vous en donne un quand il vous demande de récupérer son traîneau. Bram en vend d'autres dans sa boutique de Noël une fois que vous avez aidé le Père Noël pour la Veille de Noël.
+Christmas_Sleigh_Driver_Gloves.name = Gants de cocher du traîneau
+Christmas_Sleigh_Driver_Gloves.description = Des gants chauds pour tenir les rênes par une nuit froide. Vous subissez <color is="#ffffff">10%</color> de dégâts de glace en moins et un peu moins de coups et de flèches tant que vous les portez, et ils ajoutent un peu de santé. Le Chef des Voleurs en laisse parfois une paire derrière lui la première fois que vous le battez chaque jour.
+Christmas_Sleigh_Driver_Boots.name = Bottes de cocher du traîneau
+Christmas_Sleigh_Driver_Boots.description = Des bottes chaudes pour une longue nuit sur le traîneau. Vous subissez <color is="#ffffff">10%</color> de dégâts de glace en moins et un peu moins de coups et de flèches tant que vous les portez, et ils ajoutent un peu de santé. Le Chef des Voleurs en laisse parfois une paire derrière lui la première fois que vous le battez chaque jour.
+Christmas_Toy_Sleigh.name = Traîneau miniature
+Christmas_Toy_Sleigh.description = Une petite copie du traîneau du Père Noël avec les cadeaux sur le dos. Posez-la où vous voulez. Le Père Noël en vend un dans sa boutique de Noël une fois que vous êtes Chouchou du Père Noël, et de temps en temps, le Chef des Voleurs en laisse un derrière lui.
+Christmas_Iron_Reindeer_Figure.name = Figurine de renne de fer
+Christmas_Iron_Reindeer_Figure.description = Un minuscule Renne de fer sur un socle, yeux rouges compris. Posez-la où vous voulez. De temps en temps, le Chef des Voleurs en laisse une derrière lui la première fois que vous le battez chaque jour.
+

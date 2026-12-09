@@ -1,0 +1,6 @@
+{
+  "$Comment": "One of the 24 shots of the stolen sleigh's gun sweep: Christmas_Sleigh_Shot aimed 0 degrees round (Yaw; 0 is north, rising to the left in 15-degree steps to 345). The sweep fires it with IgnoreYaw and IgnorePitch, so Yaw and Pitch here are the shot's direction in the world. The two barrels take turns (SpawnOffset X, plus or minus 0.6), and Z -1.5 starts the shot 1.5 blocks out along its path. Pitch and SpawnOffset are restated in every one of the 24, since a child's SpawnRotationOffset and SpawnOffset replace its parent's whole.",
+  "Parent": "Christmas_Sleigh_Shot",
+  "SpawnRotationOffset": {"Pitch": -20, "Yaw": 0, "Roll": 0},
+  "SpawnOffset": {"X": 0.6, "Y": 0, "Z": -1.5}
+}

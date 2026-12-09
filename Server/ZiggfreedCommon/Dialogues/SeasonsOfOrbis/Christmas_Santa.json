@@ -6,7 +6,7 @@
     "",
     "HOW A SCREEN IS PICKED. Start is walked in a fixed order: First (top to bottom), then a quest that is",
     "READY to hand in, then one he can OFFER, then one that is ACTIVE, then Then, then Fallback.",
-    "First holds seven things. The off-season line comes first and shows only while Christmas is off (a",
+    "First holds nine things. The off-season line comes first and shows only while Christmas is off (a",
     "visit after a command ends it, or a server owner who stands him somewhere all year), and its only",
     "answer is goodbye. Then his arrival line, for a player carrying his intro quest (Meet Santa,",
     "christmas_santa_meet, which arms itself while Christmas runs): its answer marks him greeted and hands",
@@ -17,20 +17,43 @@
     "about it and where, kept until the player answers. Then his first quest's offer",
     "(christmas_present_thieves), once (OnceId christmas_meet_thieves_offer), for a player who has handed",
     "the intro in and not taken that quest yet: collecting the intro plays this conversation again, so the",
-    "story opens straight after the arrival. Then his daily word, once a day (Once with Period Daily,",
+    "story opens straight after the arrival. Then two lines of The Stolen Sleigh's (see THE STOLEN SLEIGH",
+    "below): its hand-in screen while its pay waits to be collected, and its offer screen for a player",
+    "carrying it who has not had this run's free Sleigh Bell. Then his daily word, once a day (Once with Period Daily,",
     "turning over at midnight UTC) and skipped while the player has something to hand in, in two wordings",
     "sharing one OnceId: after this year's Christmas Eve it says the story is done until next year and",
     "sends the player to the dailies, the thieves and the stalls; before it, the plain one. Either pays a",
     "little favor on his Nice List when the player finishes the line, whichever way they leave it.",
     "",
     "Quests holds one row per quest of his: the intro, the story's two steps that are his (Present Thieves",
-    "and Christmas Eve), Christmas Morning, the carol tour, then his two dailies, so the story wins a tie",
-    "with a daily. The helpers' steps (Reindeer Food, Christmas Cookies, Wrapping Presents) and their",
+    "and Christmas Eve), The Stolen Sleigh after them, Christmas Morning, the carol tour, then his two",
+    "dailies, so the story wins a tie with a daily. The helpers' steps (Reindeer Food, Christmas Cookies, Wrapping Presents) and their",
     "dailies are theirs, in their own conversations. Extra Thieves (christmas_extra_thieves) repeats with",
     "no limit, so its row names only its Active and Ready screens: with no Offerable beat the ladder never",
     "opens on it as an offer, and it is offered from his quest list (What needs doing?) instead. Then shows",
     "the after-Eve line once this year's Christmas Eve is done (it reads ON_COOLDOWN until it comes back",
     "next year, so the line takes that state beside COMPLETED).",
+    "",
+    "THE STOLEN SLEIGH. After Christmas Eve he offers The Stolen Sleigh (christmas_stolen_sleigh), the fight",
+    "in the Thieves' Camp. Its offer screen hands over one free Sleigh Bell (the camp's price; Bram sells",
+    "the rest) once a run: the accept line that grants it shows only while the memory",
+    "christmas_sleigh_bell_given is unset, and its Do takes the quest, sets that memory, grants the bell",
+    "and shows the brief, in that order. A second accept line with the same words shows once the memory is",
+    "set and only takes the quest, so abandoning the quest and taking it again, or a full quest log",
+    "refusing it, never pays a second bell. The memory is filed under Christmas Eve (ResetWithQuest",
+    "christmas_eve), which a player can no longer abandon once it is done and which comes round once a",
+    "year, so it is forgotten when next Christmas's Eve does. A player who took the quest from his quest",
+    "list instead sees the same offer screen the next time they talk to him (a First line: carrying it,",
+    "memory unset) and takes the bell there. His way-in line comes from",
+    "DialogueExtensions/SeasonsOfOrbis/Christmas_Sleigh_Line.json once the quest is taken. While its pay",
+    "waits to be collected (COMPLETED_UNCLAIMED) he opens on its hand-in screen, whose second line opens his",
+    "quest list with it highlighted, rather than on the story-done line. The after-Eve daily word waits",
+    "while the sleigh quest is offered, carried or waiting to be collected, so he never says his story is",
+    "done while it isn't. The three sleigh screens gate themselves on the sleigh's switch",
+    "(CalendarEvents/SeasonsOfOrbis/Christmas_Stolen_Sleigh.json, read through",
+    "ziggfreedcommon:calendar_live): with it off, a player still carrying the quest is never sent to a",
+    "screen that points at a way in that is gone, the after-Eve word skips its wait, and he falls through",
+    "to his story-done line as before.",
     "",
     "THE PRESENT HAND-INS. Christmas Eve, Daily Presents and the Present Job take a present by hand: the",
     "player holds a Christmas Present, looks at the character and uses it",
@@ -59,7 +82,8 @@
   ],
   "Header": [ "ActiveObjective" ],
   "Memories": {
-    "christmas_santa_greeted": { "ResetWithQuest": "christmas_santa_meet" }
+    "christmas_santa_greeted": { "ResetWithQuest": "christmas_santa_meet" },
+    "christmas_sleigh_bell_given": { "ResetWithQuest": "christmas_eve" }
   },
   "Start": {
     "First": [
@@ -97,11 +121,28 @@
         "OnceId": "christmas_meet_thieves_offer"
       },
       {
+        "Node": "sleigh_ready",
+        "When": [
+          { "Type": "QuestState", "Quest": "christmas_stolen_sleigh", "State": "COMPLETED_UNCLAIMED" }
+        ]
+      },
+      {
+        "Node": "sleigh_offer",
+        "When": [
+          { "Type": "QuestState", "Quest": "christmas_stolen_sleigh", "State": "ACTIVE" },
+          { "Type": "NotRemembered", "Memory": "christmas_sleigh_bell_given" }
+        ]
+      },
+      {
         "Node": "daily_word_story_done",
         "When": [
           { "Type": "Remembered", "Memory": "christmas_santa_greeted" },
           { "Type": "Not", "Of": [ { "Type": "HasReadyToTurnIn" } ] },
-          { "Type": "QuestState", "Quest": "christmas_eve", "States": [ "COMPLETED", "ON_COOLDOWN" ] }
+          { "Type": "QuestState", "Quest": "christmas_eve", "States": [ "COMPLETED", "ON_COOLDOWN" ] },
+          { "Type": "AnyOf", "Any": [
+            { "Type": "Not", "Of": [ { "Type": "Factor", "Factor": "ziggfreedcommon:calendar_live", "Param": "Christmas_Stolen_Sleigh", "Min": 1 } ] },
+            { "Type": "Not", "Of": [ { "Type": "QuestState", "Quest": "christmas_stolen_sleigh", "States": [ "NOT_STARTED", "ACTIVE", "COMPLETED_UNCLAIMED" ] } ] }
+          ] }
         ],
         "Once": { "Period": "Daily" },
         "OnceId": "christmas_santa_daily_word",
@@ -126,6 +167,7 @@
       "christmas_santa_meet": { "Offerable": "meet_arrival", "Active": "meet_arrival", "Ready": "meet_arrival" },
       "christmas_present_thieves": { "Offerable": "thieves_offer", "Active": "thieves_brief", "Ready": "thieves_ready" },
       "christmas_eve": { "Offerable": "eve_offer", "Active": "eve_brief", "Ready": "eve_ready" },
+      "christmas_stolen_sleigh": { "Offerable": "sleigh_offer", "Active": "sleigh_brief", "Ready": "sleigh_ready" },
       "christmas_morning": { "Offerable": "morning_arrival", "Active": "morning_arrival", "Ready": "morning_arrival" },
       "christmas_carols": { "Offerable": "carols_offer", "Active": "carols_brief", "Ready": "carols_ready" },
       "christmas_daily_thieves": { "Offerable": "daily_thieves_offer", "Active": "thieves_brief", "Ready": "ready_generic" },
@@ -293,6 +335,66 @@
             { "TurnIn": "christmas_eve" },
             { "Open": { "Type": "Quests", "Highlight": "christmas_eve" } }
           ]
+        }
+      ],
+      "IncludeOptions": [ "santa_tail" ]
+    },
+    "sleigh_offer": {
+      "TextKey": "dialogue.christmas_santa.sleigh_offer.text",
+      "Conditions": [
+        { "Type": "Factor", "Factor": "ziggfreedcommon:calendar_live", "Param": "Christmas_Stolen_Sleigh", "Min": 1 }
+      ],
+      "Options": [
+        {
+          "LabelKey": "dialogue.christmas_santa.sleigh_offer.opt.accept",
+          "Style": "accept",
+          "Conditions": [ { "Type": "NotRemembered", "Memory": "christmas_sleigh_bell_given" } ],
+          "Do": [
+            { "Accept": "christmas_stolen_sleigh" },
+            { "Remember": "christmas_sleigh_bell_given" },
+            { "Grant": [ { "Kind": "Item", "Params": { "Item": "Christmas_Sleigh_Bell", "Count": "1" } } ] },
+            { "Goto": "sleigh_brief" }
+          ]
+        },
+        {
+          "LabelKey": "dialogue.christmas_santa.sleigh_offer.opt.accept",
+          "Style": "accept",
+          "Conditions": [ { "Type": "Remembered", "Memory": "christmas_sleigh_bell_given" } ],
+          "Do": [
+            { "Accept": "christmas_stolen_sleigh" },
+            { "Goto": "sleigh_brief" }
+          ]
+        }
+      ],
+      "IncludeOptions": [ "santa_tail" ]
+    },
+    "sleigh_brief": {
+      "TextKey": "dialogue.christmas_santa.sleigh_brief.text",
+      "Conditions": [
+        { "Type": "Factor", "Factor": "ziggfreedcommon:calendar_live", "Param": "Christmas_Stolen_Sleigh", "Min": 1 }
+      ],
+      "IncludeOptions": [ "santa_footer" ]
+    },
+    "sleigh_ready": {
+      "TextKey": "dialogue.christmas_santa.sleigh_ready.text",
+      "Conditions": [
+        { "Type": "Factor", "Factor": "ziggfreedcommon:calendar_live", "Param": "Christmas_Stolen_Sleigh", "Min": 1 }
+      ],
+      "Options": [
+        {
+          "LabelKey": "dialogue.christmas_santa.sleigh_ready.opt.turnin",
+          "Style": "turnin",
+          "Conditions": [ { "Type": "ReadyToTurnIn", "Quest": "christmas_stolen_sleigh" } ],
+          "Do": [
+            { "TurnIn": "christmas_stolen_sleigh" },
+            { "Open": { "Type": "Quests", "Highlight": "christmas_stolen_sleigh" } }
+          ]
+        },
+        {
+          "LabelKey": "dialogue.christmas_santa.sleigh_ready.opt.turnin",
+          "Style": "turnin",
+          "Conditions": [ { "Type": "QuestState", "Quest": "christmas_stolen_sleigh", "State": "COMPLETED_UNCLAIMED" } ],
+          "Open": { "Type": "Quests", "Highlight": "christmas_stolen_sleigh" }
         }
       ],
       "IncludeOptions": [ "santa_tail" ]

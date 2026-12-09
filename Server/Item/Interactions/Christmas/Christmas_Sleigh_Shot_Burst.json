@@ -1,0 +1,43 @@
+{
+  "$Comment": "Where one shot of the stolen sleigh's gun sweep lands (every Christmas_Sleigh_Shot_Y config runs it on a hit and on a miss): each player within 2.5 blocks takes the game's own Ice damage and a small shove, in a puff of snow. The one hit rule matches Player only, the pack's rule for a boss's bombs, so the sleigh and its Present Thieves are never hurt by it; it is a creature's blast, so the world's PvP setting never filters it. IgnoreOwner skips the sleigh that fired it whatever the rule says. Range is the radius in blocks; BaseDamage and Knockback.Force set how hard it hits. The strafing run's snowballs burst as Christmas_Sleigh_Strafe_Burst instead.",
+  "Type": "Selector",
+  "Selector": {"Id": "AOECircle", "Range": 2.5},
+  "IgnoreOwner": true,
+  "Effects": {
+    "WorldSoundEventId": "SFX_Snow_Break",
+    "Particles": [
+      {"SystemId": "IceBall_Explosion", "TargetEntityPart": "Entity"},
+      {"SystemId": "Block_Break_Snow", "TargetEntityPart": "Entity"}
+    ]
+  },
+  "HitEntityRules": [
+    {
+      "Matchers": [{"Type": "Player"}],
+      "Next": {
+        "Interactions": [
+          {
+            "Parent": "DamageEntityParent",
+            "DamageCalculator": {"BaseDamage": {"Ice": 8}},
+            "DamageEffects": {
+              "Knockback": {
+                "Type": "Radial",
+                "VelocityConfig": {
+                  "AirResistance": 0.97,
+                  "AirResistanceMax": 0.96,
+                  "GroundResistance": 0.94,
+                  "GroundResistanceMax": 0.3,
+                  "Threshold": 3.0,
+                  "Style": "Exp"
+                },
+                "Force": 3,
+                "VelocityType": "Set"
+              },
+              "WorldParticles": [{"SystemId": "Impact_Ice", "Scale": 1}]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "Next": {"Type": "Simple", "RunTime": 0.1}
+}

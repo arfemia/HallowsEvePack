@@ -1,0 +1,12 @@
+{
+  "$Comment": [
+    "What each member of the fight for Santa's stolen sleigh is told as its last phase starts at 35% of",
+    "its health: the sleigh comes down and stands parked, and the Thief Chief fights on foot with two more",
+    "Present Thieves (the fight's Phase3Behavior, Macro_Christmas_Sleigh_Phase, draws it). The file name is",
+    "the moment id. Key is a line in this pack's christmas.sleigh.lang, written bare."
+  ],
+  "Toast": {
+    "Title": { "Key": "notify.christmas_sleigh_crashed" },
+    "Tone": "Warning"
+  }
+}

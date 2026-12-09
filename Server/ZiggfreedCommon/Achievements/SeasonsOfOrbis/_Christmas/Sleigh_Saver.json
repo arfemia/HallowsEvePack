@@ -1,0 +1,21 @@
+{
+  "$Comment": "Sleigh Saver: beat the Thief Chief in the Thieves' Camp during one Christmas and bring Santa's sleigh home. ENCOUNTER_DEFEATED counts his fight by its id (Christmas_Sleigh_Encounter, the camp's boss), never the creature. It carries no merry tag on purpose: the season's meta counts what everyone can do, never a boss fight. Each year's copy pays the title Christmas_Sleigh_Saver through the Title reward kind on unlock, the one thing an achievement pays without waiting to be collected, and a few Christmas Coins and MMO Skill Tree's XP row once, Defense XP for the fight, both waiting on the achievements page until the player collects them. The XP row's own Requires, the hytale:mod_installed gate, leaves it out on a server without that mod, unpaid and unshown, and the coins still pay. The _Christmas folder makes the id christmas_sleigh_saver.",
+  "Parent": "Christmas_Achievement_Base",
+  "Listing": { "SortOrder": 75, "Icon": "Christmas_Toy_Sleigh" },
+  "Criteria": {
+    "save-the-sleigh": {
+      "Kind": "ENCOUNTER_DEFEATED",
+      "Target": "Christmas_Sleigh_Encounter",
+      "MatchMode": "EXACT",
+      "Amount": 1
+    }
+  },
+  "Rewards": {
+    "Auto": [ { "Kind": "Title", "Params": { "Title": "Christmas_Sleigh_Saver" } } ],
+    "Claim": [
+      { "Kind": "Currency", "Params": { "Currency": "Christmas_Coins", "Amount": "25" } },
+      { "Kind": "Track", "Params": { "Track": "Defense", "Price": "Seasons_Of_Orbis_Achievement" },
+        "Requires": { "Factors": [ { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 } ] } }
+    ]
+  }
+}

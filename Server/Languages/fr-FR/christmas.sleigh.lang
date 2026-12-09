@@ -1,0 +1,61 @@
+# Christmas - the stolen sleigh: Santa's quest The Stolen Sleigh and his lines for it, the Thieves' Camp
+# and its lines, the Thief Chief's fight's notices, his Boss Kill Claim, the Sleigh Bell and Toy Sleigh
+# offers, Santa's way-in line, the Sleigh Saver achievement and title, and the sleigh's part of the
+# Christmas Almanac. Keys are written bare: the library finds each one by its tail, whatever this file is
+# called. Numbers ride {0} and come from the content files, so a retune never touches a translation. The
+# names of the Thief Chief, his reindeer and Santa's parked sleigh are in npcs.lang, and the bell's, the
+# gear's and the two keepsakes' in items.lang.
+
+# ---- Santa's quest ----
+quest.christmas_stolen_sleigh.title = Le Traîneau volé
+quest.christmas_stolen_sleigh.flavor = Le Chef des Voleurs s'est envolé dans mon traîneau, avec les cadeaux encore sur le dos. Fais sonner ton Grelot de traîneau près de moi et je t'enverrai à ses trousses, au Camp des Voleurs. Ramène mon traîneau, puis viens me le dire.
+objective.christmas.save_the_sleigh = Sauvez le traîneau du Père Noël des mains du Chef des Voleurs
+dialogue.christmas_santa.sleigh_offer.text = Mauvaise nouvelle, je le crains. Le <b>Chef des Voleurs</b> en personne s'est glissé ici pendant que je chargeais, et il s'est envolé dans mon <b>traîneau</b>, avec les cadeaux encore sur le dos.\nIl se cache au <b>Camp des Voleurs</b>. Prends ce <b>Grelot de traîneau</b>. Fais-le sonner ici et je t'enverrai à ses trousses. Viens avec des amis.
+dialogue.christmas_santa.sleigh_offer.opt.accept = Je vais le récupérer.
+dialogue.christmas_santa.sleigh_brief.text = Choisis <b>Emmène-moi au Camp des Voleurs</b> et fais sonner ton <b>Grelot de traîneau</b>. Viens avec des amis si tu peux.\nSes <b>Rennes de fer</b> gardent le camp, et quand ils seront à terre, il fondra sur toi dans mon traîneau. Tu as perdu ton grelot ? <b>Bram</b> en vend dans la <b>prairie</b>.
+dialogue.christmas_santa.sleigh_ready.text = Voilà mon traîneau, et pas un cadeau ne manque. Ho ho ho.\nNoël est sauvé, et c'est grâce à toi. Tiens, c'est pour toi.
+dialogue.christmas_santa.sleigh_ready.opt.turnin = Voici ton traîneau, Père Noël.
+
+# ---- Santa's way in ----
+dialogue.christmas_sleigh_line.opt.enter = Emmène-moi au Camp des Voleurs. (coûte un Grelot de traîneau, de la boutique de Bram)
+
+# ---- The Thieves' Camp ----
+dungeon.christmas_thieves_camp.name = Camp des Voleurs
+dungeon.christmas_thieves_camp.description = Le camp du Chef des Voleurs, perdu dans la neige, où il a emmené le traîneau du Père Noël avec les cadeaux encore sur le dos. Venez à plusieurs, et couvrez-vous bien.
+dungeon.christmas_thieves_camp.goal = Battez ses Rennes de fer et le Chef des Voleurs fond sur vous dans le traîneau du Père Noël. Quittez les anneaux sous vos pieds avant que ses tirs tombent, et quand le cadeau sur le dos du traîneau s'ouvre, mettez-vous sous le traîneau ou derrière un tas de cadeaux.
+dungeon.christmas_thieves_camp.cost_hint = Bram vend des Grelots de traîneau dans sa boutique une fois que vous avez aidé le Père Noël pour la Veille de Noël.
+dungeon.christmas_thieves_camp.confirm = Faire sonner le Grelot
+dungeon.christmas_thieves_camp.chest = Votre récompense vous attend dans le coffre, là où il est tombé.
+
+# ---- The Thief Chief's fight ----
+notify.christmas_sleigh_engaged = Le Chef des Voleurs fond sur vous dans le traîneau du Père Noël !
+notify.christmas_sleigh_engaged.sub = Terrassez-le et le Père Noël retrouve son traîneau.
+notify.christmas_sleigh_gun = Le cadeau sur le traîneau est un canon ! Quand il s'ouvre, mettez-vous sous le traîneau ou derrière un tas de cadeaux.
+notify.christmas_sleigh_crashed = Le traîneau s'écrase ! Finissez le Chef des Voleurs à pied.
+notify.christmas_sleigh_defeated = Le Chef des Voleurs file dans la neige. Le traîneau du Père Noël est sauf !
+notify.christmas_sleigh_defeated.sub = Votre part : {0} %, en {1, number} secondes.
+notify.christmas_sleigh_wiped = Le Chef des Voleurs garde le traîneau, pour l'instant.
+notify.christmas_sleigh_wiped.sub = Quittez les anneaux avant que ses tirs tombent, et quand le cadeau s'ouvre, mettez-vous sous le traîneau ou derrière un tas de cadeaux.
+claim.christmas_sleigh_chase = Le Chef des Voleurs : Boss vaincu
+
+# ---- Bram's bells and Santa's toy ----
+shop.christmas_offer_sleigh_bell.title = Grelot de traîneau
+shop.christmas_offer_sleigh_bell.desc = Un grelot de rechange du traîneau du Père Noël. Faites-en sonner un près du Père Noël et il vous envoie, vous et vos amis, au Camp des Voleurs.
+shop.christmas_offer_toy_sleigh.title = Traîneau miniature
+shop.christmas_offer_toy_sleigh.desc = Une petite copie du traîneau du Père Noël avec les cadeaux sur le dos. Posez-la où vous voulez.
+
+# ---- Achievement and title ----
+achievement.christmas_sleigh_saver.title = Sauveur du Traîneau {0}
+achievement.christmas_sleigh_saver.desc = Battez le Chef des Voleurs au Camp des Voleurs et sauvez le traîneau du Père Noël.
+title.christmas_sleigh_saver.name = Le Sauveur du Traîneau
+title.christmas_sleigh_saver.flavor = A repris le traîneau du Père Noël au Chef des Voleurs.
+title.christmas_sleigh_saver.display = {0} le Sauveur du Traîneau
+
+# ---- The stolen sleigh in the Almanac ----
+almanac.christmas.sleighs_saved = Traîneaux sauvés
+almanac.christmas.sleigh.title = Le Traîneau volé
+almanac.christmas.sleigh.line = Le Chef des Voleurs s'est enfui avec le traîneau du Père Noël après la Veille de Noël. Le Père Noël vous donne un Grelot de traîneau et vous envoie, vous et vos amis, au Camp des Voleurs pour le récupérer.
+almanac.christmas.source.sleigh_bell = Le Père Noël vous en donne un quand il vous demande de récupérer son traîneau, et Bram en vend une fois que vous avez aidé le Père Noël pour la Veille de Noël. Faites-en sonner un près du Père Noël pour aller au Camp des Voleurs.
+almanac.christmas.source.sleigh_gear = Le Chef des Voleurs en laisse parfois une paire derrière lui la première fois que vous le battez chaque jour.
+almanac.christmas.source.toy_sleigh = En vente dans la boutique du Père Noël une fois que vous êtes Chouchou du Père Noël, et de temps en temps, le Chef des Voleurs en laisse un derrière lui.
+almanac.christmas.source.reindeer_figure = De temps en temps, le Chef des Voleurs en laisse une derrière lui la première fois que vous le battez chaque jour.

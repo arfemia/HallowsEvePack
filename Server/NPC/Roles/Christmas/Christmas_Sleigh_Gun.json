@@ -1,0 +1,8 @@
+{
+  "$Comment": "Santa's stolen sleigh once the chief opens the present gun, the form the Thieves' Camp fight swaps the flying sleigh to at 70% health: a Variant of Christmas_Sleigh, so it flies, looks and fights as that file says, and Modify names only the one Parameter it declares that this form changes: CombatAdditionalBehaviorComponent, Christmas_Sleigh_Gun_Run (under Components/), which adds the sweeps (it settles over the camp's centre, the present opens and the gun turns a full circle firing) to the dives and strafing runs. Its health carries across from the flying sleigh and on to the chief on foot, so it keeps their MaxHealth. The plating that cuts its damage while the present is shut is put on by the fight's script and taken off by the sweep itself, never by this role. A key the flying sleigh does not declare under Parameters makes the game refuse the whole role.",
+  "Type": "Variant",
+  "Reference": "Christmas_Sleigh",
+  "Modify": {
+    "CombatAdditionalBehaviorComponent": "Christmas_Sleigh_Gun_Run"
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Derives the Hallow's Eve art from one seed model and a few vendored vanilla files.
+"""Derives the Hallow's Eve art, and Christmas's sleigh art, from two seed models and a few vendored vanilla files.
 
     python tools/derive_art.py              # regenerate every output into the pack
     python tools/derive_art.py --check      # validate and compare with the tree; writes nothing
@@ -7,9 +7,10 @@
     python tools/derive_art.py --seed DIR   # read the seed (and DIR/vanilla) from DIR
     python tools/derive_art.py --vendor ZIP # refresh tools/seed/vanilla/ from a game Assets.zip
 
-The seed is JackoLantern01.blockymodel and JackoLantern01_Texture.png, read from tools/seed/
-(a byte copy, kept beside the tool so the pack rebuilds from its own repo) unless --seed
-names another folder. The vanilla inputs are byte copies of twenty-four files from the installed
+The seeds are JackoLantern01.blockymodel and JackoLantern01_Texture.png, and the artist's Christmas
+sleigh, sleigh/Sleigh.blockymodel, read from tools/seed/ (byte copies, kept beside the tool so the
+pack rebuilds from its own repo) unless --seed names another folder. The vanilla inputs are byte
+copies of thirty-eight files from the installed
 game's Assets.zip, kept under tools/seed/vanilla/ at their Assets.zip paths (VANILLA_FILES);
 --vendor rewrites them from the Assets.zip it is given. A rerun writes byte-identical
 files: nothing here is random, and PNGs carry no metadata.
@@ -59,6 +60,26 @@ What it writes (pack-relative):
       turned a turkey's bronze (TURKEY_FEATHER_RAMP), worn on the game's raven chest model; its icon
       Common/Icons/ItemsGenerated/Harvest_Feast_Great_Turkey_Mantle.png is the game's raven chest icon
       (RAVEN_CHEST_ICON) recoloured the same way, at its own 64x64.
+  Common/NPC/Christmas/Sleigh/Sleigh.blockymodel        Santa's sleigh as the parked sleigh wears it: a byte
+      copy of the seed sleigh, as the artist made it; Sleigh_Flying.blockymodel is the same without its
+      light strings and the present on the seat (SLEIGH_FLYING_CUT), so the flying sleigh and its rider
+      stay under the node cap. Animations/Rest.blockyanim is an animation with no node tracks, which the
+      flying sleigh's Model JSON names for the animations the game asks for by name (Alerted) that the
+      artist's six do not cover, so it plays and nothing moves.
+  Common/NPC/Christmas/Thief_Chief/                    the Thief Chief seated in the flying sleigh: the
+      vanilla Trork rig posed in the seat (Thief_Chief_Rider.blockymodel), and the Chieftain's chest,
+      tusks and eyes and the Santa hat worn on him (Thief_Chief_Rider_*.blockymodel), all scaled to the
+      sleigh (K_CHIEF_RIDER); and Chest_Red_Texture.png, the Chieftain's chest texture in a Santa-coat
+      red with its iron trim kept, which he wears seated and on foot.
+  Common/Blocks/Christmas/Toy_Sleigh/                   the Toy Sleigh block: the sleigh shrunk to a block,
+      wearing the sleigh's own texture.
+  Common/Blocks/Christmas/Iron_Reindeer_Figure/         the Iron Reindeer Figure block: the artist's iron
+      reindeer shrunk onto a plinth, on one 256x256 atlas (his texture and the plinth's paint).
+  Common/Items/Christmas/Sleigh_Driver/                 the Sleigh Driver's gloves and boots textures: the
+      game's wool hands and feet textures with the wool turned Santa red and the cuff band white fur;
+      their icons are the game's wool icons recoloured the same way.
+  Common/Icons/ItemsGenerated/Christmas_*.png           the Toy Sleigh's, the Iron Reindeer Figure's and the
+      sleigh driver's gear's icons.
 
 What it reads from the pack and never writes: the artist's hand-made Headless Horseman art, copied
 into Common/ as it came. Common/Items/Hallows_Eve/Horseman_Armor/ holds his armour (the collar
@@ -70,6 +91,11 @@ Breastplates' chest and the set's icons derive from them.
 Common/NPC/Hallows_Eve/Headless_Horseman/Horse/ holds his black horse's texture, barding and
 rotted tail, which his mounted Model JSON and the steed's name directly, and which the Steed
 Trophy is baked from. Replace those files to change his look.
+Common/NPC/Christmas/Sleigh/ holds the artist's sleigh texture and its six animations
+(Animations/, beside the Rest.blockyanim this tool writes), which the sleigh's Model JSONs name
+directly, and Common/NPC/Christmas/Iron_Reindeer/
+his iron reindeer, which the reindeer's Model JSON names and the Iron Reindeer Figure is baked from.
+Replace those files (and tools/seed/sleigh/ for the sleigh's model) to change their look.
 
 Format facts this relies on (reference/shared-source/release and the Hytale Blockbench plugin):
   - A node's shape is centred at position + orientation * offset, in its parent's frame,
@@ -308,11 +334,35 @@ GREAT_TURKEY_MANTLE_TEXTURE = "Items/Harvest_Feast/Great_Turkey_Mantle/Great_Tur
 GREAT_TURKEY_MANTLE_ICON = f"{ICONS}/Harvest_Feast_Great_Turkey_Mantle.png"
 # Dark to bright: a turkey's tail feathers, from the brown at the quill to the pale band at the tip.
 TURKEY_FEATHER_RAMP = [(0.0, "#2b170c"), (0.3, "#5a3218"), (0.6, "#8f5426"), (0.82, "#c08240"), (1.0, "#f0d08a")]
+# Christmas's Thief Chief, seated in Santa's sleigh: the game's Trork rig in the Chieftain's texture,
+# wearing the Chieftain's chest (in CHIEF_CHEST_RED), tusks and eyes, and the Santa hat the game's
+# Christmas Trork wears (its greyscale texture, which the Model JSON tints with GradientSet
+# Colored_Cotton, GradientId Red, as the game's Trork_Christmas does).
+TRORK = "NPC/Intelligent/Trork/Models/Model.blockymodel"
+TRORK_CHIEFTAIN_TEXTURE = "NPC/Intelligent/Trork/Models/Model_Textures/Chieftain.png"
+TRORK_ATTACHMENTS = "NPC/Intelligent/Trork/Models/Attachments"
+CHIEF_CHEST = f"{TRORK_ATTACHMENTS}/Chieftain/Chest.blockymodel"
+CHIEF_CHEST_TEXTURE = f"{TRORK_ATTACHMENTS}/Chieftain/Chest_Texture.png"
+CHIEF_TUSKS = f"{TRORK_ATTACHMENTS}/Chieftain/Tusks.blockymodel"
+CHIEF_TUSKS_TEXTURE = f"{TRORK_ATTACHMENTS}/Chieftain/Tusks_Texture.png"
+TRORK_EYES = f"{TRORK_ATTACHMENTS}/Eyes/Eyes.blockymodel"
+TRORK_EYES_TEXTURE = f"{TRORK_ATTACHMENTS}/Eyes/Eyes_Textures/Orange.png"
+SANTA_HAT = "Cosmetics/Head/SantaHat.blockymodel"
+SANTA_HAT_TEXTURE = "Cosmetics/Head/SantaHat_Texture/SantaHat_Greyscale_Texture.png"
+# The Sleigh Driver's gloves and boots wear the game's wool hands and feet models (the boots in the
+# Legs slot, as the game's own Wool Legs do) on these textures recoloured, and its wool icons recoloured.
+WOOL_HANDS_TEXTURE = "Items/Armors/Wool/Hands_Texture.png"
+WOOL_FEET_TEXTURE = "Items/Armors/Wool/Feet_Texture.png"
+WOOL_HANDS_ICON = "Icons/ItemsGenerated/Armor_Wool_Hands.png"
+WOOL_LEGS_ICON = "Icons/ItemsGenerated/Armor_Wool_Legs.png"
 VANILLA_FILES = tuple(f"Common/{rel}" for rel in (
     WORKBENCH, WORKBENCH_TEXTURE, WAND, WAND_TEXTURE, SPIRIT, SPIRIT_TEXTURE,
     WRAITH, WRAITH_TEXTURE, ESSENCE, ESSENCE_TEXTURE, GHOUL, GHOUL_TEXTURE,
     SKELETON, SKELETON_BURNT_TEXTURE, PLAYER, HORSE, STRAP, STRAP_TEXTURE, PLATE_TEXTURE, PLATE_ICON,
-    TURKEY_ICON, TURKEY_TEXTURE, RAVEN_CHEST_TEXTURE, RAVEN_CHEST_ICON))
+    TURKEY_ICON, TURKEY_TEXTURE, RAVEN_CHEST_TEXTURE, RAVEN_CHEST_ICON,
+    TRORK, TRORK_CHIEFTAIN_TEXTURE, CHIEF_CHEST, CHIEF_CHEST_TEXTURE, CHIEF_TUSKS, CHIEF_TUSKS_TEXTURE,
+    TRORK_EYES, TRORK_EYES_TEXTURE, SANTA_HAT, SANTA_HAT_TEXTURE,
+    WOOL_HANDS_TEXTURE, WOOL_FEET_TEXTURE, WOOL_HANDS_ICON, WOOL_LEGS_ICON))
 
 # --- the Cursed Geode: a scripted stone with a lit crack (64x64 texture, x, y, w, h) ---------
 
@@ -481,6 +531,81 @@ TROPHY_PLINTH_MARGIN = 4                # px of plinth left around the horse, in
 
 # --- the Horseman's Reins: the vanilla leather strap model, on a black leather texture ---------
 REINS_TEXTURE = f"{HE_ITEMS}/Horsemans_Reins/Horsemans_Reins_Texture.png"
+
+# --- Christmas: Santa's stolen sleigh, its rider, and the two keepsake blocks ------------------
+# The artist's sleigh is a seed (tools/seed/sleigh/, as it came); its texture and animations, and his
+# iron reindeer, are hand-made art read from the pack (see the module notes). The sleigh faces +Z,
+# its origin on the ground under its middle, drawn at the Model JSONs' Scale 2.
+XMAS_NPCS = "NPC/Christmas"
+XMAS_BLOCKS = "Blocks/Christmas"
+SLEIGH_SEED = "sleigh/Sleigh.blockymodel"          # under the seed folder
+SLEIGH_ART = f"{XMAS_NPCS}/Sleigh"
+SLEIGH = f"{SLEIGH_ART}/Sleigh.blockymodel"
+SLEIGH_FLYING = f"{SLEIGH_ART}/Sleigh_Flying.blockymodel"
+SLEIGH_TEXTURE = f"{SLEIGH_ART}/Sleigh1_Texture.png"
+# A rest animation that moves no node, for the animations the game's flying template asks the sleigh's
+# model for by name (Alerted) that the artist's six do not cover: the shape of the game's own empty
+# animation (NPC/Beast/Scarak_Broodmother/Animations/Roll.blockyanim).
+SLEIGH_REST = f"{SLEIGH_ART}/Animations/Rest.blockyanim"
+# The flying sleigh drops the two light strings, by name, and the small present on the seat's front
+# edge, by id, where the rider's legs go.
+SLEIGH_FLYING_CUT = ("Lights L", "Lights R")
+SLEIGH_SEAT_PRESENT = "134"
+NODE_CAP = 255                  # the most nodes the client draws in one model, attachments included
+# The Thief Chief in the seat: the vanilla Trork rig under a root named Origin (a piece, so it binds to
+# the sleigh's Origin, which stands at the sleigh's zero), every other node renamed with RIDER_PREFIX,
+# the whole tree shrunk so that at the sleigh's Scale 2 he stands at the Chieftain's own 1.15.
+THIEF_CHIEF = f"{XMAS_NPCS}/Thief_Chief"
+CHIEF_RIDER = f"{THIEF_CHIEF}/Thief_Chief_Rider.blockymodel"
+CHIEF_CHEST_RED = f"{THIEF_CHIEF}/Chest_Red_Texture.png"
+CHIEF_RIDER_PIECES = [
+    # derived model, the attachment it is worn from, the texture it wears, the prefix of its holders
+    (f"{THIEF_CHIEF}/Thief_Chief_Rider_Chest.blockymodel", CHIEF_CHEST, CHIEF_CHEST_RED, "Rider-Chest-"),
+    (f"{THIEF_CHIEF}/Thief_Chief_Rider_Tusks.blockymodel", CHIEF_TUSKS, CHIEF_TUSKS_TEXTURE, "Rider-Tusks-"),
+    (f"{THIEF_CHIEF}/Thief_Chief_Rider_Eyes.blockymodel", TRORK_EYES, TRORK_EYES_TEXTURE, "Rider-Eyes-"),
+    (f"{THIEF_CHIEF}/Thief_Chief_Rider_Hat.blockymodel", SANTA_HAT, SANTA_HAT_TEXTURE, "Rider-Hat-"),
+]
+CHIEF_RIDER_MAX_NODES = 100     # the rider and his pieces together
+K_CHIEF_RIDER = 0.575           # the Chieftain's Scale 1.15 over the sleigh's Scale 2
+# The seat's top, in sleigh px: in front of the backrest (which stands at z -3..4), on the bench at
+# y 28.5. The Pelvis is placed so that his lowest point (his seat and thighs) rests on it.
+CHIEF_SEAT = (0, 28.5, 10)
+# A Trork's calves and feet are longer than the sleigh's footwell is deep: posed any way they come out
+# through its floor or its front, so they are cut, and his legs end in the footwell, out of sight.
+CHIEF_CUT = ("L-Calf", "R-Calf")
+CHIEF_POSE = [
+    # node, then turns (axis, degrees) applied in its own frame on top of its rest orientation
+    ("L-Thigh", (("x", -90),)),             # thighs straight out along the seat
+    ("R-Thigh", (("x", -90),)),
+    ("L-Arm", (("x", -40), ("z", -25))),    # arms forward and in, clear of the sleigh's sides,
+    ("R-Arm", (("x", -40), ("z", 25))),     # his fists on the front rail
+    ("L-Forearm", (("x", -80),)),
+    ("R-Forearm", (("x", -80),)),
+]
+# The Toy Sleigh: the full sleigh (gun stowed, lights on) shrunk to stand inside one block.
+TOY_SLEIGH = f"{XMAS_BLOCKS}/Toy_Sleigh/Toy_Sleigh.blockymodel"
+K_TOY_SLEIGH = 0.28             # its 113 px length to 32 px, a block's
+# The Iron Reindeer Figure: the artist's reindeer rig shrunk onto a plinth, the Steed Trophy's way, on
+# one atlas: his 224x224 texture with the plinth's paint beside it.
+REINDEER_ART = f"{XMAS_NPCS}/Iron_Reindeer"
+REINDEER = f"{REINDEER_ART}/Deer_Model.blockymodel"
+REINDEER_TEXTURE = f"{REINDEER_ART}/Deer_Texture.png"
+REINDEER_FIGURE = f"{XMAS_BLOCKS}/Iron_Reindeer_Figure/Iron_Reindeer_Figure.blockymodel"
+REINDEER_FIGURE_TEXTURE = f"{XMAS_BLOCKS}/Iron_Reindeer_Figure/Iron_Reindeer_Figure_Texture.png"
+FIGURE_ATLAS = (256, 256)                # width, height
+FIGURE_PLINTH_TOP_AT = (224, 0)          # the plinth's top and bottom, painted to its size (<= 32x32)
+FIGURE_PLINTH_SIDE_AT = (224, 32)        # its four sides: a 32x4 strip, red along the top row
+K_FIGURE = 0.125                         # the reindeer is about 174 px to his antler tips: ~0.7 block
+# The Sleigh Driver's gloves and boots: the game's wool, Santa red by its own shading, the cuff band
+# (the orange band round the wrist and ankle) white fur; leather, soles and buckles keep their colour.
+DRIVER = "Items/Christmas/Sleigh_Driver"
+DRIVER_HANDS_TEXTURE = f"{DRIVER}/Hands_Texture.png"
+DRIVER_FEET_TEXTURE = f"{DRIVER}/Feet_Texture.png"
+DRIVER_GLOVES_ICON = f"{ICONS}/Christmas_Sleigh_Driver_Gloves.png"
+DRIVER_BOOTS_ICON = f"{ICONS}/Christmas_Sleigh_Driver_Boots.png"
+# Dark to bright: Santa's coat red, and the white fur of its trim.
+SANTA_RED_RAMP = [(0.0, "#3a070a"), (0.35, "#7a1015"), (0.7, "#b71e23"), (1.0, "#e8473d")]
+SANTA_FUR_RAMP = [(0.0, "#a8a29c"), (0.5, "#dad6d0"), (1.0, "#ffffff")]
 
 
 def worn(model):
@@ -1141,21 +1266,124 @@ def steed_trophy_model(horse, barding, tail):
     plinth's (width, height, depth) in px, which the atlas paints the plinth's top to."""
     horse_root = steed_rig(horse, barding, tail)
     scale_tree(horse_root, K_TROPHY)
-    lo, hi = extent([horse_root])
+    return on_plinth(horse_root, "Steed_Trophy", TROPHY_PLINTH_TOP_AT, TROPHY_PLINTH_SIDE_AT)
+
+
+def on_plinth(rig_root, name, top, side):
+    """A figure block: an already shrunk rig stood on a plinth whose size follows the rig's, at the
+    block's centre, under a root named `name`; the plinth's top and bottom take the atlas at `top`, its
+    sides the strip at `side`. Returns the model and the plinth's (width, height, depth) in px."""
+    lo, hi = extent([rig_root])
     width = int(math.ceil(hi[0] - lo[0])) + TROPHY_PLINTH_MARGIN
     depth = int(math.ceil(hi[2] - lo[2])) + TROPHY_PLINTH_MARGIN
     width, depth = width + width % 2, depth + depth % 2
     plinth = (width, TROPHY_PLINTH_HEIGHT, depth)
     if width > 32 or depth > 32:
-        raise ValueError(f"the plinth {plinth} outgrows its 32x32 paint; lower K_TROPHY")
-    horse_root["position"] = vec((-(lo[0] + hi[0]) / 2, TROPHY_PLINTH_HEIGHT - lo[1], -(lo[2] + hi[2]) / 2))
-    top, side = TROPHY_PLINTH_TOP_AT, TROPHY_PLINTH_SIDE_AT
+        raise ValueError(f"{name}: the plinth {plinth} outgrows its 32x32 paint; shrink the figure")
+    rig_root["position"] = vec((-(lo[0] + hi[0]) / 2, TROPHY_PLINTH_HEIGHT - lo[1], -(lo[2] + hi[2]) / 2))
     faces = {"top": top, "bottom": top, "front": side, "back": side, "left": side, "right": side}
-    root = none_node("Steed_Trophy", (0, 0, 0), (0, 0, 0, 1), False)
+    root = none_node(name, (0, 0, 0), (0, 0, 0, 1), False)
     root["children"].append(box_node("Plinth", (0, TROPHY_PLINTH_HEIGHT / 2, 0), (0, 0, 0, 1),
                                      plinth, (1, 1, 1), faces))
-    root["children"].append(horse_root)
+    root["children"].append(rig_root)
     return finish_model(root), plinth
+
+
+# --- Christmas: the sleigh, its rider, and the keepsake blocks -------------------------------
+
+def sleigh_flying_model(sleigh):
+    """The flying sleigh: the seed sleigh without SLEIGH_FLYING_CUT's subtrees and the seat's present,
+    every other node as it came, renumbered depth first."""
+    model = copy.deepcopy(sleigh)
+    cut = set()
+
+    def keep(nodes):
+        kept = []
+        for node in nodes:
+            if node["name"] in SLEIGH_FLYING_CUT or node["id"] == SLEIGH_SEAT_PRESENT:
+                cut.add(node["name"] if node["name"] in SLEIGH_FLYING_CUT else node["id"])
+                continue
+            if "children" in node:
+                node["children"] = keep(node["children"])
+            kept.append(node)
+        return kept
+
+    model["nodes"] = keep(model["nodes"])
+    missing = sorted((set(SLEIGH_FLYING_CUT) | {SLEIGH_SEAT_PRESENT}) - cut)
+    if missing:
+        raise ValueError(f"the sleigh has no {', '.join(missing)} to cut")
+    for number, node in enumerate(walk(model["nodes"]), 1):
+        node["id"] = str(number)
+    return model
+
+
+def chief_rider(trork):
+    """The Thief Chief seated, before he is scaled: the vanilla Trork rig under a piece root named
+    Origin, CHIEF_CUT's subtrees cut, posed (CHIEF_POSE), every other node renamed with RIDER_PREFIX,
+    and his Pelvis placed so that once shrunk by K_CHIEF_RIDER his lowest point rests on CHIEF_SEAT."""
+    trork_root = vanilla_root(trork)
+    if trork_root["name"] != "Origin" or any(float(trork_root["position"][a]) for a in "xyz"):
+        raise ValueError("the Trork rig's root is expected to be Origin, at the origin")
+    for name in CHIEF_CUT:
+        parent = next(n for n in walk([trork_root]) if any(c["name"] == name for c in n.get("children", [])))
+        parent["children"] = [c for c in parent["children"] if c["name"] != name]
+    for name, turns in CHIEF_POSE:
+        node = find_node(trork_root, name)
+        ori = tuple(float(node["orientation"][a]) for a in "xyzw")
+        for axis, degrees in turns:
+            ori = q_mul(ori, q_axis(axis, degrees))
+        node["orientation"] = quat(ori)
+    root = none_node("Origin", (0, 0, 0), (0, 0, 0, 1), True)
+    root["children"] = trork_root.get("children", [])
+    for node in walk(root["children"]):
+        node["name"] = RIDER_PREFIX + node["name"]
+    pelvis = find_node(root, RIDER_PREFIX + "Pelvis")
+    k = K_CHIEF_RIDER
+    seat = tuple(c / k for c in CHIEF_SEAT)
+    pelvis["position"] = vec(seat)
+    lo, _ = extent([root])
+    pelvis["position"] = vec((seat[0], 2 * seat[1] - lo[1], seat[2]))
+    return root
+
+
+def chief_rider_model(trork):
+    """The Thief Chief as the flying sleigh's Model JSON wears him, shrunk to the sleigh's scale."""
+    rider = chief_rider(trork)
+    scale_tree(rider, K_CHIEF_RIDER)
+    return finish_model(rider)
+
+
+def chief_rider_piece_model(trork, piece, prefix):
+    """A piece the seated Thief Chief wears (graft), shrunk with him."""
+    model = graft(piece, chief_rider(trork), lambda name: RIDER_PREFIX + name, prefix)
+    scale_tree(model["nodes"][0], K_CHIEF_RIDER)
+    return model
+
+
+def toy_sleigh_model(sleigh):
+    """The Toy Sleigh: the whole sleigh, gun stowed and lights on, shrunk by K_TOY_SLEIGH and centred on
+    the block (the sleigh's own origin sits nearer its front than its back)."""
+    root = copy.deepcopy(sleigh["nodes"][0])
+    for node in walk([root]):
+        node.pop("id", None)
+    scale_tree(root, K_TOY_SLEIGH)
+    lo, hi = extent([root])
+    root["position"] = vec((-(lo[0] + hi[0]) / 2, 0, -(lo[2] + hi[2]) / 2))
+    return finish_model(root)
+
+
+def reindeer_figure_model(deer):
+    """The Iron Reindeer Figure: the artist's reindeer rig shrunk by K_FIGURE and stood on a plinth.
+    Nothing in it stays a piece, since a block binds to no rig. Returns the model and the plinth."""
+    rig = vanilla_root(deer)
+    if any(float(rig["position"][a]) for a in "xyz") or float(rig["orientation"]["w"]) != 1:
+        raise ValueError("the reindeer rig's root is expected at the origin, unturned")
+    for node in walk([rig]):
+        settings = (node.get("shape") or {}).get("settings")
+        if settings is not None and settings.get("isPiece"):
+            settings["isPiece"] = False
+    scale_tree(rig, K_FIGURE)
+    return on_plinth(rig, "Iron_Reindeer_Figure", FIGURE_PLINTH_TOP_AT, FIGURE_PLINTH_SIDE_AT)
 
 
 # =========================================================================================
@@ -1671,6 +1899,67 @@ def steed_trophy_texture(coat, barding, tail, plinth):
     return rgba
 
 
+def reindeer_figure_texture(deer, plinth):
+    """The Iron Reindeer Figure's atlas: the artist's reindeer texture, and beside it the plinth: a
+    snowy top `plinth` sized, edged in Christmas red, and a side strip with the red along its top row
+    over dark iron."""
+    rgba = np.zeros((FIGURE_ATLAS[1], FIGURE_ATLAS[0], 4))
+    paste(rgba, deer, (0, 0))
+    width, _, depth = plinth
+    x, y = FIGURE_PLINTH_TOP_AT
+    ys, xs = np.mgrid[y:y + depth, x:x + width]
+    snow = ramp(0.6 * hash01(xs // 2, ys // 2, 80) + 0.4 * hash01(xs, ys, 81),
+                [(0.0, "#c3d0dc"), (1.0, "#f4f8fb")])
+    edge = (xs == x) | (xs == x + width - 1) | (ys == y) | (ys == y + depth - 1)
+    rgba[y:y + depth, x:x + width, :3] = np.where(edge[..., None], hex_rgb("#a3171c"), snow)
+    rgba[y:y + depth, x:x + width, 3] = 1.0
+    x, y = FIGURE_PLINTH_SIDE_AT
+    strip = ["#c42a2a", "#3a3f46", "#2e3238", "#22262b"]
+    for row, colour in enumerate(strip):
+        rgba[y + row, x:x + 32, :3] = hex_rgb(colour)
+    rgba[y:y + len(strip), x:x + 32, 3] = 1.0
+    return rgba
+
+
+def shade_over(rgba, mask, stops):
+    """Lays `mask`'s pixels over a colour ramp by their own shading, darkest to brightest."""
+    if not mask.any():
+        raise ValueError("no pixels found to recolour")
+    lum = luminance(rgba[..., :3])
+    lo, hi = float(lum[mask].min()), float(lum[mask].max())
+    colour = ramp((lum - lo) / max(hi - lo, 1e-6), stops)
+    rgba[..., :3] = np.where(mask[..., None], colour, rgba[..., :3])
+
+
+def santa_coat_recolour(texture):
+    """The Thief Chief's chest: the Chieftain's brown leather (orange-brown hues, dark) in Santa's coat
+    red and its pale fur fringe (the same hues, light) in white fur, each by its own shading; the iron
+    trim (grey), the bone and gold (yellow hues) and the red cloth keep their colour."""
+    rgba = texture.astype(np.float64) / 255.0
+    hsv = rgb_to_hsv(rgba[..., :3])
+    hue, sat, val = hsv[..., 0] * 360.0, hsv[..., 1], hsv[..., 2]
+    brown = (rgba[..., 3] >= 0.5) & (hue >= 12) & (hue < 42) & (sat > 0.2)
+    fur = brown & (val >= 0.42)
+    shade_over(rgba, brown & ~fur, SANTA_RED_RAMP)
+    shade_over(rgba, fur, SANTA_FUR_RAMP)
+    return rgba
+
+
+def sleigh_driver_recolour(texture, min_alpha=0.5):
+    """The Sleigh Driver's gloves and boots: the game's blue-grey wool in Santa's coat red and its
+    orange cuff band in white fur, each by its own shading; the dark leather, soles and buckle keep their
+    colour. Only pixels at least `min_alpha` opaque are read, so an icon's soft shadow stays."""
+    rgba = texture.astype(np.float64) / 255.0
+    hsv = rgb_to_hsv(rgba[..., :3])
+    hue, sat, val = hsv[..., 0] * 360.0, hsv[..., 1], hsv[..., 2]
+    solid = rgba[..., 3] >= min_alpha
+    wool = solid & (hue >= 160) & (hue <= 260) & (sat > 0.08)
+    cuff = solid & (hue >= 20) & (hue < 55) & (sat >= 0.4) & (val >= 0.24)
+    shade_over(rgba, wool, SANTA_RED_RAMP)
+    shade_over(rgba, cuff, SANTA_FUR_RAMP)
+    return rgba
+
+
 def png_bytes(image):
     buffer = io.BytesIO()
     image.save(buffer, format="PNG", compress_level=9)
@@ -1938,6 +2227,8 @@ ICON_PLAN = [
     (MODEL_ICONS, "Hallows_Eve_Horsemans_Steed", STEED_PORTRAIT, STEED_TROPHY_TEXTURE, ANGLE_MODEL, 128),
     *[(ICONS, icon, worn(model), WORN_TEXTURES[model][tier], ANGLE_ARMOR, 64)
       for icon, model, tier in ARMOR_ICONS],
+    (ICONS, "Christmas_Toy_Sleigh", TOY_SLEIGH, SLEIGH_TEXTURE, ANGLE_BLOCK, 64),
+    (ICONS, "Christmas_Iron_Reindeer_Figure", REINDEER_FIGURE, REINDEER_FIGURE_TEXTURE, ANGLE_BLOCK, 64),
 ]
 
 # Models drawn on textures no icon renders them with: the Horseman's attachments, and the
@@ -1949,6 +2240,10 @@ ATTACHMENT_TEXTURES = {
     f"{HORSEMAN}/Horseman_Head_Helm.blockymodel": (f"{HE_ITEMS}/Jack_Helm/Jack_Helm_Texture.png",),
     **{rider: ARMOR_TEXTURES[armor] for rider, armor, _ in RIDER_ARMOR},
     **WORN_TEXTURES,
+    SLEIGH: (SLEIGH_TEXTURE,),
+    SLEIGH_FLYING: (SLEIGH_TEXTURE,),
+    CHIEF_RIDER: (TRORK_CHIEFTAIN_TEXTURE,),
+    **{piece: (texture,) for piece, _, texture, _ in CHIEF_RIDER_PIECES},
 }
 
 
@@ -1973,6 +2268,24 @@ def load_horse(art_dir):
     return models, textures
 
 
+def load_christmas(seed_dir, art_dir):
+    """The sleigh seed's bytes, and the hand-made Christmas art from the pack: (bytes, {model path: model
+    dict}, {texture path: rgba})."""
+    text = (seed_dir / SLEIGH_SEED).read_bytes()
+    models = {REINDEER: json.loads((art_dir / REINDEER).read_text(encoding="utf-8-sig"))}
+    textures = {}
+    for rel in (SLEIGH_TEXTURE, REINDEER_TEXTURE):
+        with Image.open(art_dir / rel) as image:
+            textures[rel] = np.array(image.convert("RGBA"))
+    return text, models, textures
+
+
+def rest_animation():
+    """The sleigh's rest animation (SLEIGH_REST): a one-second animation with no node tracks, so playing it
+    changes nothing on the model; the game's own empty animation has this shape."""
+    return {"formatVersion": 1, "duration": 60, "holdLastKeyframe": False, "nodeAnimations": {}}
+
+
 def build(seed_dir, art_dir=PACK / "Common"):
     """Returns ({pack-relative path: bytes}, {Common/-relative model path: model dict, the vanilla
     rigs an icon renders from, the hand-made armour and its worn icon models included},
@@ -1982,6 +2295,9 @@ def build(seed_dir, art_dir=PACK / "Common"):
     armor, armor_textures = load_armor(art_dir)
     horse_art, horse_textures = load_horse(art_dir)
     trophy, plinth = steed_trophy_model(vanilla[HORSE], horse_art[HORSE_BARDING], horse_art[HORSE_TAIL])
+    sleigh_seed, xmas_art, xmas_textures = load_christmas(seed_dir, art_dir)
+    sleigh = json.loads(sleigh_seed)
+    figure, figure_plinth = reindeer_figure_model(xmas_art[REINDEER])
     models = {
         f"{HE_ITEMS}/Lantern_Bomb/Lantern_Bomb.blockymodel": bomb_model(seed_base, center=False),
         f"{HE_ITEMS}/Lantern_Bomb/Lantern_Bomb_Center.blockymodel": bomb_model(seed_base, center=True),
@@ -2003,6 +2319,12 @@ def build(seed_dir, art_dir=PACK / "Common"):
            for rider, source, prefix in RIDER_ARMOR},
         PLAYER_CHEST: player_chest_model(armor[ARMOR_COLLAR_CHEST]),
         STEED_TROPHY: trophy,
+        SLEIGH_FLYING: sleigh_flying_model(sleigh),
+        CHIEF_RIDER: chief_rider_model(vanilla[TRORK]),
+        **{piece: chief_rider_piece_model(vanilla[TRORK], vanilla[source], prefix)
+           for piece, source, _, prefix in CHIEF_RIDER_PIECES},
+        TOY_SLEIGH: toy_sleigh_model(sleigh),
+        REINDEER_FIGURE: figure,
     }
     images = {f"{HE_ITEMS}/{name}": paint.rgba for name, paint in textures(seed_texture).items()}
     images[f"{HE_ITEMS}/Cursed_Geode/Cursed_Geode_Texture.png"] = geode_texture()
@@ -2020,7 +2342,12 @@ def build(seed_dir, art_dir=PACK / "Common"):
     images[GOLDEN_PLATE_TEXTURE] = gold_recolour(vanilla[PLATE_TEXTURE])
     images[GOLDEN_TURKEY_TEXTURE] = gold_recolour(vanilla[TURKEY_TEXTURE])
     images[GREAT_TURKEY_MANTLE_TEXTURE] = turkey_feather_recolour(vanilla[RAVEN_CHEST_TEXTURE])
-    outputs = {}
+    images[CHIEF_CHEST_RED] = santa_coat_recolour(vanilla[CHIEF_CHEST_TEXTURE])
+    images[REINDEER_FIGURE_TEXTURE] = reindeer_figure_texture(xmas_textures[REINDEER_TEXTURE], figure_plinth)
+    images[DRIVER_HANDS_TEXTURE] = sleigh_driver_recolour(vanilla[WOOL_HANDS_TEXTURE])
+    images[DRIVER_FEET_TEXTURE] = sleigh_driver_recolour(vanilla[WOOL_FEET_TEXTURE])
+    outputs = {f"Common/{SLEIGH}": sleigh_seed}     # the seed's own bytes, as the artist made it
+    outputs[f"Common/{SLEIGH_REST}"] = (json.dumps(rest_animation(), indent=2) + "\n").encode("utf-8")
     for name, model in models.items():
         outputs[f"Common/{name}"] = (json.dumps(model, indent=2) + "\n").encode("utf-8")
     texture_rgba = {}
@@ -2031,7 +2358,11 @@ def build(seed_dir, art_dir=PACK / "Common"):
             texture_rgba[name] = np.array(image.convert("RGBA"))
     texture_rgba[SKELETON_BURNT_TEXTURE] = vanilla[SKELETON_BURNT_TEXTURE]
     texture_rgba.update(armor_textures)
+    texture_rgba.update(xmas_textures)
+    for rel in (TRORK_CHIEFTAIN_TEXTURE, CHIEF_TUSKS_TEXTURE, TRORK_EYES_TEXTURE, SANTA_HAT_TEXTURE):
+        texture_rgba[rel] = vanilla[rel]
     rigs = dict(models)
+    rigs[SLEIGH] = sleigh
     rigs[WAND] = vanilla[WAND]
     rigs[ESSENCE] = vanilla[ESSENCE]
     rigs[GHOUL] = vanilla[GHOUL]
@@ -2049,6 +2380,9 @@ def build(seed_dir, art_dir=PACK / "Common"):
     outputs[GOLDEN_TURKEY_ICON] = square_icon_png(Image.fromarray(golden_turkey))
     mantle_icon = np.clip(np.rint(turkey_feather_recolour(vanilla[RAVEN_CHEST_ICON]) * 255.0), 0, 255)
     outputs[GREAT_TURKEY_MANTLE_ICON] = png_bytes(Image.fromarray(mantle_icon.astype(np.uint8)))
+    for icon, source in ((DRIVER_GLOVES_ICON, WOOL_HANDS_ICON), (DRIVER_BOOTS_ICON, WOOL_LEGS_ICON)):
+        recoloured = np.clip(np.rint(sleigh_driver_recolour(vanilla[source]) * 255.0), 0, 255)
+        outputs[icon] = png_bytes(Image.fromarray(recoloured.astype(np.uint8)))
     return dict(sorted(outputs.items())), rigs, texture_rgba
 
 
@@ -2082,6 +2416,26 @@ def validate(models, texture_rgba):
                     if x0 < 0 or y0 < 0 or x1 > tw or y1 > th:
                         problems.append(f"{name} {node['name']}.{face}: rect {(x0, y0, x1, y1)} "
                                         f"outside {texture} ({tw}x{th})")
+    problems.extend(rider_budget(models))
+    return problems
+
+
+def node_count(model):
+    return sum(1 for _ in walk(model["nodes"]))
+
+
+def rider_budget(models):
+    """The flying sleigh's two node budgets: the rider and his pieces at most CHIEF_RIDER_MAX_NODES, and
+    the sleigh with all of them under the client's cap, in case the client counts attachments."""
+    if SLEIGH_FLYING not in models:
+        return []
+    rider = node_count(models[CHIEF_RIDER]) + sum(node_count(models[p]) for p, _, _, _ in CHIEF_RIDER_PIECES)
+    problems = []
+    if rider > CHIEF_RIDER_MAX_NODES:
+        problems.append(f"the Thief Chief rider and his pieces: {rider} nodes (max {CHIEF_RIDER_MAX_NODES})")
+    if node_count(models[SLEIGH_FLYING]) + rider > NODE_CAP:
+        problems.append(f"the flying sleigh and its rider: {node_count(models[SLEIGH_FLYING]) + rider} nodes "
+                        f"(max {NODE_CAP})")
     return problems
 
 

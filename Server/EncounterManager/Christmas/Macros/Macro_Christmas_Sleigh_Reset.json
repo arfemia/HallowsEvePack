@@ -1,0 +1,63 @@
+{
+  "$Comment": "Clears the stolen sleigh's own bookkeeping while its fight resets (its fight's reset slot runs it), so the next try plays its later phases again from the start: the present gun's plating, taken off once where the boss stands if the gun phase had begun (ClearInteraction), the flags Macro_Christmas_Sleigh_Phase raises as each phase starts and as the chief lands, and the two transitions' guard flags. The Present Thieves and the parked sleigh need no clearing here, since the fight's sweep removes Christmas_Sleigh_Adds_Group and Christmas_Sleigh_Prop_Group, and the boss himself is removed and raised fresh. Add a flag here whenever a sleigh phase or transition gains one.",
+  "Class": "Instruction",
+  "Type": "Component",
+  "Interface": "Hytale.Instruction.Encounter.Phase.Behavior",
+  "Parameters": {
+    "ClearInteraction": {
+      "Value": "Root_Christmas_Sleigh_Plating_Clear",
+      "Description": "The root interaction run where the boss stands to take the present gun's plating off him."
+    },
+    "Range": {
+      "Value": 80,
+      "Description": "How far from the script's entity the boss is looked for."
+    }
+  },
+  "Content": {
+    "Continue": true,
+    "Sensor": {
+      "Type": "Any"
+    },
+    "Instructions": [
+      {
+        "$Comment": "The gun phase had begun when the fight reset: the plating comes off, once, before the flags below clear.",
+        "Continue": true,
+        "Sensor": {
+          "Type": "And",
+          "Sensors": [
+            {
+              "Type": "Target",
+              "TargetSlot": "Boss",
+              "Range": { "Compute": "Range" }
+            },
+            {
+              "Type": "Flag",
+              "Name": "Christmas_Sleigh_P2_Armed"
+            }
+          ]
+        },
+        "Actions": [
+          {
+            "Type": "SpawnInteraction",
+            "PositionSource": "Sensor",
+            "Interaction": { "Compute": "ClearInteraction" },
+            "OrientationSource": "Absolute"
+          }
+        ]
+      },
+      {
+        "Continue": true,
+        "Sensor": {
+          "Type": "Any"
+        },
+        "Actions": [
+          { "Type": "SetFlag", "Name": "Christmas_Sleigh_P2_Armed", "SetTo": false },
+          { "Type": "SetFlag", "Name": "Christmas_Sleigh_P3_Armed", "SetTo": false },
+          { "Type": "SetFlag", "Name": "Christmas_Sleigh_P3_Landed", "SetTo": false },
+          { "Type": "SetFlag", "Name": "Christmas_Sleigh_Gun_GuardArmed", "SetTo": false },
+          { "Type": "SetFlag", "Name": "Christmas_Sleigh_Crash_GuardArmed", "SetTo": false }
+        ]
+      }
+    ]
+  }
+}

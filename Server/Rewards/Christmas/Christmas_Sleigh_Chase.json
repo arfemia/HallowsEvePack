@@ -1,0 +1,8 @@
+{
+  "$Comment": "The Thief Chief's Boss Kill Claim: granted beside the sleigh's daily Claim, rolled from Christmas_Sleigh_Chase, whose first roll always pays something and whose next four are the chances at the sleigh driver's gloves and boots, the Iron Reindeer Figure and the Toy Sleigh. Diminish pays the first win each day only (a step of 1, then 0). It is not scaled by share (ShareScaled false), so everyone who fought him rolls the same odds. TitleKey titles its row on the Claims tab and in the chest (claim.christmas_sleigh_chase in christmas.sleigh.lang).",
+  "Type": "ZigClaim",
+  "Lootable": "Christmas_Sleigh_Chase",
+  "Diminish": { "Steps": [1, 0], "Window": "Daily" },
+  "ShareScaled": false,
+  "TitleKey": "claim.christmas_sleigh_chase"
+}

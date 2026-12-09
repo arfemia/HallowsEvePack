@@ -1,0 +1,33 @@
+{
+  "$Comment": "The Thief Chief on foot, the last form of the Thieves' Camp fight: its script swaps the sleigh's gun form to him at 35% health, once Santa's sleigh crashes, and he never spawns in the world. Like the game's own Trork Chieftain he is a Variant of Template_Trork_Chieftain, and this Modify is the game Chieftain's own with what a boss needs changed: his look (Models/Christmas/NPC/Christmas_Thief_Chief.json, the game's Chieftain in a red coat and a Santa hat), his health, his senses (he sees every player in the camp and turns on them at once), his leash, his hit, no drops (his reward is the Claims his fight pays) and no memory entry. He swings the Chieftain's two stone battleaxes through the game's own Chieftain attack sequence; Melee_Damage's BaseDamage is one hit before armour. His health carries across from the sleigh's two forms, so MaxHealth here must equal theirs, and his fight adds one health step per player beyond the first. His template walks him home and heals him whenever his target stays out of his reach, so LeashDistance covers the whole camp. The template declares no knockback, flinch or hit-interrupt setting and no death particles, so he keeps the game Chieftain's. Below half health the template calls for backup from Trork_Chieftain_Backup spawn markers within 30 blocks; the camp's prefab carries none, so the only Trorks at his side are the two thieves his fight raises. He is in Christmas_Sleigh_Group, which his fight binds and clears and which counts him as a boss, and in no group Santa's Nice List counts. Any key the template does not declare makes the game refuse the whole role.",
+  "Type": "Variant",
+  "Reference": "Template_Trork_Chieftain",
+  "Modify": {
+    "Appearance": "Christmas_Thief_Chief",
+    "DropList": "Empty",
+    "MaxHealth": 1400,
+    "IsMemory": false,
+    "ViewRange": 40,
+    "ViewSector": 360,
+    "HearingRange": 24,
+    "AlertedRange": 45,
+    "LeashDistance": 45,
+    "LeashMinPlayerDistance": 15,
+    "LeashTimer": [10, 15],
+    "_InteractionVars": {
+      "Melee_Damage": {
+        "Interactions": [
+          {
+            "Parent": "NPC_Attack_Melee_Damage",
+            "DamageCalculator": {
+              "BaseDamage": {
+                "Physical": 30
+              }
+            }
+          }
+        ]
+      }
+    },
+    "NameTranslationKey": "npcs.Christmas_Thief_Chief.name"
+  }
+}

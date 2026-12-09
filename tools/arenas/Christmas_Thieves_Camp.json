@@ -1,0 +1,82 @@
+{
+  "$Comment": [
+    "The Thieves' Camp, where the Thief Chief hides Santa's stolen sleigh: the game's own Trork leather tent",
+    "(Trork_Tent_001, a byte copy from the game's Assets.zip in the zip beside this file) as the chief's",
+    "tent, with a snowy yard laid out south of it under open sky. Crop keeps the tent from its floor up and",
+    "drops the stone it was buried in; Fills lays a snow floor two blocks deep, 61 across and 63 long, rings",
+    "it with a snowbank four blocks high, and stacks eight piles of presents (red and green wool with a white",
+    "ribbon; a later Fill wins over an earlier one, so each ribbon is written after its pile). Every cell",
+    "counts from the tent's anchor, x east, y up, z south: y 0 is the floor, y 1 where a player stands.",
+    "",
+    "The tent stands against the north bank with its door to the south, and the yard runs south to the",
+    "arrival spot by the south bank, the way-out pad (Leave_Instance) just behind it. The fight's entity",
+    "(Christmas_Sleigh_Encounter) stands in the middle of the yard, 23 south of the anchor, and the sleigh's",
+    "spawn marker 6 north of it: the sleigh's flight (the Christmas_Sleigh_Chase and Christmas_Sleigh_Gun_Run",
+    "components) counts every lap and swing from where it spawns, and its fight's reach and leash",
+    "(EncounterManager/Christmas/Christmas_Sleigh_Encounter.json) from the entity's cell, so move them",
+    "together. The flight's laps, swings and strafes run 9 to 10 above the floor, over the tent's 8.",
+    "",
+    "The present piles ring the yard's middle 13 out, each 3 across the line from the middle, 2 high and 2",
+    "deep, so a player can hide behind one while the sleigh's gun turns overhead. The three fence posts",
+    "south of the tent mark where the Iron Reindeer guards rise. The six Orbis_Boss_Health_Pack points are",
+    "3 cells over open snow, outside the piles, so a pack falls straight to the floor. Six braziers light",
+    "the east and west banks. Containers sets a red Christmas Packet inside the tent, in front of its",
+    "crates, stocked from Server/Drops/Christmas/Christmas_Drop_Thieves_Camp_Chest.json and full again on",
+    "every paste."
+  ],
+  "Source": "tools/arenas/Trork_Tent_001.prefab.zip",
+  "Output": "Server/Prefabs/Christmas/Christmas_Thieves_Camp.prefab.json",
+  "StripSpawnMarkers": true,
+  "Crop": { "From": [-5, 0, -5], "To": [5, 9, 6] },
+  "Fills": [
+    { "Block": "Soil_Snow", "From": [-30, -1, -8], "To": [30, 0, 54] },
+    { "Block": "Soil_Snow", "From": [-30, 1, -8], "To": [30, 4, -7] },
+    { "Block": "Soil_Snow", "From": [-30, 1, 53], "To": [30, 4, 54] },
+    { "Block": "Soil_Snow", "From": [-30, 1, -6], "To": [-29, 4, 52] },
+    { "Block": "Soil_Snow", "From": [29, 1, -6], "To": [30, 4, 52] },
+    { "Block": "Cloth_Block_Wool_Red", "From": [-6, 1, 10], "To": [-4, 2, 11] },
+    { "Block": "Cloth_Block_Wool_Green", "From": [4, 1, 10], "To": [6, 2, 11] },
+    { "Block": "Cloth_Block_Wool_Red", "From": [12, 1, 17], "To": [13, 2, 19] },
+    { "Block": "Cloth_Block_Wool_Green", "From": [12, 1, 27], "To": [13, 2, 29] },
+    { "Block": "Cloth_Block_Wool_Red", "From": [4, 1, 35], "To": [6, 2, 36] },
+    { "Block": "Cloth_Block_Wool_Green", "From": [-6, 1, 35], "To": [-4, 2, 36] },
+    { "Block": "Cloth_Block_Wool_Red", "From": [-13, 1, 27], "To": [-12, 2, 29] },
+    { "Block": "Cloth_Block_Wool_Green", "From": [-13, 1, 17], "To": [-12, 2, 19] },
+    { "Block": "Cloth_Block_Wool_White", "From": [-5, 1, 10], "To": [-5, 2, 11] },
+    { "Block": "Cloth_Block_Wool_White", "From": [5, 1, 10], "To": [5, 2, 11] },
+    { "Block": "Cloth_Block_Wool_White", "From": [12, 1, 18], "To": [13, 2, 18] },
+    { "Block": "Cloth_Block_Wool_White", "From": [12, 1, 28], "To": [13, 2, 28] },
+    { "Block": "Cloth_Block_Wool_White", "From": [5, 1, 35], "To": [5, 2, 36] },
+    { "Block": "Cloth_Block_Wool_White", "From": [-5, 1, 35], "To": [-5, 2, 36] },
+    { "Block": "Cloth_Block_Wool_White", "From": [-13, 1, 28], "To": [-12, 2, 28] },
+    { "Block": "Cloth_Block_Wool_White", "From": [-13, 1, 18], "To": [-12, 2, 18] }
+  ],
+  "Encounter": { "Id": "Christmas_Sleigh_Encounter", "At": [0, 1, 23] },
+  "Markers": [
+    { "Id": "Christmas_Sleigh_Marker", "At": [0, 1, 17] }
+  ],
+  "Blocks": [
+    { "Name": "Leave_Instance", "At": [0, 1, 52] },
+    { "Name": "Wood_Deadwood_Fence", "At": [-5, 1, 7] },
+    { "Name": "Wood_Deadwood_Fence", "At": [0, 1, 6] },
+    { "Name": "Wood_Deadwood_Fence", "At": [5, 1, 7] },
+    { "Name": "Furniture_Crude_Brazier", "At": [-27, 1, -5] },
+    { "Name": "Furniture_Crude_Brazier", "At": [27, 1, -5] },
+    { "Name": "Furniture_Crude_Brazier", "At": [-27, 1, 23] },
+    { "Name": "Furniture_Crude_Brazier", "At": [27, 1, 23] },
+    { "Name": "Furniture_Crude_Brazier", "At": [-27, 1, 51] },
+    { "Name": "Furniture_Crude_Brazier", "At": [27, 1, 51] }
+  ],
+  "Points": [
+    { "Name": "Health Pack North West", "Tags": ["Orbis_Boss_Health_Pack"], "At": [-20, 4, 12] },
+    { "Name": "Health Pack North East", "Tags": ["Orbis_Boss_Health_Pack"], "At": [20, 4, 12] },
+    { "Name": "Health Pack West", "Tags": ["Orbis_Boss_Health_Pack"], "At": [-22, 4, 23] },
+    { "Name": "Health Pack East", "Tags": ["Orbis_Boss_Health_Pack"], "At": [22, 4, 23] },
+    { "Name": "Health Pack South West", "Tags": ["Orbis_Boss_Health_Pack"], "At": [-20, 4, 34] },
+    { "Name": "Health Pack South East", "Tags": ["Orbis_Boss_Health_Pack"], "At": [20, 4, 34] }
+  ],
+  "Containers": [
+    { "At": [0, 1, -2], "Block": "Furniture_Christmas_Chest_Small_Red", "Capacity": 18, "Rotation": 2,
+      "Droplist": "Christmas_Drop_Thieves_Camp_Chest" }
+  ]
+}

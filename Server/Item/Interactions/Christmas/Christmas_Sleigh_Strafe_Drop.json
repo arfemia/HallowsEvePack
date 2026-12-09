@@ -1,0 +1,11 @@
+{
+  "$Comment": "Drops one snowball of the stolen sleigh's strafing run onto a spot its flight ringed (Christmas_Sleigh_Strafe_Projectile falls from 10 blocks above it, under two seconds). Its flight runs this at every ring of the row in the same moment it lights them, the way the Yeti's volley drops onto its rings. Lifetime is the longest the snowball can stay in the world, in seconds, so one whose burst never finished never lingers; keep it above the fall.",
+  "Type": "Simple",
+  "RunTime": 0.1,
+  "Next": {
+    "Type": "Projectile",
+    "Config": "Christmas_Sleigh_Strafe_Projectile",
+    "Lifetime": 6,
+    "RunTime": 2
+  }
+}

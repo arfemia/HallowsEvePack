@@ -163,3 +163,16 @@ Christmas_Recipe_Tomas_Loaf.description = Ensina a receita de <item is="Christma
 Christmas_Reindeer_Suit.name = Roupa de Rena
 Christmas_Reindeer_Suit.description = Um monte de roupas de rena, com chifres e nariz vermelho incluídos, do seu tamanho. Clique com o botão direito para vestir e parecer uma das renas do Papai Noel por <color is="#ffffff">30:00</color>. Digite /zigcostume off para tirar antes. Elsie, a Tecelã, vende na loja de Natal dela. Pergunte a ela como ganhar.
 
+
+# Christmas - the stolen sleigh: the bell that opens the Thieves' Camp, the Thief Chief's gear and the two keepsakes.
+Christmas_Sleigh_Bell.name = Sino do Trenó
+Christmas_Sleigh_Bell.description = Um sino do próprio trenó do Papai Noel. Toque-o com o <b>Papai Noel</b> no Templo Esquecido e ele manda você e seu grupo até o <b>Acampamento dos Ladrões</b> enquanto o Natal durar.\n\nO Papai Noel dá um a você quando pede que traga o trenó dele de volta. Bram vende mais na loja de Natal dele depois que você ajuda o Papai Noel na Véspera de Natal.
+Christmas_Sleigh_Driver_Gloves.name = Luvas do Condutor do Trenó
+Christmas_Sleigh_Driver_Gloves.description = Luvas quentes para segurar as rédeas numa noite fria. Você sofre <color is="#ffffff">10%</color> a menos de dano de gelo e um pouco menos de golpes e flechas enquanto usa, e elas dão um pouco de vida. O Chefe dos Ladrões às vezes deixa um par para trás na primeira vez que você o derrota a cada dia.
+Christmas_Sleigh_Driver_Boots.name = Botas do Condutor do Trenó
+Christmas_Sleigh_Driver_Boots.description = Botas quentes para uma longa noite no trenó. Você sofre <color is="#ffffff">10%</color> a menos de dano de gelo e um pouco menos de golpes e flechas enquanto usa, e elas dão um pouco de vida. O Chefe dos Ladrões às vezes deixa um par para trás na primeira vez que você o derrota a cada dia.
+Christmas_Toy_Sleigh.name = Trenó de Brinquedo
+Christmas_Toy_Sleigh.description = Uma cópia pequena do trenó do Papai Noel com os presentes na parte de trás. Coloque onde quiser. O Papai Noel vende um na loja de Natal dele quando você é Favorito do Papai Noel, e de vez em quando o Chefe dos Ladrões deixa um para trás.
+Christmas_Iron_Reindeer_Figure.name = Estatueta de Rena de Ferro
+Christmas_Iron_Reindeer_Figure.description = Uma Rena de Ferro minúscula num suporte, até com os olhos vermelhos. Coloque onde quiser. De vez em quando o Chefe dos Ladrões deixa uma para trás na primeira vez que você o derrota a cada dia.
+

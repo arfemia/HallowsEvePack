@@ -1,0 +1,54 @@
+{
+  "$Comment": [
+    "The binding row for the fight for Santa's stolen sleigh in the Thieves' Camp (EncounterManager/",
+    "Christmas/Christmas_Sleigh_Encounter.json): what the server owes for it, which the script never",
+    "describes. It names the fight (NameKey, the Thief Chief's nameplate in npcs.lang, on the bar's Records",
+    "tab, the Claims it pays and every line that names it), binds the boss the library credits through the",
+    "script's Boss slot, the same creature in all three of its forms, and keeps the fight's records under",
+    "the bucket christmas_sleigh, a boss on Records' Bosses tab in the Seasonal group, split by how many",
+    "fought him (ByPartySize). The achievement Sleigh Saver counts this fight by its id",
+    "(ENCOUNTER_DEFEATED).",
+    "",
+    "Participation decides each player's share of the daily Claim. A player's score is every point of",
+    "damage they deal the boss (DamageDealt, the server rule's 1.0), every point they deal the Present",
+    "Thieves who join him (DamageToAdds), every point they take while in the fight (DamageTaken) and every",
+    "second they spend in it (Presence), each times its weight; their share is that score against the top",
+    "player's. The thieves weigh the most, so a player who keeps them off the rest of the party reads close",
+    "to the top. Raise DamageToAdds to pay that work more, raise Presence to flatten the shares, lower it",
+    "to reward damage more.",
+    "",
+    "Feedback names its own notices under FeedbackMoments/SeasonsOfOrbis: a banner as the sleigh rises, a",
+    "toast with each player's share when the chief falls, and a toast after a wipe. The script tells the",
+    "members of each of its phases itself (Christmas_Sleigh_Gun, Christmas_Sleigh_Crashed), so",
+    "PhaseChanged is left to the library and never shows.",
+    "",
+    "Scale holds only Companion, with Health and Damage on: where MMO Mob Scaling runs, it may scale the",
+    "boss's health and his own hits, read once as the fight begins; without Mob Scaling the switches do",
+    "nothing. Write no other Scale leaf: the fight scales his health with the party itself, one step per",
+    "player. No Loot either: the script pays the two Claims. Switch the row off with Enabled false, or",
+    "from mods/ziggfreedcommon/encounters.json under the key christmas_sleigh_encounter."
+  ],
+  "EncounterAsset": "Christmas_Sleigh_Encounter",
+  "NameKey": "npcs.Christmas_Thief_Chief.name",
+  "Subject": {
+    "TargetSlot": "Boss"
+  },
+  "Scale": {
+    "Companion": { "Health": true, "Damage": true }
+  },
+  "Participation": {
+    "DamageTaken": 0.5,
+    "Presence": 2.0,
+    "DamageToAdds": 2.5
+  },
+  "Leaderboard": {
+    "Bucket": "christmas_sleigh",
+    "ByPartySize": true,
+    "Group": "Seasonal"
+  },
+  "Feedback": {
+    "Engaged": "Christmas_Sleigh_Engaged",
+    "Defeated": "Christmas_Sleigh_Defeated",
+    "Wiped": "Christmas_Sleigh_Wiped"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$Comment": "The Thief Chief on foot, after he tumbles out of Santa's crashed sleigh: the game's Trork Chieftain (Parent brings his size, hitbox, sounds and every animation) dressed for Christmas. DefaultAttachments replaces the parent's list whole: the Chieftain's own pieces, his chest in a Santa-coat red (NPC/Christmas/Thief_Chief/Chest_Red_Texture.png, which tools/derive_art.py recolours from the game's chest texture, iron trim kept), and the Santa hat the game's Christmas Trork wears, tinted red by GradientSet and GradientId. The Chieftain's mohawk is left off, since it would poke through the hat. He wears the same pieces seated in the sleigh (NPC/Christmas/Thief_Chief/Thief_Chief_Rider*.blockymodel, on Christmas_Sleigh).",
+  "Parent": "Trork_Chieftain",
+  "DefaultAttachments": [
+    {
+      "Model": "NPC/Intelligent/Trork/Models/Attachments/Eyes/Eyes.blockymodel",
+      "Texture": "NPC/Intelligent/Trork/Models/Attachments/Eyes/Eyes_Textures/Orange.png"
+    },
+    {
+      "Model": "NPC/Intelligent/Trork/Models/Attachments/Eyebrows/Eyebrows.blockymodel",
+      "Texture": "NPC/Intelligent/Trork/Models/Attachments/Eyebrows/Eyebrows_Textures/Brown.png"
+    },
+    {
+      "Model": "NPC/Intelligent/Trork/Models/Attachments/Chieftain/Tusks.blockymodel",
+      "Texture": "NPC/Intelligent/Trork/Models/Attachments/Chieftain/Tusks_Texture.png"
+    },
+    {
+      "Model": "NPC/Intelligent/Trork/Models/Attachments/Beards/TripleBraided.blockymodel",
+      "Texture": "NPC/Intelligent/Trork/Models/Attachments/Beards/TripleBraided_Textures/Brown.png"
+    },
+    {
+      "Model": "NPC/Intelligent/Trork/Models/Attachments/Chieftain/Chest.blockymodel",
+      "Texture": "NPC/Christmas/Thief_Chief/Chest_Red_Texture.png"
+    },
+    {
+      "Model": "NPC/Intelligent/Trork/Models/Attachments/Warrior/Feet.blockymodel",
+      "Texture": "NPC/Intelligent/Trork/Models/Attachments/Warrior/Feet_Texture.png"
+    },
+    {
+      "Model": "NPC/Intelligent/Trork/Models/Attachments/Warrior/Hands.blockymodel",
+      "Texture": "NPC/Intelligent/Trork/Models/Attachments/Warrior/Hands_Texture.png"
+    },
+    {
+      "Model": "Cosmetics/Head/SantaHat.blockymodel",
+      "Texture": "Cosmetics/Head/SantaHat_Texture/SantaHat_Greyscale_Texture.png",
+      "GradientSet": "Colored_Cotton",
+      "GradientId": "Red"
+    }
+  ]
+}

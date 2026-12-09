@@ -160,3 +160,16 @@ Christmas_Recipe_Tomas_Loaf.name = Ricetta: Pane di Natale di Tomas
 Christmas_Recipe_Tomas_Loaf.description = Insegna la ricetta di <item is="Christmas_Tomas_Loaf"/>. Cuocilo a un Fornello dello Chef con impasto e linfa d'albero, <color is="#ffffff">2</color> alla volta.\n\nRipristina subito il <color is="#ffffff">5%</color> di salute e concede:\n\n• <color is="#ffffff">Piedi Veloci</color>\n• <color is="#ffffff">Caldo Dentro</color>\n\nDurata: <color is="#ffffff">10:00</color>
 Christmas_Reindeer_Suit.name = Costume da Renna
 Christmas_Reindeer_Suit.description = Un fagotto di vestiti da renna, con corna e naso rosso inclusi, della tua taglia. Clicca con il tasto destro per indossarlo e sembrare una delle renne di Babbo Natale per <color is="#ffffff">30:00</color>. Scrivi /zigcostume off per toglierlo prima. Elsie la Tessitrice lo vende nel suo negozio di Natale. Chiedile come ottenerlo.
+
+# Christmas - the stolen sleigh: the bell that opens the Thieves' Camp, the Thief Chief's gear and the two keepsakes.
+Christmas_Sleigh_Bell.name = Campanello della Slitta
+Christmas_Sleigh_Bell.description = Un campanello staccato dalla slitta di Babbo Natale in persona. Suonalo vicino a <b>Babbo Natale</b> nel Tempio Dimenticato e lui manda te e il tuo gruppo all'<b>Accampamento dei Ladri</b> finché dura il Natale.\n\nBabbo Natale te ne dà uno quando ti chiede di riprendere la sua slitta. Bram ne vende altri nel suo negozio di Natale dopo che hai aiutato Babbo Natale alla Vigilia di Natale.
+Christmas_Sleigh_Driver_Gloves.name = Guanti del Cocchiere
+Christmas_Sleigh_Driver_Gloves.description = Caldi guanti per tenere le redini in una notte fredda. Mentre li indossi subisci il <color is="#ffffff">10%</color> in meno di danno da Ghiaccio e un po' meno da colpi e frecce, e danno un po' di salute in più. Il Capo dei Ladri ogni tanto ne lascia un paio la prima volta che lo batti ogni giorno.
+Christmas_Sleigh_Driver_Boots.name = Stivali del Cocchiere
+Christmas_Sleigh_Driver_Boots.description = Caldi stivali per una lunga notte sulla slitta. Mentre li indossi subisci il <color is="#ffffff">10%</color> in meno di danno da Ghiaccio e un po' meno da colpi e frecce, e danno un po' di salute in più. Il Capo dei Ladri ogni tanto ne lascia un paio la prima volta che lo batti ogni giorno.
+Christmas_Toy_Sleigh.name = Slitta Giocattolo
+Christmas_Toy_Sleigh.description = Una piccola copia della slitta di Babbo Natale con i regali sul retro. Piazzala dove vuoi. Babbo Natale ne vende una nel suo negozio di Natale quando sei il Preferito di Babbo Natale, e una volta ogni tanto il Capo dei Ladri ne lascia una.
+Christmas_Iron_Reindeer_Figure.name = Statuetta di Renna di Ferro
+Christmas_Iron_Reindeer_Figure.description = Una minuscola Renna di Ferro su un piedistallo, occhi rossi compresi. Piazzala dove vuoi. Ogni tanto il Capo dei Ladri ne lascia una la prima volta che lo batti ogni giorno.
+

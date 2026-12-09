@@ -1,0 +1,23 @@
+{
+  "$Comment": "The stolen sleigh's frost plating in its gun form: while it is on, weapons and arrows hurt the sleigh far less (Amount is the share of Physical and Projectile damage it shrugs off, 0.6 being 60%), and a frosty tint over the sleigh shows it. The fight's script puts it on at the gun phase (Macro_Christmas_Sleigh_Phase, Effect), the sleigh's gun sweep takes it off for the four seconds the present stands open and puts it back after (Christmas_Sleigh_Sweep_Left and _Right), and Root_Christmas_Sleigh_Plating_Clear takes it off for good when the sleigh crashes and when the fight resets. Infinite, so only those take it off; Ignore keeps a second application from restarting it. It carries no Name, so it shows on no buff bar.",
+  "Infinite": true,
+  "OverlapBehavior": "Ignore",
+  "Debuff": false,
+  "DamageResistance": {
+    "Physical": [
+      {
+        "Amount": 0.6,
+        "CalculationType": "Percent"
+      }
+    ],
+    "Projectile": [
+      {
+        "Amount": 0.6,
+        "CalculationType": "Percent"
+      }
+    ]
+  },
+  "ApplicationEffects": {
+    "EntityBottomTint": "#80ecff"
+  }
+}

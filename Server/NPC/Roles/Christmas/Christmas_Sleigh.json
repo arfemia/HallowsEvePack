@@ -1,0 +1,53 @@
+{
+  "$Comment": "Santa's stolen sleigh in the air with the Thief Chief at the reins, the form the Thieves' Camp fight opens with: only that fight's script raises it (EncounterManager/Christmas/Christmas_Sleigh_Encounter.json), from Christmas_Sleigh_Marker once the Iron Reindeer guarding the camp are down, and it never spawns in the world. A Variant of Template_Flying_Aggressive (the game's flying hunters), shaped like the Headless Horseman's ride. Its look is the model Christmas_Sleigh (the sleigh with the chief seated in it). Christmas_Sleigh_Chase (CombatAdditionalBehaviorComponent, under Components/) dives it at its target and keeps it low for a few seconds, 1 to 3 blocks up (MotionDesiredAltitudeCombat) so swords can reach it, then sends it wide around the camp, laps it, swoops through a ringed spot and makes strafing runs that drop a ringed row of shots; tune the timings and the flight points in that file. MotionFlyMaxHeightAboveGround must clear the highest of those points or it cannot reach them. It shoots nothing straight at a player: RangedAttack is empty, which switches off the template's whole ranged attack, and RangedAttackDistance is still read by the template's chase. Hits never interrupt it (HitInterruptEnabled false), so FlinchAnimation names one of the sleigh's own animations only so the model holds the name. Every 4 to 6 seconds (TargetSwitchTimer) it turns on the nearest player unless its target is within TargetRange. The fight's script swaps it to its gun form (Christmas_Sleigh_Gun) at 70% and to the chief on foot (Christmas_Thief_Chief) at 35%, and its health carries across, so MaxHealth here must equal both of theirs. Never shoved (KnockbackScale 0), DropList Empty since the reward is the Claims the fight pays. The gun form is a Variant of this role, as the game's Skeleton_Soldier_Wander is of Skeleton_Soldier: Parameters declares what it changes, each passed on in Modify with Compute, so it flies and fights as this one does and a change here reaches it too. Any key the template does not declare makes the game refuse the whole role.",
+  "Type": "Variant",
+  "Reference": "Template_Flying_Aggressive",
+  "Parameters": {
+    "Appearance": {
+      "Value": "Christmas_Sleigh",
+      "Description": "The model it flies as: Santa's sleigh with the Thief Chief in the seat."
+    },
+    "MaxHealth": {
+      "Value": 1400,
+      "Description": "Max health for one player, which carries across each swap of form, so it equals the gun form's and the chief's."
+    },
+    "NameTranslationKey": {
+      "Value": "npcs.Christmas_Thief_Chief.name",
+      "Description": "The lang key of its nameplate: the chief is the one fighting."
+    },
+    "CombatAdditionalBehaviorComponent": {
+      "Value": "Christmas_Sleigh_Chase",
+      "TypeHint": "String",
+      "Description": "How it flies in a fight: the dives, swings, laps, swoops and strafing runs."
+    }
+  },
+  "Modify": {
+    "Appearance": { "Compute": "Appearance" },
+    "MaxHealth": { "Compute": "MaxHealth" },
+    "NameTranslationKey": { "Compute": "NameTranslationKey" },
+    "CombatAdditionalBehaviorComponent": { "Compute": "CombatAdditionalBehaviorComponent" },
+    "DeathParticles": "Effect_Death_Medium",
+    "HitInterruptEnabled": false,
+    "FlinchAnimation": "Spin_Up",
+    "DropList": "Empty",
+    "IsMemory": false,
+    "MotionFlyMinHeightAboveGround": 1,
+    "MotionFlyMaxHeightAboveGround": 13,
+    "MotionFlyMaxHorizontalSpeed": 9,
+    "MotionDesiredAltitudeCombat": [1, 3],
+    "MotionDesiredAltitudeSearch": [4, 7],
+    "ViewRange": 45,
+    "ViewSector": 360,
+    "HearingRange": 16,
+    "AlertedRange": 45,
+    "CombatBehaviorDistance": 30,
+    "CombatRelativeSpeedChase": 1,
+    "RangedAttack": "",
+    "RangedAttackDistance": 18,
+    "CombatSeekSlowdownDistance": 5,
+    "CombatSeekStopDistance": 3,
+    "TargetSwitchTimer": [4, 6],
+    "TargetRange": 8,
+    "KnockbackScale": 0
+  }
+}

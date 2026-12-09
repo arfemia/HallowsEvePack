@@ -1,0 +1,61 @@
+# Christmas - the stolen sleigh: Santa's quest The Stolen Sleigh and his lines for it, the Thieves' Camp
+# and its lines, the Thief Chief's fight's notices, his Boss Kill Claim, the Sleigh Bell and Toy Sleigh
+# offers, Santa's way-in line, the Sleigh Saver achievement and title, and the sleigh's part of the
+# Christmas Almanac. Keys are written bare: the library finds each one by its tail, whatever this file is
+# called. Numbers ride {0} and come from the content files, so a retune never touches a translation. The
+# names of the Thief Chief, his reindeer and Santa's parked sleigh are in npcs.lang, and the bell's, the
+# gear's and the two keepsakes' in items.lang.
+
+# ---- Santa's quest ----
+quest.christmas_stolen_sleigh.title = Украденные сани
+quest.christmas_stolen_sleigh.flavor = Главарь похитителей улетел на моих санях, а подарки ещё лежали сзади. Позвони у меня в Санный колокольчик, и я отправлю тебя за ним в Лагерь похитителей. Верни мои сани, потом приходи и расскажи.
+objective.christmas.save_the_sleigh = Спаси сани Санта-Клауса от Главаря похитителей
+dialogue.christmas_santa.sleigh_offer.text = Боюсь, дурные вести. Сам <b>Главарь похитителей</b> подкрался, пока я грузил подарки, и улетел на моих <b>санях</b>, а подарки ещё лежали сзади.\nОн прячется в <b>Лагере похитителей</b>. Возьми этот <b>Санный колокольчик</b>. Позвони в него здесь, и я отправлю тебя за ним. Возьми друзей.
+dialogue.christmas_santa.sleigh_offer.opt.accept = Я верну их.
+dialogue.christmas_santa.sleigh_brief.text = Выбери <b>Отведи меня в Лагерь похитителей</b> и позвони в свой <b>Санный колокольчик</b>. Возьми друзей, если можешь.\nЛагерь сторожат его <b>Железные олени</b>, а когда они падут, он налетит на тебя в моих санях. Потерял колокольчик? <b>Брэм</b> продаёт их на <b>лугу</b>.
+dialogue.christmas_santa.sleigh_ready.text = Вот мои сани, и ни одного подарка не пропало. Хо-хо-хо.\nРождество спасено, и это твоя заслуга. Держи, это тебе.
+dialogue.christmas_santa.sleigh_ready.opt.turnin = Вот твои сани, Санта-Клаус.
+
+# ---- Santa's way in ----
+dialogue.christmas_sleigh_line.opt.enter = Отведи меня в Лагерь похитителей. (нужен Санный колокольчик из лавки Брэма)
+
+# ---- The Thieves' Camp ----
+dungeon.christmas_thieves_camp.name = Лагерь похитителей
+dungeon.christmas_thieves_camp.description = Лагерь Главаря похитителей посреди снегов, куда он увёз сани Санта-Клауса, а подарки ещё лежали сзади. Приведи друзей и оденься потеплее.
+dungeon.christmas_thieves_camp.goal = Одолей его Железных оленей, и Главарь похитителей налетит на санях Санта-Клауса. Сходи с кругов под ногами, пока не упали его выстрелы, а когда подарок сзади откроется, прячься под санями или за грудой подарков.
+dungeon.christmas_thieves_camp.cost_hint = Брэм продаёт Санные колокольчики в своей лавке, когда вы поможете Санта-Клаусу в Сочельник.
+dungeon.christmas_thieves_camp.confirm = Позвонить в колокольчик
+dungeon.christmas_thieves_camp.chest = Твоя награда ждёт в сундуке там, где он упал.
+
+# ---- The Thief Chief's fight ----
+notify.christmas_sleigh_engaged = Главарь похитителей налетает на санях Санта-Клауса!
+notify.christmas_sleigh_engaged.sub = Одолей его, и Санта-Клаус получит сани обратно.
+notify.christmas_sleigh_gun = Подарок на санях - это пушка! Когда он откроется, прячься под санями или за грудой подарков.
+notify.christmas_sleigh_crashed = Сани падают! Добей Главаря похитителей пешим.
+notify.christmas_sleigh_defeated = Главарь похитителей скрывается в снегу. Сани Санта-Клауса спасены!
+notify.christmas_sleigh_defeated.sub = Твоя доля: {0}%, за {1, number} сек.
+notify.christmas_sleigh_wiped = Главарь похитителей пока оставляет сани себе.
+notify.christmas_sleigh_wiped.sub = Сходи с кругов, пока не упали его выстрелы, а когда подарок откроется, прячься под санями или за грудой подарков.
+claim.christmas_sleigh_chase = Главарь похитителей: награда за босса
+
+# ---- Bram's bells and Santa's toy ----
+shop.christmas_offer_sleigh_bell.title = Санный колокольчик
+shop.christmas_offer_sleigh_bell.desc = Запасной колокольчик с саней Санта-Клауса. Позвони в него у Санта-Клауса, и он отправит тебя и твоих друзей в Лагерь похитителей.
+shop.christmas_offer_toy_sleigh.title = Игрушечные сани
+shop.christmas_offer_toy_sleigh.desc = Маленькая копия саней Санта-Клауса с подарками сзади. Поставь где захочешь.
+
+# ---- Achievement and title ----
+achievement.christmas_sleigh_saver.title = Спаситель саней {0}
+achievement.christmas_sleigh_saver.desc = Победите Главаря похитителей в Лагере похитителей и спасите сани Санта-Клауса.
+title.christmas_sleigh_saver.name = Спаситель саней
+title.christmas_sleigh_saver.flavor = Вернул сани Санта-Клауса у Главаря похитителей.
+title.christmas_sleigh_saver.display = {0}, Спаситель саней
+
+# ---- The stolen sleigh in the Almanac ----
+almanac.christmas.sleighs_saved = Спасено саней
+almanac.christmas.sleigh.title = Украденные сани
+almanac.christmas.sleigh.line = Главарь похитителей угнал сани Санта-Клауса после Сочельника. Санта-Клаус даёт тебе Санный колокольчик и отправляет тебя с друзьями в Лагерь похитителей, чтобы вернуть их.
+almanac.christmas.source.sleigh_bell = Санта-Клаус даёт его, когда просит вернуть сани, а Брэм продаёт их, когда вы поможете Санта-Клаусу в Сочельник. Позвони в него у Санта-Клауса, чтобы попасть в Лагерь похитителей.
+almanac.christmas.source.sleigh_gear = Главарь похитителей иногда оставляет пару, когда ты побеждаешь его в первый раз за день.
+almanac.christmas.source.toy_sleigh = Продаётся в лавке Санта-Клауса, когда ты станешь Любимчиком Санта-Клауса, а раз в долгое время их оставляет Главарь похитителей.
+almanac.christmas.source.reindeer_figure = Иногда Главарь похитителей оставляет её, когда ты побеждаешь его в первый раз за день.

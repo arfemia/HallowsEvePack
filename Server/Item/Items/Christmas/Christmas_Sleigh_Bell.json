@@ -1,0 +1,17 @@
+{
+  "$Comment": "The Sleigh Bell, the price of the Thieves' Camp: Santa takes one to open the camp for a party (EntryCost in ZiggfreedCommon/Dungeons/Christmas_Thieves_Camp.json, so change the count there). Santa gives the first one with his Stolen Sleigh quest, and Bram the Shepherd sells more at his Christmas stall once a player has taken that quest (ShopEntries/SeasonsOfOrbis/Christmas_Offer_Sleigh_Bell.json). A plain item that only sits in the bag: no BlockType, so it can never be placed, and no recipe. It wears the game's own gold Christmas bauble (its model, gold texture and icon), so it needs no art of its own. Its words are in items.lang. MaxStack is how many fit in one slot; DropOnDeath false keeps it in the bag when its owner falls.",
+  "TranslationProperties": {
+    "Name": "items.Christmas_Sleigh_Bell.name",
+    "Description": "items.Christmas_Sleigh_Bell.description"
+  },
+  "Icon": "Icons/ItemsGenerated/WinterHoliday_Ornament_Bauble.png",
+  "Quality": "Uncommon",
+  "Categories": ["Items.Ingredients"],
+  "Model": "Items/Hypixel/Event_Decoration/Winter Holiday_Props/WinterHoliday_Ornamet_Bauble.blockymodel",
+  "Texture": "Items/Hypixel/Event_Decoration/Winter Holiday_Props/WinterHoliday_Ornamet_Bauble1_Texture.png",
+  "PlayerAnimationsId": "Item",
+  "Tags": {"Type": ["Ingredient"], "Family": ["Christmas"]},
+  "Scale": 1,
+  "MaxStack": 25,
+  "DropOnDeath": false
+}

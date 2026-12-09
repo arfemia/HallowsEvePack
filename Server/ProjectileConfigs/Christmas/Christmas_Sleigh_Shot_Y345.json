@@ -1,0 +1,6 @@
+{
+  "$Comment": "One of the 24 shots of the stolen sleigh's gun sweep: Christmas_Sleigh_Shot aimed 345 degrees round, from the other barrel. Christmas_Sleigh_Shot_Y000 says how the 24 work.",
+  "Parent": "Christmas_Sleigh_Shot",
+  "SpawnRotationOffset": {"Pitch": -20, "Yaw": 345, "Roll": 0},
+  "SpawnOffset": {"X": -0.6, "Y": 0, "Z": -1.5}
+}

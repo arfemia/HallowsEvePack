@@ -1,0 +1,7 @@
+{
+  "$Comment": "The Iron Reindeer, the guards of the Thieves' Camp: the artist's iron-plated reindeer (Common/NPC/Christmas/Iron_Reindeer/, his model and texture, copied in as they came) on the game's Christmas reindeer. His model is the game's deer rig with his own antlers grown on it, so Parent Reindeer_Christmas brings the deer's size, hitbox, sounds and every animation, and they drive him by node name. DefaultAttachments is empty so the parent's flower antlers and red nose never go on over his own iron antlers.",
+  "Parent": "Reindeer_Christmas",
+  "Model": "NPC/Christmas/Iron_Reindeer/Deer_Model.blockymodel",
+  "Texture": "NPC/Christmas/Iron_Reindeer/Deer_Texture.png",
+  "DefaultAttachments": []
+}

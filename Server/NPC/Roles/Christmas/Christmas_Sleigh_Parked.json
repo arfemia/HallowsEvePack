@@ -1,0 +1,33 @@
+{
+  "$Comment": "Santa's sleigh parked after the crash: a prop the Thieves' Camp fight's script sets down near the camp's centre when the sleigh's gun form gives way to the Thief Chief on foot at 35% (Macro_Christmas_Sleigh_Phase, its PropRole), so the sleigh the players fought stands there for the rest of the fight. It is the game's own pattern for a boss's prop, the Gobliterator's wrecked lower half (Goblin_Gobliterator_Bottom_Phase3): a Generic role, not a Variant of a template, that cannot be hurt or shoved, stands on the ground (a Walk controller, so it falls onto the snow) and does nothing at all. Its look is the model Christmas_Sleigh_Parked (the full sleigh, lights and all, with no rider) and its nameplate reads Santa's Sleigh. It is in Christmas_Sleigh_Prop_Group, which the fight clears when it resets, and leaves no memory entry.",
+  "Type": "Generic",
+  "Appearance": "Christmas_Sleigh_Parked",
+  "KnockbackScale": 0,
+  "Invulnerable": true,
+  "MotionControllerList": [
+    {
+      "Type": "Walk",
+      "MaxWalkSpeed": 3,
+      "Gravity": 10,
+      "MaxFallSpeed": 8,
+      "Acceleration": 10
+    }
+  ],
+  "MaxHealth": 100,
+  "Instructions": [
+    {
+      "Instructions": [
+        {
+          "Sensor": {
+            "Type": "Any"
+          },
+          "BodyMotion": {
+            "Type": "Nothing"
+          }
+        }
+      ]
+    }
+  ],
+  "IsMemory": false,
+  "NameTranslationKey": "npcs.Christmas_Sleigh_Parked.name"
+}
