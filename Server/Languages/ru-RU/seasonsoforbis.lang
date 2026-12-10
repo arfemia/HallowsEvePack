@@ -12,6 +12,7 @@ reputation.seasons_of_orbis_festival.rank.festival_tier_3 = Превознесе
 
 # ---- The festival token ----
 currency.seasons_of_orbis_festival_token.name = Праздничный жетон
+currency.seasons_of_orbis_festival_token.amount = {0, number} {0, plural, one {праздничный жетон} few {праздничных жетона} many {праздничных жетонов} other {праздничного жетона}}
 
 # ---- The festival shelf ----
 shop.seasons_of_orbis_festival_stall.title = Праздничная лавка

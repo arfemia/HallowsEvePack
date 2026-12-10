@@ -12,6 +12,7 @@ reputation.seasons_of_orbis_festival.rank.festival_tier_3 = Osannato IV
 
 # ---- The festival token ----
 currency.seasons_of_orbis_festival_token.name = Gettone delle Feste
+currency.seasons_of_orbis_festival_token.amount = {0, number} {0, plural, one {Gettone delle Feste} other {Gettoni delle Feste}}
 
 # ---- The festival shelf ----
 shop.seasons_of_orbis_festival_stall.title = Negozio delle Feste
