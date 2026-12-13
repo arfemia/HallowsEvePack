@@ -4,7 +4,7 @@ Yearly events for your Hytale server. Hallow's Eve runs from October 1 to Novemb
 
 Each season brings a host to the Forgotten Temple with quests, a daily board, a shop and achievements: Old Jack for Hallow's Eve, Martha the Cook for Harvest Feast, Santa for Christmas. The pack needs Ziggfreed's CommonLib 3.0.0 or newer and RPG Stations 1.2.0 or newer, on a Hytale Update 8 (0.8.x) server. It won't load on Update 7. MMO Skill Tree and Alec's Tamework are optional. Everything plays in nine languages.
 
-On MMO Skill Tree 1.8.0 and CommonLib 2.5.4, take Seasons of Orbis 1.3.1: Christmas and the other seasons, without the stolen sleigh and the Restless Graveyard.
+A server on MMO Skill Tree 1.8.0 and CommonLib 2.5.4 stays on Seasons of Orbis 1.2.5, which has Hallow's Eve and Harvest Feast but no Christmas, since Christmas needs CommonLib 3.0.0, the version that goes with MMO Skill Tree 2.0.0.
 
 [![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/5NFdZsUxHZ) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/ziggfreed) [![Documentation](https://img.shields.io/badge/Docs-Read%20More-0ea5e9?style=for-the-badge)](https://mmo-skill-tree-docs.ziggfreed.com)
 
