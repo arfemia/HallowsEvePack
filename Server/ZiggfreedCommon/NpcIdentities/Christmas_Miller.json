@@ -1,0 +1,5 @@
+{
+  "$Comment": "Tomas the Miller's winter role is still Tomas: every NPC of the Christmas_Miller role answers as Harvest_Feast_Miller, the id his Christmas quests, his job board's Hosts and his conversation's talk credit all name. His placement already says so; this file covers a copy no placement stood up, such as one an owner spawns with /npc spawn Christmas_Miller.",
+  "Role": "Christmas_Miller",
+  "NpcId": "Harvest_Feast_Miller"
+}
