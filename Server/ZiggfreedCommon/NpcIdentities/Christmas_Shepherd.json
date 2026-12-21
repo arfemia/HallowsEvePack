@@ -1,0 +1,5 @@
+{
+  "$Comment": "Bram the Shepherd's winter role is still Bram: every NPC of the Christmas_Shepherd role answers as Harvest_Feast_Shepherd, the id his Christmas quests, his job board's Hosts and his conversation's talk credit all name. His placement already says so; this file covers a copy no placement stood up, such as one an owner spawns with /npc spawn Christmas_Shepherd.",
+  "Role": "Christmas_Shepherd",
+  "NpcId": "Harvest_Feast_Shepherd"
+}
