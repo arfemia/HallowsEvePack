@@ -1,0 +1,6 @@
+{
+  "$Comment": "The stolen sleigh's right wing gun firing almost straight down on a strafing run (Christmas_Sleigh_Strafe_Fire): Christmas_Sleigh_Shot from that gun's mouth, pitched 80 degrees down. From 10 blocks up it lands about 2.7 blocks ahead of the sleigh's middle a third of a second later, which is why the run fires each ring that much early (Christmas_Sleigh_Strafe_Ring, FireLead). SpawnOffset is the gun's mouth measured on the model: 0.875 out to the side, 0.56 over the sleigh's floor (2.038 under its eye height) and 0.875 ahead of its middle.",
+  "Parent": "Christmas_Sleigh_Shot",
+  "SpawnRotationOffset": {"Pitch": -80, "Yaw": 0, "Roll": 0},
+  "SpawnOffset": {"X": 0.875, "Y": -2.038, "Z": -0.875}
+}

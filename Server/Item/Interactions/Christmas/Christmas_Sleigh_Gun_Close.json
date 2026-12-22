@@ -1,0 +1,12 @@
+{
+  "$Comment": "The end of the stolen sleigh's gun sweep, turning either way: the present shuts (1 second, the length of the Close_Present animation) and the frost plating goes back on (Christmas_Sleigh_Plating_On). Christmas_Sleigh_Gun_Open is its other half.",
+  "Type": "Serial",
+  "Interactions": [
+    {
+      "Type": "Simple",
+      "RunTime": 1.0,
+      "Effects": {"ItemPlayerAnimationsId": "Christmas_Sleigh", "ItemAnimationId": "Close_Present"}
+    },
+    "Christmas_Sleigh_Plating_On"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "$Comment": [
+    "The row of the stolen sleigh's strafing run for one way of flying it. The flight (Christmas_Sleigh_Chase) references this file once for each quarter of the camp the sleigh can be over as a run begins, and only the one whose NearNorthEast and NearNorthWest match the flags the flight has just set does anything; BackX and BackZ point from the target's spot back to where the run starts, one block long.",
+    "Once a run (until Christmas_Sleigh_Line_Set) it stores the five points the flight and the rings read, all measured from Christmas_Sleigh_Line_Mid, 10 blocks above where the target stood: Line_Rise, RiseBack blocks back along the row, which the sleigh climbs toward until it is clear of the heaps of presents; Line_Start, StartBack blocks back, where it turns; Line_Gate, GateBack blocks back, where it is lined up and the run goes live; Line_Axis, 200 blocks on past the target's spot, which the rings measure by; and Line_End, 3 blocks past the last ring, where the flight aims so that it is still at full speed over that ring.",
+    "Then the row itself, the first ring flown over first: each Distance is that ring's blocks back from the target's spot, and the last one, below 0, lies past it, for a player who runs straight on. A ring added here needs its own two flags; keep the first at least 7 blocks short of GateBack, so its ring is lit a full second, and the rings at least 3 blocks apart, or the burst into one is still running when the next is due. Move the last and Line_End moves with it by hand. tools/test_sleigh_guns.py checks all of it."
+  ],
+  "Type": "Component",
+  "Class": "Instruction",
+  "Interface": "Hytale.Instruction.Combat",
+  "Parameters": {
+    "NearNorthEast": {
+      "Value": true,
+      "Description": "Whether this way is flown when the sleigh is over the north-east side of the camp."
+    },
+    "NearNorthWest": {
+      "Value": true,
+      "Description": "Whether this way is flown when the sleigh is over the north-west side of the camp. With both on, the north quarter; with neither, the south."
+    },
+    "BackX": {
+      "Value": 0,
+      "Description": "Which way the row runs back from the target's spot, east (1) or west (-1)."
+    },
+    "BackZ": {
+      "Value": 1,
+      "Description": "The same, south (1) or north (-1)."
+    },
+    "RiseBack": {
+      "Value": 6,
+      "Description": "Blocks back from the target's spot to the point it climbs toward first. Nearer is steeper; keep it over the 5 blocks the sleigh may be from its target, or it climbs away from the camp's middle."
+    },
+    "StartBack": {
+      "Value": 23,
+      "Description": "Blocks back from the target's spot to where the run starts. Farther carries it nearer the cliffs."
+    },
+    "GateBack": {
+      "Value": 20,
+      "Description": "Blocks back from the target's spot to where it must be lined up before the rings light; keep it 3 less than StartBack."
+    }
+  },
+  "Content": {
+    "Continue": true,
+    "Sensor": {
+      "Type": "And",
+      "Sensors": [
+        { "Type": "Flag", "Name": "Christmas_Sleigh_Line_NE", "Set": { "Compute": "NearNorthEast" } },
+        { "Type": "Flag", "Name": "Christmas_Sleigh_Line_NW", "Set": { "Compute": "NearNorthWest" } }
+      ]
+    },
+    "Instructions": [
+      {
+        "Continue": true,
+        "Sensor": { "Type": "Flag", "Name": "Christmas_Sleigh_Line_Set", "Set": false },
+        "Instructions": [
+          {
+            "Continue": true,
+            "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Line_Mid", "Range": 200 }, "Offset": { "Compute": "[ BackX * RiseBack, 0, BackZ * RiseBack ]" } },
+            "Actions": [ { "Type": "StorePosition", "Slot": "Christmas_Sleigh_Line_Rise" } ]
+          },
+          {
+            "Continue": true,
+            "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Line_Mid", "Range": 200 }, "Offset": { "Compute": "[ BackX * StartBack, 0, BackZ * StartBack ]" } },
+            "Actions": [ { "Type": "StorePosition", "Slot": "Christmas_Sleigh_Line_Start" } ]
+          },
+          {
+            "Continue": true,
+            "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Line_Mid", "Range": 200 }, "Offset": { "Compute": "[ BackX * GateBack, 0, BackZ * GateBack ]" } },
+            "Actions": [ { "Type": "StorePosition", "Slot": "Christmas_Sleigh_Line_Gate" } ]
+          },
+          {
+            "Continue": true,
+            "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Line_Mid", "Range": 200 }, "Offset": { "Compute": "[ 0 - BackX * 200, 0, 0 - BackZ * 200 ]" } },
+            "Actions": [ { "Type": "StorePosition", "Slot": "Christmas_Sleigh_Line_Axis" } ]
+          },
+          {
+            "Continue": true,
+            "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Line_Mid", "Range": 200 }, "Offset": { "Compute": "[ 0 - BackX * 6, 0, 0 - BackZ * 6 ]" } },
+            "Actions": [ { "Type": "StorePosition", "Slot": "Christmas_Sleigh_Line_End" } ]
+          }
+        ]
+      },
+      {
+        "Reference": "Christmas_Sleigh_Strafe_Ring",
+        "Modify": { "Distance": 12, "LitFlag": "Christmas_Sleigh_Ring_1_Lit", "FiredFlag": "Christmas_Sleigh_Ring_1_Fired", "BackX": { "Compute": "BackX" }, "BackZ": { "Compute": "BackZ" } }
+      },
+      {
+        "Reference": "Christmas_Sleigh_Strafe_Ring",
+        "Modify": { "Distance": 9, "LitFlag": "Christmas_Sleigh_Ring_2_Lit", "FiredFlag": "Christmas_Sleigh_Ring_2_Fired", "BackX": { "Compute": "BackX" }, "BackZ": { "Compute": "BackZ" } }
+      },
+      {
+        "Reference": "Christmas_Sleigh_Strafe_Ring",
+        "Modify": { "Distance": 6, "LitFlag": "Christmas_Sleigh_Ring_3_Lit", "FiredFlag": "Christmas_Sleigh_Ring_3_Fired", "BackX": { "Compute": "BackX" }, "BackZ": { "Compute": "BackZ" } }
+      },
+      {
+        "Reference": "Christmas_Sleigh_Strafe_Ring",
+        "Modify": { "Distance": 3, "LitFlag": "Christmas_Sleigh_Ring_4_Lit", "FiredFlag": "Christmas_Sleigh_Ring_4_Fired", "BackX": { "Compute": "BackX" }, "BackZ": { "Compute": "BackZ" } }
+      },
+      {
+        "Reference": "Christmas_Sleigh_Strafe_Ring",
+        "Modify": { "Distance": 0, "LitFlag": "Christmas_Sleigh_Ring_5_Lit", "FiredFlag": "Christmas_Sleigh_Ring_5_Fired", "BackX": { "Compute": "BackX" }, "BackZ": { "Compute": "BackZ" } }
+      },
+      {
+        "Reference": "Christmas_Sleigh_Strafe_Ring",
+        "Modify": { "Distance": -3, "LitFlag": "Christmas_Sleigh_Ring_6_Lit", "FiredFlag": "Christmas_Sleigh_Ring_6_Fired", "BackX": { "Compute": "BackX" }, "BackZ": { "Compute": "BackZ" } }
+      }
+    ]
+  }
+}

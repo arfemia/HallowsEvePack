@@ -1,0 +1,21 @@
+{
+  "$Comment": "The start of the stolen sleigh's gun sweep, turning either way: the frost plating comes off (Christmas_Sleigh_Plating_Off), the present opens (1 second) and the barrels whine up to speed (1 second), and the sweep's first shot follows. Anything that should hold while the gun is out starts here and ends in Christmas_Sleigh_Gun_Close. The seconds match the Open_Present and Spin_Up animations.",
+  "Type": "Serial",
+  "Interactions": [
+    "Christmas_Sleigh_Plating_Off",
+    {
+      "Type": "Simple",
+      "RunTime": 1.0,
+      "Effects": {"ItemPlayerAnimationsId": "Christmas_Sleigh", "ItemAnimationId": "Open_Present"}
+    },
+    {
+      "Type": "Simple",
+      "RunTime": 1.0,
+      "Effects": {
+        "ItemPlayerAnimationsId": "Christmas_Sleigh",
+        "ItemAnimationId": "Spin_Up",
+        "WorldSoundEventId": "SFX_Gobliterator_Rocket_Barrage_Pre"
+      }
+    }
+  ]
+}

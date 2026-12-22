@@ -1,0 +1,5 @@
+{
+  "$Comment": "The burst the stolen sleigh fires as it dives, the attack its flight (Christmas_Sleigh_Chase, NoseFire) starts a moment after it lights a ring under its target. It runs Christmas_Sleigh_Nose_Fire. The Attack tag is what lets an NPC's Attack action use it at all (the game refuses an untagged one).",
+  "Interactions": ["Christmas_Sleigh_Nose_Fire"],
+  "Tags": {"Attack": ["Ranged"]}
+}

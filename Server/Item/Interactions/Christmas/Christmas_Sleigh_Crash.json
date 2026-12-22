@@ -1,0 +1,36 @@
+{
+  "$Comment": "What the stolen sleigh's crash does to the players beside it: each one within 5 blocks takes a hit, is thrown clear and has their view kicked (CameraEffect), so the Thief Chief climbs out with room round him and never on top of anyone. The falling sleigh (Christmas_Sleigh_Falling) runs it once as it strikes, and plays the explosion's look and sound itself. The one hit rule matches Player only, so his thieves are never thrown. Range is the radius in blocks, the same as the ring the falling sleigh lights under it; Knockback.Force is how far it throws.",
+  "Type": "Selector",
+  "Selector": {"Id": "AOECircle", "Range": 5},
+  "IgnoreOwner": true,
+  "HitEntityRules": [
+    {
+      "Matchers": [{"Type": "Player"}],
+      "Next": {
+        "Interactions": [
+          {
+            "Parent": "DamageEntityParent",
+            "DamageCalculator": {"BaseDamage": {"Physical": 8}},
+            "DamageEffects": {
+              "Knockback": {
+                "Type": "Radial",
+                "VelocityConfig": {
+                  "AirResistance": 0.97,
+                  "AirResistanceMax": 0.96,
+                  "GroundResistance": 0.94,
+                  "GroundResistanceMax": 0.3,
+                  "Threshold": 3.0,
+                  "Style": "Exp"
+                },
+                "Force": 12,
+                "VelocityType": "Set"
+              },
+              "CameraEffect": "Impact_Strong"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "Next": {"Type": "Simple", "RunTime": 0.1}
+}
