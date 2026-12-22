@@ -1,0 +1,15 @@
+{
+  "$Comment": "Light snow over cold blue mountains, for the Thieves' Camp. FogDistance is what makes its peaks read as far away: the fog starts behind the player's head and closes at the second number, in blocks, so a lower second number paints the peaks paler and nearer the sky, and a higher one clears the air. The peaks stand 60 to 120 blocks off.",
+  "Parent": "Zone3_Snow",
+  "SkyTopColors": [
+    { "Hour": 0, "Color": "#7fa3cfff" }
+  ],
+  "FogColors": [
+    { "Hour": 0, "Color": "#c3d5ec" }
+  ],
+  "FogDistance": [ -48, 420 ],
+  "Particle": {
+    "SystemId": "Snow_Light",
+    "OvergroundOnly": true
+  }
+}

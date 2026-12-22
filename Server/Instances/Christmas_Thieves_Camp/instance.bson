@@ -1,0 +1,41 @@
+{
+  "$Comment": "The world each copy of the Thieves' Camp opens in: ZiggfreedCommon_Dungeon_Void, CommonLib's own dungeon template, with ground instead of nothing. WorldGen lays snow to the horizon, its top layer Y 64, which is where a dungeon stands its prefab's floor, so past the camp's mountains there is always more snow and never the void. The first layer names the setting of the air, the second the ground's. Time stands still at the hour GameTime gives, and ClientEffects hangs the sun low and to one side, so the snow shows its shape. Keep it free of an InstanceKey: a dungeon opens many copies of it.",
+  "Version": 4,
+  "GameMode": "Adventure",
+  "WorldGen": {
+    "Type": "Flat",
+    "Tint": "#5b9e28",
+    "Layers": [
+      { "Environment": "Christmas_Mountains" },
+      { "From": 58, "To": 65, "BlockType": "Soil_Snow", "Environment": "Christmas_Mountains" }
+    ]
+  },
+  "ChunkStorage": {
+    "Type": "Hytale"
+  },
+  "SpawnProvider": {
+    "Id": "Global",
+    "SpawnPoint": {
+      "X": 0.5,
+      "Y": 65.0,
+      "Z": 0.5,
+      "Pitch": 0.0,
+      "Yaw": 0.0,
+      "Roll": 0.0
+    }
+  },
+  "GameplayConfig": "ZiggfreedCommon_Dungeon",
+  "IsPvpEnabled": false,
+  "IsSpawningNPC": true,
+  "IsSpawnMarkersEnabled": true,
+  "IsCompassUpdating": true,
+  "IsGameTimePaused": true,
+  "GameTime": "0001-01-01T08:00:00.090953998Z",
+  "ClientEffects": {
+    "SunAngleDegrees": 130,
+    "SunHeightPercent": 40
+  },
+  "IsSavingChunks": false,
+  "SaveNewChunks": false,
+  "DeleteOnRemove": true
+}

@@ -1,7 +1,7 @@
 {
   "$Comment": [
-    "The Yeti Cave, Christmas's repeatable fight: the game's own Yeti camp (Yeti_Camps_YetiCamps_004, a",
-    "byte copy from the game's Assets.zip in the zip beside this file) as the Yeti's den, with a hall",
+    "The Yeti Cave, Christmas's repeatable fight: the game's own Yeti camp (Yeti_Camps_YetiCamps_004,",
+    "copied from the game on each machine by tools/arena_markers.py --vendor, never committed) as the Yeti's den, with a hall",
     "dug out south of it. The camp is made to be carved into the ground, so on its own it would float in",
     "the dungeon's empty world: Crop keeps only its ground (its dirt and ice floor, the low ring of shale",
     "and ice around its brazier, the rubble), Skin opens the den and the hall to one height and wraps",
@@ -22,7 +22,7 @@
     "Server/Drops/Christmas/Christmas_Drop_Yeti_Cave_Chest.json and full again on every paste. The cave",
     "is high enough for the Yeti's snowballs, which start 10 blocks above the ring they fall on."
   ],
-  "Source": "tools/arenas/Yeti_Camps_YetiCamps_004.prefab.zip",
+  "Source": { "Game": "Npc/Yeti/Camps/Yeti_Camps_YetiCamps_004" },
   "Output": "Server/Prefabs/Christmas/Christmas_Yeti_Cave.prefab.json",
   "StripSpawnMarkers": true,
   "Crop": { "From": [-9, -5, -9], "To": [9, -2, 3] },

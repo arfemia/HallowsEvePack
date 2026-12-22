@@ -114,13 +114,16 @@ import io
 import json
 import math
 import sys
-import zipfile
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
 TOOLS = Path(__file__).resolve().parent
+sys.path.insert(0, str(TOOLS))  # `python -I` leaves the script's folder out
+
+import vanilla_files  # noqa: E402
+
 PACK = TOOLS.parent
 DEFAULT_SEED = TOOLS / "seed"
 SEED_MODEL = "JackoLantern01.blockymodel"
@@ -760,7 +763,7 @@ def load_vanilla(seed_dir):
     """The vendored vanilla inputs: {Common/-relative path: model dict, or RGBA uint8 array}."""
     out = {}
     for rel in VANILLA_FILES:
-        path = seed_dir / "vanilla" / rel
+        path = vanilla_files.folder(seed_dir) / rel
         key = rel[len("Common/"):]
         if key.endswith(".blockymodel"):
             out[key] = json.loads(path.read_text(encoding="utf-8"))
@@ -768,16 +771,6 @@ def load_vanilla(seed_dir):
             with Image.open(path) as image:
                 out[key] = np.array(image.convert("RGBA"))
     return out
-
-
-def vendor(zip_path, seed_dir):
-    """Copies VANILLA_FILES out of a game Assets.zip into seed_dir/vanilla, byte for byte."""
-    with zipfile.ZipFile(zip_path) as archive:
-        for rel in VANILLA_FILES:
-            target = seed_dir / "vanilla" / rel
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(archive.read(rel))
-    return len(VANILLA_FILES)
 
 
 def vanilla_root(model):
@@ -2452,15 +2445,15 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     if args.vendor:
-        count = vendor(args.vendor, args.seed)
-        print(f"vendored {count} files from {args.vendor} into {args.seed / 'vanilla'}")
+        count = vanilla_files.vendor(args.vendor, args.seed, VANILLA_FILES)
+        print(f"vendored {count} files from {args.vendor} into {vanilla_files.folder(args.seed)}")
         return 0
     if not (args.seed / SEED_MODEL).is_file() or not (args.seed / SEED_TEXTURE).is_file():
         print(f"seed not found in {args.seed}", file=sys.stderr)
         return 2
-    missing = [rel for rel in VANILLA_FILES if not (args.seed / "vanilla" / rel).is_file()]
+    missing = vanilla_files.missing(args.seed, VANILLA_FILES)
     if missing:
-        print(f"vanilla inputs missing under {args.seed / 'vanilla'}: {', '.join(missing)}; "
+        print(f"vanilla inputs missing under {vanilla_files.folder(args.seed)}: {', '.join(missing)}; "
               "rerun with --vendor <Assets.zip>", file=sys.stderr)
         return 2
     outputs, models, texture_rgba = build(args.seed)

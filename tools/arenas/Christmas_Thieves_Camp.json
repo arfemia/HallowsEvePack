@@ -1,71 +1,371 @@
 {
   "$Comment": [
-    "The Thieves' Camp, where the Thief Chief hides Santa's stolen sleigh: the game's own Trork leather tent",
-    "(Trork_Tent_001, a byte copy from the game's Assets.zip in the zip beside this file) as the chief's",
-    "tent, with a snowy yard laid out south of it under open sky. Crop keeps the tent from its floor up and",
-    "drops the stone it was buried in; Fills lays a snow floor two blocks deep, 61 across and 63 long, rings",
-    "it with a snowbank four blocks high, and stacks eight piles of presents (red and green wool with a white",
-    "ribbon; a later Fill wins over an earlier one, so each ribbon is written after its pile). Every cell",
-    "counts from the tent's anchor, x east, y up, z south: y 0 is the floor, y 1 where a player stands.",
+    "The Thieves' Camp, where the Thief Chief hides Santa's stolen sleigh: a high bowl in the snowy mountains, the game's",
+    "own Trork leather tent (Trork_Tent_001, named under Source) at its",
+    "north end. Crop keeps the tent from its floor up, Shift stands it 8 further north, and Bowl grows all the rest.",
+    "Change a number and rerun tools/arena_markers.py; tools/arena_bowl.py says what every key under Bowl does, and",
+    "tools/arena_preview.py draws the Previews at the end of this file. Every cell counts from the prefab's anchor, x east,",
+    "y up, z south: y 0 is the floor, y 1 where a player stands.",
     "",
-    "The tent stands against the north bank with its door to the south, and the yard runs south to the",
-    "arrival spot by the south bank, the way-out pad (Leave_Instance) just behind it. The fight's entity",
-    "(Christmas_Sleigh_Encounter) stands in the middle of the yard, 23 south of the anchor, and the sleigh's",
-    "spawn marker 6 north of it: the sleigh's flight (the Christmas_Sleigh_Chase and Christmas_Sleigh_Gun_Run",
-    "components) counts every lap and swing from where it spawns, and its fight's reach and leash",
-    "(EncounterManager/Christmas/Christmas_Sleigh_Encounter.json) from the entity's cell, so move them",
-    "together. The flight's laps, swings and strafes run 9 to 10 above the floor, over the tent's 8.",
+    "The fight: its entity (Christmas_Sleigh_Encounter) stands at Bowl.Centre and the sleigh's spawn marker 6 north of it.",
+    "The sleigh's flight (NPC/Roles/Christmas/Components/) counts from where it spawns, and its reach and leash",
+    "(EncounterManager/Christmas/Christmas_Sleigh_Encounter.json) from the entity's cell, so move them together. The",
+    "sleigh stops dead on any block, so Bowl.Fight holds the air and the ground it needs, and a rerun or a --check fails",
+    "on anything that stands in it: the floor level and clear, the open middle where the wreck comes down, the high air its",
+    "swings and strafes fly in, the way it dives down. Fight.Strafe holds the flight's own numbers for a strafing run: in",
+    "Christmas_Sleigh_Chase.json, LineRange is Stray and LineCampRange is Camp; in Christmas_Sleigh_Strafe_Way.json,",
+    "StartBack is Back and each ring's Distance is one of Rings. Fight.Dive holds DiveHeight, DiveFrom and DiveReach.",
     "",
-    "The present piles ring the yard's middle 13 out, each 3 across the line from the middle, 2 high and 2",
-    "deep, so a player can hide behind one while the sleigh's gun turns overhead. The three fence posts",
-    "south of the tent mark where the Iron Reindeer guards rise. The six Orbis_Boss_Health_Pack points are",
-    "3 cells over open snow, outside the piles, so a pack falls straight to the floor. Six braziers light",
-    "the east and west banks. Containers sets a red Christmas Packet inside the tent, in front of its",
-    "crates, stocked from Server/Drops/Christmas/Christmas_Drop_Thieves_Camp_Chest.json and full again on",
-    "every paste."
+    "The floor is the blend of Floor.Circles: the fight's own ring, the tent's and the camp's corners to the north, a",
+    "shallow cove south west and another south east, and the arrival's hollow to the south. A wider floor is a bigger",
+    "radius, and the mountains move out with it. Two sled tracks run north to south through the middle, and the tent north",
+    "and the Trork watchtower south tell a player which way that is. Bare gravel shows through the snow so the fight's",
+    "rings and shells stand out. The camp's crates and cages stand well in from the cliffs: Fight.Climb fails a build",
+    "whose clutter makes a stair out of the bowl.",
+    "",
+    "Curtain closes the bowl all round and overhead with the game's own Barrier block, solid and never drawn, so no leap,",
+    "lunge or slam carries a player out. It stands past everything the sleigh flies over; Top is where it closes overhead,",
+    "above the sleigh's highest and above a snowball thrown straight up from the tent's roof. A build fails on any gap.",
+    "",
+    "Piles are the cover: eight heaps of stolen presents evenly round the middle, each 3 wide and 3 high toward it, a low",
+    "spill of parcels behind. A shape is drawn with its shielding side to the north (-z), and Turn swings it round. The six",
+    "Orbis_Boss_Health_Pack points are 3 cells over open ground, outside the heaps, so a pack falls straight to the floor.",
+    "",
+    "The way out (Leave_Instance) lies just behind the arrival spot. Containers sets a red Christmas Packet inside the",
+    "tent, in front of its crates, stocked from Server/Drops/Christmas/Christmas_Drop_Thieves_Camp_Chest.json and full",
+    "again on every paste. Stamps and Groves set down the game's own firs and Trork camp pieces, named like",
+    "the tent by their paths under its Server/Prefabs/; all of them are copied from the game on each machine",
+    "(tools/arena_markers.py --vendor <the game's Assets.zip>) and never committed."
   ],
-  "Source": "tools/arenas/Trork_Tent_001.prefab.zip",
+  "Source": { "Game": "Npc/Trork/Tent/Trork_Tent_001" },
   "Output": "Server/Prefabs/Christmas/Christmas_Thieves_Camp.prefab.json",
   "StripSpawnMarkers": true,
   "Crop": { "From": [-5, 0, -5], "To": [5, 9, 6] },
-  "Fills": [
-    { "Block": "Soil_Snow", "From": [-30, -1, -8], "To": [30, 0, 54] },
-    { "Block": "Soil_Snow", "From": [-30, 1, -8], "To": [30, 4, -7] },
-    { "Block": "Soil_Snow", "From": [-30, 1, 53], "To": [30, 4, 54] },
-    { "Block": "Soil_Snow", "From": [-30, 1, -6], "To": [-29, 4, 52] },
-    { "Block": "Soil_Snow", "From": [29, 1, -6], "To": [30, 4, 52] },
-    { "Block": "Cloth_Block_Wool_Red", "From": [-6, 1, 10], "To": [-4, 2, 11] },
-    { "Block": "Cloth_Block_Wool_Green", "From": [4, 1, 10], "To": [6, 2, 11] },
-    { "Block": "Cloth_Block_Wool_Red", "From": [12, 1, 17], "To": [13, 2, 19] },
-    { "Block": "Cloth_Block_Wool_Green", "From": [12, 1, 27], "To": [13, 2, 29] },
-    { "Block": "Cloth_Block_Wool_Red", "From": [4, 1, 35], "To": [6, 2, 36] },
-    { "Block": "Cloth_Block_Wool_Green", "From": [-6, 1, 35], "To": [-4, 2, 36] },
-    { "Block": "Cloth_Block_Wool_Red", "From": [-13, 1, 27], "To": [-12, 2, 29] },
-    { "Block": "Cloth_Block_Wool_Green", "From": [-13, 1, 17], "To": [-12, 2, 19] },
-    { "Block": "Cloth_Block_Wool_White", "From": [-5, 1, 10], "To": [-5, 2, 11] },
-    { "Block": "Cloth_Block_Wool_White", "From": [5, 1, 10], "To": [5, 2, 11] },
-    { "Block": "Cloth_Block_Wool_White", "From": [12, 1, 18], "To": [13, 2, 18] },
-    { "Block": "Cloth_Block_Wool_White", "From": [12, 1, 28], "To": [13, 2, 28] },
-    { "Block": "Cloth_Block_Wool_White", "From": [5, 1, 35], "To": [5, 2, 36] },
-    { "Block": "Cloth_Block_Wool_White", "From": [-5, 1, 35], "To": [-5, 2, 36] },
-    { "Block": "Cloth_Block_Wool_White", "From": [-13, 1, 28], "To": [-12, 2, 28] },
-    { "Block": "Cloth_Block_Wool_White", "From": [-13, 1, 18], "To": [-12, 2, 18] }
-  ],
+  "Shift": [0, 0, -8],
+  "Bowl": {
+    "Seed": 11,
+    "Centre": [0, 23],
+    "Reach": 116,
+    "Skyline": 8,
+    "Arrival": [0, 1, 50],
+    "Fight": {
+      "Level": 26,
+      "Open": 10,
+      "Air": [24, 15],
+      "PileTop": 3,
+      "Over": [9, 17],
+      "Round": 32,
+      "Edge": 2,
+      "Within": 42,
+      "Climb": { "Up": 4, "Across": 7, "Slope": 1 },
+      "Strafe": {
+        "Height": 10,
+        "Back": 23,
+        "Past": 3,
+        "Stray": 5,
+        "Camp": 18,
+        "Rings": [12, 9, 6, 3, 0, -3],
+        "Wide": 2,
+        "Tall": 3
+      },
+      "Dive": {
+        "Swing": [15, 10, 13],
+        "Height": 10,
+        "From": 17,
+        "Reach": 4,
+        "Body": [1.5, 2.4],
+        "Brush": 0.01
+      },
+      "Fly": { "Read": "Server/NPC/Roles/Christmas/Christmas_Sleigh.json", "Key": "Modify/MotionFlyMaxHeightAboveGround" }
+    },
+    "Curtain": { "Block": "Barrier", "Top": 28 },
+    "Floor": {
+      "Circles": [
+        { "At": [0, 23], "Radius": 30 },
+        { "At": [-5, -6.5], "Radius": 10.5 },
+        { "At": [6, -6.5], "Radius": 10.5 },
+        { "At": [-15, -4], "Radius": 9.5 },
+        { "At": [15, -4], "Radius": 9.5 },
+        { "At": [-17, 6], "Radius": 9 },
+        { "At": [18, 7], "Radius": 9 },
+        { "At": [-17, 41], "Radius": 7.5 },
+        { "At": [27, 33], "Radius": 7 },
+        { "At": [0, 52], "Radius": 10 }
+      ],
+      "Rough": 2.8,
+      "Snow": "Soil_Snow",
+      "SnowHalf": "Soil_Snow_Half",
+      "Drift": 1.8,
+      "Bank": 1.8,
+      "Bare": [{ "Share": 0.5, "Grain": 11, "Blocks": ["Soil_Calcite_Gravel", "Soil_Pebbles_Frozen"] }],
+      "Paths": [
+        {
+          "Through": [[-2, -3], [-2, 14], [-1, 30], [-1, 53]],
+          "Width": 1,
+          "Blocks": ["Soil_Dirt_Cold", "Soil_Pebbles_Frozen"]
+        },
+        {
+          "Through": [[2, -3], [2, 14], [3, 30], [3, 53]],
+          "Width": 1,
+          "Blocks": ["Soil_Dirt_Cold", "Soil_Pebbles_Frozen"]
+        },
+        {
+          "Through": [[-2, 1], [-8, -1], [-15, -6]],
+          "Width": 3,
+          "Blocks": ["Soil_Calcite_Gravel", "Soil_Pebbles_Frozen", "Soil_Calcite_Gravel", "Soil_Snow"]
+        },
+        {
+          "Through": [[2, 1], [8, -1], [16, -6]],
+          "Width": 3,
+          "Blocks": ["Soil_Calcite_Gravel", "Soil_Pebbles_Frozen", "Soil_Calcite_Gravel", "Soil_Snow"]
+        }
+      ],
+      "Scatter": [
+        { "Block": "Plant_Grass_Snowy", "One in": 12, "Within": 6 },
+        { "Block": "Plant_Bush_Winter_Snow", "One in": 30, "Within": 5 },
+        { "Block": "Rubble_Shale_Medium", "One in": 30, "Within": 4 },
+        { "Block": "Rubble_Ice", "One in": 45, "Within": 4 }
+      ]
+    },
+    "Lip": {
+      "Height": [7.7, 9.6],
+      "Width": 5,
+      "Shoulder": 7,
+      "Solid": 14,
+      "Rock": ["Rock_Shale", "Rock_Shale", "Rock_Calcite", "Rock_Slate"]
+    },
+    "Ridges": [
+      {
+        "At": 14,
+        "Width": 8,
+        "Height": [11, 25],
+        "Grain": 24,
+        "Rock": ["Rock_Shale", "Rock_Shale", "Rock_Calcite", "Rock_Slate"]
+      },
+      {
+        "At": 34,
+        "Width": 13,
+        "Height": [22, 38],
+        "Grain": 36,
+        "Rock": ["Rock_Calcite", "Rock_Shale", "Rock_Calcite"]
+      }
+    ],
+    "Gaps": [
+      { "Bearing": 180, "Width": 36, "Drop": 0.55 },
+      { "Bearing": 352, "Width": 48, "Drop": 0.5, "Ridges": [1] },
+      { "Bearing": 78, "Width": 30, "Drop": 0.35 },
+      { "Bearing": 262, "Width": 28, "Drop": 0.5 }
+    ],
+    "PeakRock": ["Soil_Clay_GreyLight", "Rock_Calcite"],
+    "Peaks": [
+      { "Bearing": 350, "Distance": 92, "Height": 80, "Radius": 44 },
+      { "Bearing": 36, "Distance": 96, "Height": 60, "Radius": 38 },
+      { "Bearing": 80, "Distance": 90, "Height": 62, "Radius": 40 },
+      { "Bearing": 122, "Distance": 98, "Height": 48, "Radius": 38 },
+      { "Bearing": 176, "Distance": 92, "Height": 66, "Radius": 42 },
+      { "Bearing": 218, "Distance": 98, "Height": 50, "Radius": 38 },
+      { "Bearing": 264, "Distance": 90, "Height": 64, "Radius": 40 },
+      { "Bearing": 308, "Distance": 96, "Height": 54, "Radius": 38 }
+    ],
+    "Falls": [{ "Bearing": 58, "Width": 6 }, { "Bearing": 188, "Width": 6 }, { "Bearing": 300, "Width": 5 }],
+    "FallIce": ["Rock_Ice", "Rock_Ice_Permafrost", "Rock_Ice"],
+    "Piles": {
+      "Parcels": {
+        "Red Large": { "Size": [3, 2, 3], "Paper": "Cloth_Block_Wool_Red", "Ribbon": "Cloth_Block_Wool_White" },
+        "Green Large": { "Size": [3, 2, 3], "Paper": "Cloth_Block_Wool_Green", "Ribbon": "Cloth_Block_Wool_Yellow" },
+        "Blue Large": { "Size": [3, 2, 3], "Paper": "Cloth_Block_Wool_Blue", "Ribbon": "Cloth_Block_Wool_White" },
+        "Red Lid": { "Size": [2, 1, 2], "Paper": "Cloth_Block_Wool_Red" },
+        "Green Box": { "Size": [2, 2, 3], "Paper": "Cloth_Block_Wool_Green", "Ribbon": "Cloth_Block_Wool_White" },
+        "Purple Lid": { "Size": [2, 1, 2], "Paper": "Cloth_Block_Wool_Purple" },
+        "Green Lid": { "Size": [2, 1, 2], "Paper": "Cloth_Block_Wool_Green" },
+        "Red": { "Block": "Cloth_Block_Wool_Red" },
+        "Green": { "Block": "Cloth_Block_Wool_Green" },
+        "Blue": { "Block": "Cloth_Block_Wool_Blue" },
+        "Yellow": { "Block": "Cloth_Block_Wool_Yellow" },
+        "White": { "Block": "Cloth_Block_Wool_White" },
+        "Crate": { "Block": "Furniture_Village_Crate" },
+        "Sack": { "Block": "Furniture_Ancient_Sack" }
+      },
+      "Shapes": {
+        "Red Heap": [
+          { "Parcel": "Red Large", "At": [-1, 1, -1] },
+          { "Parcel": "Green Lid", "At": [-1, 3, -1] },
+          { "Parcel": "Crate", "At": [1, 3, -1] },
+          { "Parcel": "Yellow", "At": [1, 3, 0] },
+          { "Parcel": "Sack", "At": [0, 3, 1] },
+          { "Parcel": "Blue", "At": [-1, 1, 2] },
+          { "Parcel": "Sack", "At": [1, 1, 2] },
+          { "Parcel": "Yellow", "At": [2, 1, 0] },
+          { "Parcel": "Sack", "At": [-2, 1, 1] }
+        ],
+        "Green Heap": [
+          { "Parcel": "Green Large", "At": [-1, 1, -1] },
+          { "Parcel": "Red Lid", "At": [0, 3, -1] },
+          { "Parcel": "Blue", "At": [-1, 3, -1] },
+          { "Parcel": "Crate", "At": [-1, 3, 0] },
+          { "Parcel": "Sack", "At": [1, 3, 1] },
+          { "Parcel": "Red", "At": [0, 1, 2] },
+          { "Parcel": "Crate", "At": [1, 1, 2] },
+          { "Parcel": "Sack", "At": [2, 1, -1] },
+          { "Parcel": "Blue", "At": [-2, 1, 1] }
+        ],
+        "Blue Heap": [
+          { "Parcel": "Blue Large", "At": [-1, 1, -1] },
+          { "Parcel": "Purple Lid", "At": [-1, 3, -1] },
+          { "Parcel": "Red", "At": [1, 3, -1] },
+          { "Parcel": "Crate", "At": [1, 3, 0] },
+          { "Parcel": "Sack", "At": [-1, 3, 1] },
+          { "Parcel": "Crate", "At": [-1, 1, 2] },
+          { "Parcel": "Sack", "At": [0, 1, 2] },
+          { "Parcel": "Green", "At": [2, 1, 1] },
+          { "Parcel": "Yellow", "At": [-2, 1, 0] }
+        ],
+        "Sorted Heap": [
+          { "Parcel": "Green Box", "At": [-1, 1, -1] },
+          { "Parcel": "Red", "At": [1, 1, -1] },
+          { "Parcel": "Crate", "At": [1, 1, 0] },
+          { "Parcel": "Blue", "At": [1, 1, 1] },
+          { "Parcel": "Yellow", "At": [1, 2, -1] },
+          { "Parcel": "Red", "At": [1, 2, 0] },
+          { "Parcel": "Sack", "At": [1, 2, 1] },
+          { "Parcel": "Red Lid", "At": [0, 3, -1] },
+          { "Parcel": "Crate", "At": [-1, 3, -1] },
+          { "Parcel": "White", "At": [-1, 3, 0] },
+          { "Parcel": "Yellow", "At": [0, 1, 2] },
+          { "Parcel": "Sack", "At": [-1, 1, 2] },
+          { "Parcel": "Red", "At": [-2, 1, -1] },
+          { "Parcel": "Sack", "At": [2, 1, 0] }
+        ],
+        "Loot": [
+          { "Parcel": "Red", "At": [0, 1, 0] },
+          { "Parcel": "Crate", "At": [1, 1, 0] },
+          { "Parcel": "Green", "At": [0, 1, 1] },
+          { "Parcel": "Blue", "At": [0, 2, 0] },
+          { "Parcel": "Sack", "At": [-1, 1, 0] },
+          { "Parcel": "Yellow", "At": [1, 1, 1] }
+        ]
+      },
+      "Places": [
+        { "Shape": "Red Heap", "At": [-5, 12], "Turn": 2 },
+        { "Shape": "Green Heap", "At": [5, 12], "Turn": 2 },
+        { "Shape": "Blue Heap", "At": [11, 18], "Turn": 3 },
+        { "Shape": "Sorted Heap", "At": [11, 28], "Turn": 3 },
+        { "Shape": "Green Heap", "At": [5, 34], "Turn": 0 },
+        { "Shape": "Red Heap", "At": [-5, 34], "Turn": 0 },
+        { "Shape": "Sorted Heap", "At": [-11, 28], "Turn": 1 },
+        { "Shape": "Blue Heap", "At": [-11, 18], "Turn": 1 },
+        { "Shape": "Loot", "At": [8, -9], "Turn": 0 },
+        { "Shape": "Loot", "At": [-8, -9], "Turn": 1 }
+      ]
+    },
+    "Stamps": [
+      { "Prefab": "Npc/Trork/Bonfire/Trork_Bonfire_Trork_Bonfire_001", "At": [-18, 0, 2] },
+      {
+        "Prefab": "Npc/Trork/Misc/Large/Trork_Misc_Large_004",
+        "At": [17, 0, -6],
+        "Swap": { "Furniture_Ancient_Crate": "Furniture_Village_Crate" }
+      },
+      {
+        "Prefab": "Npc/Trork/Misc/Large/Trork_Misc_Large_002",
+        "At": [-14, 0, -3],
+        "Swap": { "Furniture_Ancient_Barrel": "Furniture_Village_Crate" }
+      },
+      { "Prefab": "Npc/Trork/Tier_2/Watchtower/Trork_Tier_2_Watchtower_002", "At": [1, 8, 72], "Pad": 6 },
+      { "Prefab": "Npc/Trork/Tier_1/Watchtower/Trork_Tier_1_Watchtower_001", "At": [-38, 8, 2], "Pad": 4.5 },
+      { "Prefab": "Npc/Trork/Warning/Trork_Warning_Trork_Warning_001", "At": [16, 8, 62], "Pad": 4 },
+      { "Prefab": "Npc/Trork/Warning/Trork_Warning_Trork_Warning_002", "At": [-15, 8, 62], "Pad": 4 }
+    ],
+    "Groves": [
+      {
+        "Prefabs": [
+          "Trees/Fir_Snow/Stage_1/Trees_Fir_New_001",
+          "Trees/Fir_Snow/Stage_1/Trees_Fir_New_002",
+          "Trees/Fir_Snow/Stage_1/Trees_Fir_New_004",
+          "Trees/Fir_Snow/Stage_1/Trees_Fir_New_005",
+          "Trees/Fir_Snow/Stage_1/Trees_Fir_New_007",
+          "Trees/Fir_Snow/Stage_1/Trees_Fir_New_008",
+          "Trees/Fir_Snow/Stage_1/Trees_Fir_New_010",
+          "Trees/Fir_Snow/Stage_1/Trees_Fir_New_011",
+          "Trees/Fir/Stage_1/Fir_Stage1_002",
+          "Trees/Fir/Stage_1/Fir_Stage1_006"
+        ],
+        "Out": [5.5, 10],
+        "Count": 22,
+        "Apart": 6
+      },
+      {
+        "Prefabs": [
+          "Trees/Fir_Snow/Stage_2/Trees_Fir_Stage_2_New_001",
+          "Trees/Fir_Snow/Stage_2/Trees_Fir_Stage_2_New_004",
+          "Trees/Fir_Snow/Stage_2/Trees_Fir_Stage_2_New_007",
+          "Trees/Fir_Snow/Stage_3/Trees_Fir_Stage_3_New_003",
+          "Trees/Fir_Snow/Stage_3/Trees_Fir_Stage_3_New_007",
+          "Trees/Fir_Snow/Stage_3/Trees_Fir_Stage_3_New_011",
+          "Trees/Fir/Stage_2/Fir_Stage2_003",
+          "Trees/Fir/Stage_2/Fir_Stage2_007"
+        ],
+        "Out": [8, 17],
+        "Count": 14,
+        "Apart": 10
+      },
+      {
+        "Prefabs": [
+          "Trees/Fir_Snow/Stage_0/Trees_Fir_Stage_0_New_001",
+          "Trees/Fir_Snow/Stage_0/Trees_Fir_Stage_0_New_004",
+          "Trees/Fir_Snow/Stage_0/Trees_Fir_Stage_0_New_008"
+        ],
+        "Out": [4.5, 14],
+        "Count": 16,
+        "Apart": 4
+      },
+      {
+        "Prefabs": [
+          "Trees/Fir_Dead/Stage_1/Fir_Dead_Stage1_001",
+          "Trees/Fir_Dead/Stage_1/Fir_Dead_Stage1_005"
+        ],
+        "Out": [6, 14],
+        "Count": 4,
+        "Apart": 8
+      },
+      {
+        "Prefabs": [
+          "Trees/Fir_Snow/Stage_1/Trees_Fir_New_001",
+          "Trees/Fir_Snow/Stage_1/Trees_Fir_New_002",
+          "Trees/Fir_Snow/Stage_1/Trees_Fir_New_004",
+          "Trees/Fir_Snow/Stage_1/Trees_Fir_New_005",
+          "Trees/Fir_Snow/Stage_1/Trees_Fir_New_007",
+          "Trees/Fir_Snow/Stage_1/Trees_Fir_New_008",
+          "Trees/Fir_Snow/Stage_1/Trees_Fir_New_010",
+          "Trees/Fir_Snow/Stage_1/Trees_Fir_New_011",
+          "Trees/Fir_Snow/Stage_0/Trees_Fir_Stage_0_New_001",
+          "Trees/Fir_Snow/Stage_0/Trees_Fir_Stage_0_New_004",
+          "Trees/Fir_Snow/Stage_0/Trees_Fir_Stage_0_New_008"
+        ],
+        "Out": [18, 40],
+        "Count": 40,
+        "Apart": 5
+      },
+      {
+        "Prefabs": [
+          "Trees/Fir_Snow/Stage_00/Trees_Fir_Stage_0_New_003",
+          "Trees/Fir_Snow/Stage_00/Trees_Fir_Stage_0_New_009"
+        ],
+        "Out": [38, 80],
+        "Count": 70,
+        "Apart": 4
+      }
+    ]
+  },
   "Encounter": { "Id": "Christmas_Sleigh_Encounter", "At": [0, 1, 23] },
-  "Markers": [
-    { "Id": "Christmas_Sleigh_Marker", "At": [0, 1, 17] }
-  ],
+  "Markers": [{ "Id": "Christmas_Sleigh_Marker", "At": [0, 1, 17] }],
   "Blocks": [
-    { "Name": "Leave_Instance", "At": [0, 1, 52] },
-    { "Name": "Wood_Deadwood_Fence", "At": [-5, 1, 7] },
-    { "Name": "Wood_Deadwood_Fence", "At": [0, 1, 6] },
-    { "Name": "Wood_Deadwood_Fence", "At": [5, 1, 7] },
-    { "Name": "Furniture_Crude_Brazier", "At": [-27, 1, -5] },
-    { "Name": "Furniture_Crude_Brazier", "At": [27, 1, -5] },
-    { "Name": "Furniture_Crude_Brazier", "At": [-27, 1, 23] },
-    { "Name": "Furniture_Crude_Brazier", "At": [27, 1, 23] },
-    { "Name": "Furniture_Crude_Brazier", "At": [-27, 1, 51] },
-    { "Name": "Furniture_Crude_Brazier", "At": [27, 1, 51] }
+    { "Name": "Leave_Instance", "At": [0, 1, 54] },
+    { "Name": "Furniture_Crude_Brazier", "At": [-7, 1, -2] },
+    { "Name": "Furniture_Crude_Brazier", "At": [7, 1, -2] },
+    { "Name": "Furniture_Crude_Brazier", "At": [-26, 1, 23] },
+    { "Name": "Furniture_Crude_Brazier", "At": [26, 1, 23] },
+    { "Name": "Furniture_Crude_Brazier", "At": [-5, 1, 50] },
+    { "Name": "Furniture_Crude_Brazier", "At": [5, 1, 50] }
   ],
   "Points": [
     { "Name": "Health Pack North West", "Tags": ["Orbis_Boss_Health_Pack"], "At": [-20, 4, 12] },
@@ -76,7 +376,34 @@
     { "Name": "Health Pack South East", "Tags": ["Orbis_Boss_Health_Pack"], "At": [20, 4, 34] }
   ],
   "Containers": [
-    { "At": [0, 1, -2], "Block": "Furniture_Christmas_Chest_Small_Red", "Capacity": 18, "Rotation": 2,
-      "Droplist": "Christmas_Drop_Thieves_Camp_Chest" }
+    {
+      "At": [0, 1, -10],
+      "Block": "Furniture_Christmas_Chest_Small_Red",
+      "Capacity": 18,
+      "Rotation": 2,
+      "Droplist": "Christmas_Drop_Thieves_Camp_Chest"
+    }
+  ],
+  "Previews": [
+    {
+      "Name": "entry",
+      "At": [0.5, 2.62, 50.5],
+      "Looks": [["north", 0, 2], ["east", 270, 2], ["south", 180, 2], ["west", 90, 2], ["up", 0, 33]]
+    },
+    {
+      "Name": "middle",
+      "At": [0.5, 2.62, 23.5],
+      "Looks": [["north", 0, 2], ["east", 270, 2], ["south", 180, 2], ["west", 90, 2], ["up", 45, 38]]
+    },
+    {
+      "Name": "west",
+      "At": [-21.5, 2.62, 32.5],
+      "Looks": [["north", 0, 2], ["east", 270, 2], ["south", 180, 2], ["west", 90, 2], ["up", 290, 33]]
+    },
+    {
+      "Name": "east",
+      "At": [20.5, 2.62, 10.5],
+      "Looks": [["north", 0, 2], ["east", 270, 2], ["south", 180, 2], ["west", 90, 2], ["up", 120, 33]]
+    }
   ]
 }

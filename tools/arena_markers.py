@@ -3,9 +3,15 @@
 
     python tools/arena_markers.py            # write every arena under tools/arenas/*.json
     python tools/arena_markers.py --check    # compare with the pack; writes nothing
+    python tools/arena_markers.py --vendor ZIP   # copy the game's prefabs the specs name out of the game's Assets.zip
+
+The game's own prefabs, a Source or the trees and camp pieces a Bowl sets down, are vendored on this
+machine (vanilla_files.py) and never committed. An arena whose pieces are not here is named and left
+alone; the rest are still written or checked.
 
 A spec (tools/arenas/<Name>.json) names:
-  Source             the source prefab, a .prefab.json or a .zip holding one (pack-relative)
+  Source             the source prefab: a .prefab.json or a .zip holding one (pack-relative), or {"Game": <name>}
+                     for one of the game's own, named by its path under Server/Prefabs/ without .prefab.json
   Output             the prefab the pack ships (pack-relative, under Server/Prefabs/)
   StripSpawnMarkers  true to remove every spawn marker entity the source carries (a vanilla
                      arena's own creatures), before ours go in
@@ -21,11 +27,13 @@ A spec (tools/arenas/<Name>.json) names:
                      with "Block": <block id> (and optional "Capacity", "Rotation") the container
                      is set into that cell first, for a source that holds none there
 
-Three more keys build a cave around a source that was made to be carved into the world's
+Four more keys build a cave around a source that was made to be carved into the world's
 ground (the game's Yeti camps), which pasted into a dungeon's empty world would float with no
 floor, walls or roof. Each is optional; a spec without them writes what it always wrote.
   Crop               {"From": [x, y, z], "To": [x, y, z]}: keep only the source's blocks inside
                      this box, both corners included
+  Shift              [x, y, z]: move the source's blocks this far (after Crop), so a tent can stand
+                     further back while the anchor, and all that counts from it, stays where it is
   Fills              [{"Block": <block id>, "From": [x, y, z], "To": [x, y, z]}]: solid boxes
                      laid under the source (a snow floor, an ice pillar); the source's own cells
                      win where they meet
@@ -34,6 +42,11 @@ floor, walls or roof. Each is optional; a spec without them writes what it alway
                      carves), less anything a block fills; every other cell within Thickness of
                      it (a cube around each open cell) that holds nothing becomes Block, so the
                      space is walled, floored and roofed the way the ground would wrap it
+
+One more, for an arena under open sky:
+  Bowl               a snowy mountain bowl grown around the source: a rolling play floor, the cliffs that
+                     shut it in, ridge behind ridge to the far peaks, their trees, a camp's pieces and
+                     heaps of presents, all from the data under this key (arena_bowl.py says every key)
 
 "At" is a block cell counted from the prefab's anchor (the cell a party arrives above), the way
 the dungeon's EntryOffset counts: an entity stands on the floor of that cell, at its centre.
@@ -55,9 +68,15 @@ import sys
 import zipfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # `python -I` leaves the script's folder out
+
+import arena_bowl  # noqa: E402
+import vanilla_files  # noqa: E402
+
 TOOLS = Path(__file__).resolve().parent
 PACK = TOOLS.parent
 ARENAS = TOOLS / "arenas"
+SEED = TOOLS / "seed"
 
 ENCOUNTER_ENTITY = {
     "Components": {
@@ -97,7 +116,8 @@ POINT_ENTITY = {
 }
 
 
-def load_source(path):
+def load_source(source):
+    path = vanilla_files.folder(SEED) / vanilla_files.prefab(source["Game"]) if isinstance(source, dict) else PACK / source
     if path.suffix == ".zip":
         with zipfile.ZipFile(path) as archive:
             names = [n for n in archive.namelist() if n.endswith(".prefab.json")]
@@ -146,6 +166,10 @@ def crop(blocks, box, prefab):
     return [b for b in blocks if (b["x"], b["y"], b["z"]) in keep]
 
 
+def shift(blocks, by):
+    return [dict(b, x=b["x"] + by[0], y=b["y"] + by[1], z=b["z"] + by[2]) for b in blocks]
+
+
 def cave(blocks, spec, prefab):
     """The source's blocks with the spec's Fills laid under them and its Skin wrapped around the open
     space: the source's own blocks first, in their order, then every generated cell sorted by y, z, x."""
@@ -170,6 +194,22 @@ def cave(blocks, spec, prefab):
     extra = [{"x": x, "y": y, "z": z, "name": made[(x, y, z)]}
              for (x, y, z) in sorted(made, key=lambda c: (c[1], c[2], c[0]))]
     return blocks + extra
+
+
+def bowl(blocks, spec, prefab):
+    """The source's blocks, in their order, with the spec's Bowl grown around them, sorted by y, z, x."""
+    ax, ay, az = anchor(prefab)
+    source = {(b["x"] - ax, b["y"] - ay, b["z"] - az): b["name"] for b in blocks}
+    doc = arena_bowl.resolved(spec["Bowl"], PACK)
+    stand = [("Arrival", doc["Arrival"]), ("Encounter", spec["Encounter"]["At"])]
+    stand += [(m["Id"], m["At"]) for m in spec.get("Markers", [])]
+    stand += [(b["Name"], b["At"]) for b in spec.get("Blocks", [])]
+    added = [tuple(b["At"]) for b in spec.get("Blocks", []) + spec.get("Containers", [])]
+    level = [(at[0], at[2], 2.0) for _, at in stand]
+    level += [(x, z, 1.5) for x, y, z in source if y == 0]
+    cells = arena_bowl.grow(doc, SEED, source, stand, level, added)
+    return blocks + [{"x": x + ax, "y": y + ay, "z": z + az, **cells[(x, y, z)]}
+                     for (x, y, z) in sorted(cells, key=lambda c: (c[1], c[2], c[0]))]
 
 
 def stock(blocks, container, prefab):
@@ -199,7 +239,7 @@ def stock(blocks, container, prefab):
 
 
 def build(spec):
-    prefab = load_source(PACK / spec["Source"])
+    prefab = load_source(spec["Source"])
     ax, ay, az = anchor(prefab)
     entities = prefab.get("entities", [])
     if spec.get("StripSpawnMarkers"):
@@ -214,8 +254,12 @@ def build(spec):
     blocks = prefab.get("blocks", [])
     if "Crop" in spec:
         blocks = crop(blocks, spec["Crop"], prefab)
+    if "Shift" in spec:
+        blocks = shift(blocks, spec["Shift"])
     if "Fills" in spec or "Skin" in spec:
         blocks = cave(blocks, spec, prefab)
+    if "Bowl" in spec:
+        blocks = bowl(blocks, spec, prefab)
     for block in spec.get("Blocks", []):
         x, y, z = (block["At"][0] + ax, block["At"][1] + ay, block["At"][2] + az)
         blocks = [b for b in blocks if (b["x"], b["y"], b["z"]) != (x, y, z)]
@@ -234,14 +278,35 @@ def same(out, data):
     return out.read_bytes().replace(b"\r\n", b"\n") == data
 
 
+def game_files(spec):
+    """The game's prefabs this spec is built from, by their Assets.zip paths."""
+    files = list(arena_bowl.kit_files(spec["Bowl"]).values()) if "Bowl" in spec else []
+    if isinstance(spec["Source"], dict):
+        files.append(vanilla_files.prefab(spec["Source"]["Game"]))
+    return files
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true", help="compare with the pack; write nothing")
+    parser.add_argument("--vendor", type=Path, metavar="ZIP",
+                        help="copy the game's prefabs the specs name out of this Assets.zip, then stop")
     args = parser.parse_args(argv)
-    problems, written = [], 0
-    specs = sorted(ARENAS.glob("*.json"))
-    for spec_path in specs:
-        spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    problems, written, left = [], 0, []
+    specs = [(path, json.loads(path.read_text(encoding="utf-8"))) for path in sorted(ARENAS.glob("*.json"))]
+    if args.vendor:
+        files = sorted({rel for _, spec in specs for rel in game_files(spec)})
+        count = vanilla_files.vendor(args.vendor, SEED, files)
+        print(f"vendored {count} files from {args.vendor} into {vanilla_files.folder(SEED)}")
+        return 0
+    for spec_path, spec in specs:
+        missing = vanilla_files.missing(SEED, game_files(spec))
+        if missing:
+            left.append(spec_path.stem)
+            print(f"{'NOT CHECKED' if args.check else 'NOT WRITTEN'}: {spec_path.stem}: the game's prefabs it is built from "
+                  f"are not vendored on this machine ({len(missing)} missing under {vanilla_files.folder(SEED)}, first "
+                  f"{missing[0]}). Run: python tools/arena_markers.py --vendor <the game's Assets.zip>")
+            continue
         data = build(spec)
         out = PACK / spec["Output"]
         if args.check:
@@ -257,11 +322,12 @@ def main(argv=None):
         written += 1
     for problem in problems:
         print(problem)
+    aside = f", {len(left)} left out ({', '.join(left)})" if left else ""
     if args.check:
-        print(f"checked {len(specs)} arenas: " + ("FAIL" if problems else "OK"))
-        return 1 if problems else 0
-    print(f"{len(specs)} arenas, {written} written")
-    return 0
+        print(f"checked {len(specs) - len(left)} arenas: " + ("FAIL" if problems else "OK") + aside)
+        return 1 if problems else (2 if left else 0)
+    print(f"{len(specs)} arenas, {written} written{aside}")
+    return 2 if left else 0
 
 
 if __name__ == "__main__":
