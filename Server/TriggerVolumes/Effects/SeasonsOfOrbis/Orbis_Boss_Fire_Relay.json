@@ -1,0 +1,17 @@
+{
+  "$Comment": "The relay a Headless Horseman bomb opens where it strikes a player (Orbis_Boss_Fire_Relay_Spawn): each player in it runs Root_Orbis_Boss_Fire_Patch_At_Feet, which lays the burning patch where that player stands. The root interaction is the only thing a boss's own relay changes.",
+  "Effects": [
+    {
+      "Type": "RunRootInteraction",
+      "Event": "ENTER",
+      "Interval": 0.0,
+      "Delay": 0.0,
+      "RootInteraction": "Root_Orbis_Boss_Fire_Patch_At_Feet",
+      "InteractionType": "CollisionEnter",
+      "EquipSlot": 0
+    }
+  ],
+  "TargetTypes": [
+    "Player"
+  ]
+}

@@ -87,7 +87,7 @@ What it writes (pack-relative):
   Server/.../Seasons_Of_Orbis_Voidtaken_*                the fire he leaves on the ground: the shared boss fire
       patch, the game's Burn effect, its model sheen, screen overlay (Common/ScreenEffects/), buff bar icon
       (Common/Icons/StatusEffects/) and both their particle systems, each a void purple copy written from
-      its source (voidtaken_fire). The effect joins the CommonLib effect families that list Burn
+      its source (voidtaken_fire), the overlay kept to the screen's edges and the filled discs thinned. The effect joins the CommonLib effect families that list Burn
       (families_of), so this output is read from CommonLib's checkout at ../../libs/ziggfreed-common.
 
 What it reads from the pack and never writes: the artist's hand-made Headless Horseman art, copied
@@ -554,7 +554,9 @@ VOIDTAKEN_ART = "NPC/Seasons_Of_Orbis/Voidtaken_Horseman"
 # the two colours of the game's Dungeon_Goblin_Void_Glow that his ward already wears. A green pixel takes
 # the ramp's colour at its own brightness, so dark cloth stays dark and the eyes and ember stay bright.
 VOID_RAMP = [(0.0, "#0c0814"), (0.45, "#6633cc"), (0.7, "#8843ff"), (1.0, "#d3baff")]
-VOID_LIGHT = "#84f"      # #8843ff as a model light: brighter than the armour's, so he shows at night
+# His model light colours everything near him, the player and the held weapon included, so it is a dim,
+# pale violet (the Geode Wraith's): a saturated full-strength one paints them solid blue.
+VOID_LIGHT = "#649"
 # The flame in his neck: the game's own purple void flame (the Void Spectre's hands). A tint cannot
 # purple Fire_Green, whose own texture is green.
 VOID_FLAME = "Void_Spectre_Hands"
@@ -577,6 +579,9 @@ VOIDTAKEN_MODEL_VFX = "Server/Entity/ModelVFX/SeasonsOfOrbis"
 VOIDTAKEN_PARTICLES = "Server/Particles/SeasonsOfOrbis/Voidtaken"
 WARM_HUES = (70.0, 330.0)       # degrees: warm is below the first or above the second
 TINT_KEYS = ("Color", "EntityTopTint", "EntityBottomTint", "HighlightColor", "PostColor")
+# These two colour a burning player's whole model, held item included, so their purple is never
+# brighter (luminance) than the warm colour it replaces. The others light the fire itself.
+MODEL_TINT_KEYS = ("EntityTopTint", "EntityBottomTint")
 # An effect derived from a game effect is a new id, and CommonLib's effect families list the game's
 # effects by id, so the child joins that effect's families through its own Tags. Read from CommonLib's
 # family files (the file name is the family), so no list here can fall behind them.
@@ -584,6 +589,14 @@ EFFECT_FAMILIES = (PACK.parent.parent / "libs" / "ziggfreed-common" / "zc-entity
                    / "resources" / "Server" / "ZiggfreedCommon" / "EffectFamilies")
 EFFECT_FAMILY_TAG = "ZigEffectFamily"
 VOIDTAKEN_LANG = "seasonsoforbis"  # the pack lang file that names his derived effects
+# A player in his fire must still see the fight in first person, and a purple veil lifts a night scene
+# more than the game's dark red does. So the screen overlay keeps to the edges (alpha, 0..1, becomes
+# STRENGTH * alpha ** EDGE: a higher EDGE clears more of the middle), and the pool's filled translucent
+# sprites (RenderMode BlendLinear, the wide floor discs and rings) are drawn at FILL of their opacity.
+# Flames and sparks keep theirs.
+VOID_OVERLAY_STRENGTH = 0.7
+VOID_OVERLAY_EDGE = 1.5
+VOID_FILL_OPACITY = 0.35
 # The vanilla files the fire is derived from (Assets.zip paths, vendored with VANILLA_FILES).
 _TRAP = "Server/Particles/Combat/Fire_Stick/Fire_Trap"
 _STATUS = "Server/Particles/Status_Effect/Fire"
@@ -1976,9 +1989,15 @@ def void_tints(node):
         if key in TINT_KEYS and isinstance(value, str):
             if len(value) != 7 or value[0] != "#":
                 raise ValueError(f"{key}: {value!r} is not a #rrggbb colour")
-            turned = void_fire(np.array([[[*hex_rgb(value), 1.0]]]))
+            warm = np.array([[[*hex_rgb(value), 1.0]]])
+            turned = void_fire(warm)
             if turned is not None:
-                value = "#" + "".join(f"{int(np.rint(c * 255)):02x}" for c in turned[0, 0, :3])
+                rgb = turned[..., :3]
+                if key in MODEL_TINT_KEYS:
+                    rgb = rgb * min(1.0, float(luminance(warm[..., :3])[0, 0] / luminance(rgb)[0, 0]))
+                # A capped tint rounds down, so rounding never lifts it over the game's.
+                whole = np.floor if key in MODEL_TINT_KEYS else np.rint
+                value = "#" + "".join(f"{int(whole(c * 255)):02x}" for c in rgb[0, 0])
         out[key] = void_tints(value)
     return out
 
@@ -1991,6 +2010,16 @@ def families_of(effect_id):
     wanted = effect_id.lower()
     return [f.stem for f in files
             if wanted in (e.lower() for e in json.loads(f.read_text(encoding="utf-8-sig")).get("Effects", []))]
+
+
+def thinned(node, factor):
+    """A copy of a JSON value with every number under an Opacity key multiplied by `factor`."""
+    if isinstance(node, list):
+        return [thinned(v, factor) for v in node]
+    if not isinstance(node, dict):
+        return node
+    return {k: round(v * factor, 3) if k == "Opacity" and isinstance(v, (int, float)) else thinned(v, factor)
+            for k, v in node.items()}
 
 
 def voidtaken_fire(art_dir, vanilla):
@@ -2015,6 +2044,8 @@ def voidtaken_fire(art_dir, vanilla):
         for entry in data["Spawners"]:
             spawner = source(f"{entry['SpawnerId']}.particlespawner")
             turned = void_tints(spawner)
+            if turned.get("RenderMode") == "BlendLinear":
+                turned = thinned(turned, VOID_FILL_OPACITY)
             spawner_id = entry["SpawnerId"]
             if turned != spawner:
                 spawner_id = VOIDTAKEN_PREFIX + spawner_id
@@ -2033,10 +2064,11 @@ def voidtaken_fire(art_dir, vanilla):
              {"Parent": vfx_id, **{k: v for k, v in turned.items() if v != data[k]}})
         return new_id
 
-    def picture(rel, folder):
+    def picture(rel, folder, strength=1.0, edge=1.0):
         turned = void_fire(vanilla[rel].astype(np.float64) / 255.0)
         if turned is None:
             return rel
+        turned[..., 3] = strength * turned[..., 3] ** edge
         new_rel = f"{folder}/{VOIDTAKEN_PREFIX}{rel.rsplit('/', 1)[-1]}"
         images[new_rel] = turned
         return new_rel
@@ -2054,7 +2086,8 @@ def voidtaken_fire(art_dir, vanilla):
     def effect(effect_id):
         data = vanilla[f"Server/Entity/Effects/Status/{effect_id}.json"]
         look = void_tints(data["ApplicationEffects"])
-        look["ScreenEffect"] = picture(look["ScreenEffect"], "ScreenEffects")
+        look["ScreenEffect"] = picture(look["ScreenEffect"], "ScreenEffects",
+                                       VOID_OVERLAY_STRENGTH, VOID_OVERLAY_EDGE)
         look["Particles"] = [{**p, "SystemId": system(p["SystemId"])} for p in look["Particles"]]
         look["ModelVFXId"] = model_vfx(look["ModelVFXId"])
         new_id = VOIDTAKEN_PREFIX + effect_id
@@ -2087,7 +2120,7 @@ def voidtaken_fire(art_dir, vanilla):
     emit(VOIDTAKEN_FIRE_PATCH,
          note.format("Orbis_Boss_Fire_Patch",
                      "The fire the Voidtaken Horseman's thrown bomb leaves: that patch, the same size, length and "
-                     "burn, in void purple. Seasons_Of_Orbis_Voidtaken_Fire_Patch_Spawn lays it."),
+                     "burn, in void purple with its filled discs thinned. Seasons_Of_Orbis_Voidtaken_Fire_Patch_Spawn lays it."),
          {**body, "Effects": steps})
     return outputs, images
 

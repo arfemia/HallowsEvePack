@@ -1,0 +1,17 @@
+{
+  "$Comment": "Orbis_Boss_Fire_Relay for the Voidtaken Horseman: each player in it lays his void-purple patch where they stand. Seasons_Of_Orbis_Voidtaken_Bomb_Projectile opens it.",
+  "Effects": [
+    {
+      "Type": "RunRootInteraction",
+      "Event": "ENTER",
+      "Interval": 0.0,
+      "Delay": 0.0,
+      "RootInteraction": "Root_Seasons_Of_Orbis_Voidtaken_Fire_Patch_At_Feet",
+      "InteractionType": "CollisionEnter",
+      "EquipSlot": 0
+    }
+  ],
+  "TargetTypes": [
+    "Player"
+  ]
+}

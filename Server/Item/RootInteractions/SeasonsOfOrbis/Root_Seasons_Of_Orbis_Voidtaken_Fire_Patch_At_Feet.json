@@ -1,0 +1,6 @@
+{
+  "$Comment": "Run by the Seasons_Of_Orbis_Voidtaken_Fire_Relay volume as the struck player: the void-purple patch spawn with no hit point needed, so it falls back to where that player stands.",
+  "Interactions": [
+    {"Parent": "Seasons_Of_Orbis_Voidtaken_Fire_Patch_Spawn", "RequireHitLocation": false}
+  ]
+}
