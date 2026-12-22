@@ -1,0 +1,66 @@
+{
+  "$Comment": "Written by tools/derive_art.py from Orbis_Boss_Fire_Patch; do not edit by hand. The fire the Voidtaken Horseman's thrown bomb leaves: that patch, the same size, length and burn, in void purple. Seasons_Of_Orbis_Voidtaken_Fire_Patch_Spawn lays it.",
+  "Effects": [
+    {
+      "Type": "PlayVfx",
+      "Event": "VOLUME_CREATE",
+      "Interval": 0.0,
+      "Delay": 0.0,
+      "ParticleSystem": "Seasons_Of_Orbis_Voidtaken_Fire_AoE_Spawn",
+      "Offset": {
+        "X": 0.0,
+        "Y": 0.2,
+        "Z": 0.0
+      },
+      "Anchor": "Volume",
+      "Scale": 1.0,
+      "Rotation": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0
+      },
+      "Duration": 0.0
+    },
+    {
+      "Type": "PlayVfx",
+      "Event": "VOLUME_CREATE",
+      "Interval": 0.0,
+      "Delay": 0.0,
+      "ParticleSystem": "Seasons_Of_Orbis_Voidtaken_Fire_AoE2",
+      "Offset": {
+        "X": 0.0,
+        "Y": 0.2,
+        "Z": 0.0
+      },
+      "Anchor": "Volume",
+      "Scale": 1.0,
+      "Rotation": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0
+      },
+      "Duration": 0.0
+    },
+    {
+      "Type": "EntityEffect",
+      "Event": "TICK",
+      "Interval": 1.0,
+      "Delay": 0.0,
+      "Effect": "Seasons_Of_Orbis_Voidtaken_Burn",
+      "Mode": "Apply",
+      "Duration": -1.0
+    },
+    {
+      "Type": "CancelParticles",
+      "Event": "VOLUME_CREATE",
+      "Interval": 0.0,
+      "Delay": 9.8,
+      "ParticleSystems": [
+        "Seasons_Of_Orbis_Voidtaken_Fire_AoE2"
+      ]
+    }
+  ],
+  "TargetTypes": [
+    "Player"
+  ]
+}

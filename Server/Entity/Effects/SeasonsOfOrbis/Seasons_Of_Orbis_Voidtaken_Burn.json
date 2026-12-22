@@ -1,0 +1,24 @@
+{
+  "$Comment": "Written by tools/derive_art.py from the game's Burn effect; do not edit by hand. What the Voidtaken Horseman's patch puts on a player: Burn with its tints, screen overlay, flames, sheen and buff bar icon in void purple. Parent keeps its damage, length and rules; Tags keeps it in Burn's effect families, so whatever clears or counts those reaches it.",
+  "Parent": "Burn",
+  "ApplicationEffects": {
+    "EntityBottomTint": "#160d27",
+    "EntityTopTint": "#763be4",
+    "ScreenEffect": "ScreenEffects/Seasons_Of_Orbis_Voidtaken_Fire.png",
+    "WorldSoundEventId": "SFX_Effect_Burn_World",
+    "LocalSoundEventId": "SFX_Effect_Burn_Local",
+    "Particles": [
+      {
+        "SystemId": "Seasons_Of_Orbis_Voidtaken_Effect_Fire"
+      }
+    ],
+    "ModelVFXId": "Seasons_Of_Orbis_Voidtaken_Burn_VFX"
+  },
+  "StatusEffectIcon": "Icons/StatusEffects/Seasons_Of_Orbis_Voidtaken_Burn.png",
+  "Tags": {
+    "ZigEffectFamily": [
+      "Burning",
+      "Dot"
+    ]
+  }
+}

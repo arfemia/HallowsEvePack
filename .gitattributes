@@ -4,3 +4,6 @@
 # Written by tools/derive_art.py, whose --check compares bytes.
 Server/Models/Seasons_Of_Orbis/NPC/Seasons_Of_Orbis_Voidtaken_Horseman_Mounted.json text eol=lf
 Common/NPC/Christmas/Sleigh/Animations/Rest.blockyanim text eol=lf
+Server/Particles/SeasonsOfOrbis/Voidtaken/* text eol=lf
+Server/**/Seasons_Of_Orbis_Voidtaken_Fire_Patch.json text eol=lf
+Server/**/Seasons_Of_Orbis_Voidtaken_Burn*.json text eol=lf
