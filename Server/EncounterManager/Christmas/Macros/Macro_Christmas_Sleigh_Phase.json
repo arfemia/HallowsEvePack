@@ -13,15 +13,17 @@
     "shows every member Moment.",
     "",
     "With OpenMoment and JamMoment named, it also teaches the snowball jam as it happens: every member is",
-    "shown the first the first time the sleigh wears Christmas_Sleigh_Gun_Ready (its present is open and a",
-    "snowball would jam the gun), and the second the first time it wears Christmas_Sleigh_Jammed, each",
-    "once per try.",
+    "shown the first the first time the sleigh, or in the last phase its wreck, wears",
+    "Christmas_Sleigh_Gun_Ready (its present is open and a snowball would jam the gun), and the second the",
+    "first time the sleigh wears Christmas_Sleigh_Jammed, each once per try. A phase that names OpenMoment",
+    "needs its own OpenFlag.",
     "",
     "With LandedFlag named, the phase also lands him: the transition into it left him invulnerable, and",
-    "LandingSeconds later he can be hurt again and ClearInteraction runs once more where he stands. Keep",
-    "LandingSeconds over the falling sleigh's TimeLimit and ClimbTime together. The swap to the",
-    "falling sleigh already ends any sweep still running, so this second clear is only a safety, in case",
-    "anything left plating on him. With LandedFlag empty nothing of the",
+    "LandingSeconds later he can be hurt again and ClearInteraction runs once more where he stands. The",
+    "falling sleigh already lets him be hurt as he climbs out, so LandingSeconds is the last word, for a",
+    "crash that went wrong: keep it over the reeling sleigh's TimeLimit with the falling sleigh's",
+    "TimeLimit and ClimbTime. The swap of form already ends any sweep still running, so this second",
+    "clear is only a safety too, in case anything left plating on him. With LandedFlag empty nothing of the",
     "landing runs. Give each phase its own ArmedFlag, LandedFlag and LandingTimer,",
     "and clear every flag here in Macro_Christmas_Sleigh_Reset, so the next try plays them again."
   ],
@@ -88,6 +90,10 @@
     "OpenMoment": {
       "Value": "",
       "Description": "The FeedbackMoment every member is shown the first time the present opens and its gun can be jammed. Empty shows nothing."
+    },
+    "OpenFlag": {
+      "Value": "Christmas_Sleigh_Open_Told",
+      "Description": "The flag that marks OpenMoment as shown. Give each phase that names one its own."
     },
     "JamMoment": {
       "Value": "",
@@ -192,14 +198,17 @@
           "Sensors": [
             {
               "Type": "Flag",
-              "Name": "Christmas_Sleigh_Open_Told",
+              "Name": { "Compute": "OpenFlag" },
               "Set": false
             },
             {
-              "Type": "Target",
-              "TargetSlot": "Boss",
+              "Type": "Mob",
               "Range": { "Compute": "Range" },
               "Filters": [
+                {
+                  "Type": "NPCGroup",
+                  "IncludeGroups": [ "Christmas_Sleigh_Group", "Christmas_Sleigh_Prop_Group" ]
+                },
                 {
                   "Type": "EntityEffect",
                   "EffectId": "Christmas_Sleigh_Gun_Ready"
@@ -211,7 +220,7 @@
         "Actions": [
           {
             "Type": "SetFlag",
-            "Name": "Christmas_Sleigh_Open_Told"
+            "Name": { "Compute": "OpenFlag" }
           },
           {
             "Type": "ZigFeedback",

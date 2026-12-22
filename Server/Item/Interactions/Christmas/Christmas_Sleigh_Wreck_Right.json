@@ -1,0 +1,35 @@
+{
+  "$Comment": "A volley from the wrecked sleigh's gun over the east half of the camp, turning right: the wreck (Christmas_Sleigh_Parked) starts it with the NPC Attack action (Root_Christmas_Sleigh_Wreck_Right), and it is the gun sweep of Christmas_Sleigh_Sweep_Right cut in half. In order: Christmas_Sleigh_Gun_Open (the present opens, a snowball can jam the gun, and the barrels whine up to speed, 2 seconds), then half a turn while one barrel fires six shots 30 degrees apart, the first as the gun passes 15 degrees, then Christmas_Sleigh_Gun_Close. The shots are the sweep's own configs, the ones its left barrel fires, so nothing is fired straight north or south. The rings for them light from Christmas_Sleigh_Wreck_Rings; tools/test_sleigh_guns.py holds the two together. A snowball cuts it short (Christmas_Sleigh_Jam_Hit), and the wreck then shuts the present. Christmas_Sleigh_Wreck_Left is the other half.",
+  "Type": "Serial",
+  "Interactions": [
+    "Christmas_Sleigh_Gun_Open",
+    {
+      "Type": "Parallel",
+      "Effects": {"ItemPlayerAnimationsId": "Christmas_Sleigh", "ItemAnimationId": "Spin_Right"},
+      "Interactions": [
+        {
+          "Interactions": [
+            {
+              "Type": "Serial",
+              "Interactions": [
+                {"Type": "Simple", "RunTime": 0.0833},
+                {"Parent": "Christmas_Sleigh_Wreck_Barrel", "Config": "Christmas_Sleigh_Shot_Y345"},
+                {"Parent": "Christmas_Sleigh_Wreck_Barrel", "Config": "Christmas_Sleigh_Shot_Y315"},
+                {"Parent": "Christmas_Sleigh_Wreck_Barrel", "Config": "Christmas_Sleigh_Shot_Y285"},
+                {"Parent": "Christmas_Sleigh_Wreck_Barrel", "Config": "Christmas_Sleigh_Shot_Y255"},
+                {"Parent": "Christmas_Sleigh_Wreck_Barrel", "Config": "Christmas_Sleigh_Shot_Y225"},
+                {"Parent": "Christmas_Sleigh_Wreck_Barrel", "Config": "Christmas_Sleigh_Shot_Y195"}
+              ]
+            }
+          ]
+        },
+        {
+          "Interactions": [
+            {"Type": "Simple", "RunTime": 1.0}
+          ]
+        }
+      ]
+    },
+    "Christmas_Sleigh_Gun_Close"
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "$Comment": "Santa's stolen sleigh shot down, the form between its gun form and the Thief Chief on foot: the Thieves' Camp fight swaps it in at 35% health (Christmas_Sleigh_Encounter, Phase3Transition), and it swaps itself to the chief. It is the game's own way to carry a boss from one phase to the next (the Gobliterator's SawTransition role), a Generic role that does one thing. It has no wings here: its one motion is a Walk controller, so it drops straight down from wherever it was. As it starts, its engine howls and a ring lights on the ground below; when it strikes, it explodes and throws back every player within 5 blocks (Root_Christmas_Sleigh_Crash); ClimbTime later Santa's sleigh stands wrecked just behind the spot (WreckRole) and it becomes the chief (NextRole), climbing out in front of the wreck. TimeLimit is the longest the drop may last: past it the crash comes where the sleigh is, on the ground or not, so a sleigh caught on a roof or a tree can never hold up the fight. The fight's script leaves it unhurt until its LandingSeconds are over (Christmas_Sleigh_Encounter, Phase3Behavior), so one rule ties the three numbers: TimeLimit and ClimbTime together stay under LandingSeconds, or a sleigh still falling can be hurt (tools/test_sleigh_guns.py checks it). MaxHealth equals the other forms', since its health carries across; it never heals. It is in Christmas_Sleigh_Group with them, so the fight keeps hold of it and clears it on a reset.",
+  "$Comment": "Santa's stolen sleigh shot down, the form that drops: Christmas_Sleigh_Reeling, the form the Thieves' Camp fight swaps in at 35% health, becomes it over the camp's centre, and it swaps itself to the Thief Chief on foot. It is the game's own way to carry a boss from one phase to the next (the Gobliterator's SawTransition role), a Generic role that does one thing. It has no wings here: its one motion is a Walk controller, so it drops straight down from wherever it was. As it starts, its engine howls and a ring lights on the ground below; when it strikes, it explodes and throws back every player within 5 blocks (Root_Christmas_Sleigh_Crash); ClimbTime later Santa's sleigh stands wrecked just behind the spot (WreckRole) and it becomes the chief (NextRole), climbing out in front of the wreck, and he can be hurt from then on. The wreck's gun still fires (Christmas_Sleigh_Parked), but only when the sleigh came down within ArmedRange of the camp's centre: farther out its shots could reach the spot players arrive at, so there the wreck starts in its Quiet state, which never fires. TimeLimit is the longest the drop may last: past it the crash comes where the sleigh is, on the ground or not, so a sleigh caught on a roof or a tree can never hold up the fight. The fight's script leaves it unhurt until its LandingSeconds are over (Christmas_Sleigh_Encounter, Phase3Behavior), so one rule ties the numbers: the reeling sleigh's TimeLimit with TimeLimit and ClimbTime here stay under LandingSeconds, or a sleigh still falling can be hurt (tools/test_sleigh_guns.py checks it). MaxHealth equals the other forms', since its health carries across; it never heals. It is in Christmas_Sleigh_Group with them, so the fight keeps hold of it and clears it on a reset.",
   "Type": "Generic",
   "Parameters": {
     "LeastFall": {
@@ -8,11 +8,15 @@
     },
     "TimeLimit": {
       "Value": [ 2.3, 2.3 ],
-      "Description": "Seconds after which the crash comes wherever the sleigh is; a drop from the top of its flight takes about 2. With ClimbTime it must stay under the fight's LandingSeconds."
+      "Description": "Seconds after which the crash comes wherever the sleigh is; a drop from the top of its flight takes about 2. With ClimbTime and the reeling sleigh's TimeLimit it must stay under the fight's LandingSeconds."
     },
     "ClimbTime": {
       "Value": [ 0.6, 0.6 ],
-      "Description": "Seconds from the crash to the chief standing in front of the wreck. With TimeLimit it must stay under the fight's LandingSeconds."
+      "Description": "Seconds from the crash to the chief standing in front of the wreck. With TimeLimit and the reeling sleigh's TimeLimit it must stay under the fight's LandingSeconds."
+    },
+    "ArmedRange": {
+      "Value": 5,
+      "Description": "How near the camp's centre, in blocks, it has to come down for the wreck's gun to keep firing."
     },
     "WreckRole": {
       "Value": "Christmas_Sleigh_Parked",
@@ -42,16 +46,21 @@
   "DropList": "Empty",
   "Instructions": [
     {
-      "$Comment": "Once, as it is hit: no healing, whatever its gun was doing stops (the last animation of a jam or a sweep would hold otherwise), the drop's two clocks, and the engine howls.",
+      "$Comment": "Once, as it starts to drop: no healing, the drop's two clocks, and the engine howls.",
       "Continue": true,
       "Sensor": { "Type": "Any", "Once": true },
       "Actions": [
         { "Type": "SetHealthRegen", "EnableRegen": false },
-        { "Type": "PlayAnimation", "Slot": "Action" },
         { "Type": "TimerStart", "Name": "Christmas_Sleigh_Fall_Least", "StartValueRange": { "Compute": "LeastFall" }, "RestartValueRange": { "Compute": "LeastFall" } },
         { "Type": "TimerStart", "Name": "Christmas_Sleigh_Fall_Limit", "StartValueRange": { "Compute": "TimeLimit" }, "RestartValueRange": { "Compute": "TimeLimit" } },
         { "Type": "PlaySound", "SoundEventId": "SFX_Gobliterator_Control_Loss_A" }
       ]
+    },
+    {
+      "$Comment": "The camp's centre on the floor, 6 blocks south of the marker the sleigh rose at, its leash point.",
+      "Continue": true,
+      "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "Leash", "Range": 0.1 }, "Offset": [ 0, 0, 6 ] },
+      "Actions": [ { "Type": "StorePosition", "Slot": "Christmas_Sleigh_Crash_Centre" } ]
     },
     {
       "$Comment": "Once: a ring on the ground below, as wide as the crash throws players (Christmas_Sleigh_Crash, Range).",
@@ -97,7 +106,7 @@
       ]
     },
     {
-      "$Comment": "The wreck, a little behind where it struck (SpawnDirection 180 is straight behind). If nothing can stand there it is left out and the chief comes all the same.",
+      "$Comment": "The wreck, a little behind where it struck (SpawnDirection 180 is straight behind), its gun still firing near the centre and quiet anywhere else. If nothing can stand there it is left out and the chief comes all the same.",
       "Continue": true,
       "Sensor": {
         "Type": "And",
@@ -107,19 +116,22 @@
           { "Type": "Timer", "Name": "Christmas_Sleigh_Climb", "State": "Stopped" }
         ]
       },
-      "Actions": [
+      "Instructions": [
         {
-          "Type": "Spawn",
-          "Kind": { "Compute": "WreckRole" },
-          "SpawnDirection": 180,
-          "SpawnAngle": 60,
-          "DistanceRange": [ 2, 2 ],
-          "CountRange": [ 1, 1 ]
+          "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Crash_Centre", "Range": { "Compute": "ArmedRange" } },
+          "Actions": [
+            { "Type": "Spawn", "Kind": { "Compute": "WreckRole" }, "SpawnState": "Wait", "SpawnDirection": 180, "SpawnAngle": 60, "DistanceRange": [ 2, 2 ], "CountRange": [ 1, 1 ] }
+          ]
+        },
+        {
+          "Actions": [
+            { "Type": "Spawn", "Kind": { "Compute": "WreckRole" }, "SpawnState": "Quiet", "SpawnDirection": 180, "SpawnAngle": 60, "DistanceRange": [ 2, 2 ], "CountRange": [ 1, 1 ] }
+          ]
         }
       ]
     },
     {
-      "$Comment": "The chief climbs out.",
+      "$Comment": "The chief climbs out, and can be hurt again: the fight's swap at 35% left him unhurt, and that carries across a change of form.",
       "Continue": true,
       "Sensor": {
         "Type": "And",
@@ -129,6 +141,7 @@
         ]
       },
       "Actions": [
+        { "Type": "SetInvulnerable", "Invulnerable": false },
         { "Type": "Role", "Role": { "Compute": "NextRole" } }
       ]
     },

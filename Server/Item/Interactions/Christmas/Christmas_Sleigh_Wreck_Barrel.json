@@ -1,0 +1,6 @@
+{
+  "$Comment": "One shot from the wrecked sleigh's gun, the step its volleys (Christmas_Sleigh_Wreck_Left and _Right) take as Parent and give their own Config: the left barrel's shot from the air (Christmas_Sleigh_Fire_Barrel_Left), the only barrel still working, at half the pace. Unlike in the air, the wreck's own tilt counts (IgnorePitch off): it looks 10 degrees up (Christmas_Sleigh_Parked), which lifts shots aimed 20 degrees down to 10. RunTime is the wait before the next shot, a sixth of a second, in which the gun turns the 30 degrees between them.",
+  "Parent": "Christmas_Sleigh_Fire_Barrel_Left",
+  "IgnorePitch": false,
+  "RunTime": 0.1667
+}
