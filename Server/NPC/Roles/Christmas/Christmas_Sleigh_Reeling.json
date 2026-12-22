@@ -1,14 +1,18 @@
 {
-  "$Comment": "Santa's stolen sleigh hit for the last time, still in the air: the first half of the crash. The Thieves' Camp fight swaps it in at 35% health (Christmas_Sleigh_Encounter, Phase3Transition). It lurches upward for RiseTime trailing black smoke, clear of the heaps of presents, then flies to CrashHeight above the camp's centre and becomes Christmas_Sleigh_Falling, which drops it there. Coming down in the middle is what keeps the wreck's gun (Christmas_Sleigh_Parked) clear of the spot players arrive at. TimeLimit is the longest it may take: past it the sleigh drops wherever it is, so one caught on a roof or a tree never holds up the fight, and the falling sleigh leaves a wreck that does not fire if that is far from the centre. The fight leaves it unhurt until its LandingSeconds are over, so TimeLimit here with the falling sleigh's own TimeLimit and ClimbTime stay under them (tools/test_sleigh_guns.py checks it, and flies the way in). A Generic role that does one thing, like the falling sleigh, flying on the numbers of the game's Template_Flying_Aggressive but faster, and never higher than the sleigh flies in the fight (MaxHeightOverGround, Christmas_Sleigh's MotionFlyMaxHeightAboveGround), so the camp's lid stays clear of both. MaxHealth equals the other forms', since its health carries across; it never heals. It is in Christmas_Sleigh_Group with them.",
+  "$Comment": "Santa's stolen sleigh hit for the last time, still in the air: the first half of the crash. The Thieves' Camp fight swaps it in at 35% health (Christmas_Sleigh_Encounter, Phase3Transition). Trailing black smoke, it climbs straight up until it is ClearHeight above the floor, clear of the heaps of presents, then flies to CrashHeight above the camp's centre and becomes Christmas_Sleigh_Falling, which drops it there. Coming down in the middle is what keeps the wreck's gun (Christmas_Sleigh_Parked) clear of the spot players arrive at. TimeLimit is the longest it may take: past it the sleigh drops wherever it is, so one caught under something that hangs over the floor never holds up the fight, and the falling sleigh leaves a wreck that does not fire if that is far from the centre. The fight leaves it unhurt until its LandingSeconds are over, so TimeLimit here with the falling sleigh's own TimeLimit and ClimbTime stay under them (tools/test_sleigh_guns.py checks it, and flies the way in). A Generic role that does one thing, like the falling sleigh, flying on the numbers of the game's Template_Flying_Aggressive but faster. Its controller's MaxHeightOverGround does not hold it down: a Seek with DesiredAltitudeWeight 0, as both of its own have, flies to its point at any height. What keeps it under the camp's lid is that it only climbs while it is lower than ClearHeight. MaxHealth equals the other forms', since its health carries across; it never heals. It is in Christmas_Sleigh_Group with them.",
   "Type": "Generic",
   "Parameters": {
-    "RiseTime": {
+    "ReelTime": {
       "Value": [ 1.2, 1.2 ],
-      "Description": "Seconds it lurches upward before it heads for the centre. Shorter, and a sleigh hit low beside a heap of presents flies into the heap and hangs there."
+      "Description": "The least time it reels, in seconds, even when it is hit right over the centre."
+    },
+    "ClearHeight": {
+      "Value": 8,
+      "Description": "Blocks above the floor below which it climbs before anything else. Keep it under CrashHeight. Much lower, and a sleigh hit beside a heap of presents or a cliff flies into it and hangs there."
     },
     "RiseHeight": {
       "Value": 12,
-      "Description": "Blocks above where it was hit that it lurches toward. It turns for the centre long before it gets there; higher is a steeper lurch."
+      "Description": "Blocks above where it was hit to the point it climbs toward. It turns for the centre at ClearHeight, long before it gets there; keep this at least 3 more than ClearHeight, or it slows down on the way up."
     },
     "CrashHeight": {
       "Value": 9,
@@ -60,12 +64,12 @@
         { "Type": "SetHealthRegen", "EnableRegen": false },
         { "Type": "PlayAnimation", "Slot": "Action" },
         { "Type": "PlaySound", "SoundEventId": "SFX_Gobliterator_Stagger" },
-        { "Type": "TimerStart", "Name": "Christmas_Sleigh_Reel_Rise", "StartValueRange": { "Compute": "RiseTime" }, "RestartValueRange": { "Compute": "RiseTime" } },
+        { "Type": "TimerStart", "Name": "Christmas_Sleigh_Reel_Least", "StartValueRange": { "Compute": "ReelTime" }, "RestartValueRange": { "Compute": "ReelTime" } },
         { "Type": "TimerStart", "Name": "Christmas_Sleigh_Reel_Limit", "StartValueRange": { "Compute": "TimeLimit" }, "RestartValueRange": { "Compute": "TimeLimit" } }
       ]
     },
     {
-      "$Comment": "Once: the point it lurches toward, straight above where it was hit.",
+      "$Comment": "Once: the point it climbs toward, straight above where it was hit.",
       "Continue": true,
       "Sensor": { "Type": "AdjustPosition", "Once": true, "Sensor": { "Type": "Self", "Filters": [] }, "Offset": { "Compute": "[ 0, RiseHeight, 0 ]" } },
       "Actions": [ { "Type": "StorePosition", "Slot": "Christmas_Sleigh_Reel_Top" } ]
@@ -77,6 +81,12 @@
       "Actions": [ { "Type": "StorePosition", "Slot": "Christmas_Sleigh_Reel_Centre" } ]
     },
     {
+      "$Comment": "How high it is over the floor, read as its distance from a point 1000 blocks straight below the centre: anywhere in the camp the two differ by no more than about half a block.",
+      "Continue": true,
+      "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "Leash", "Range": 0.1 }, "Offset": [ 0, -1000, 6 ] },
+      "Actions": [ { "Type": "StorePosition", "Slot": "Christmas_Sleigh_Reel_Deep" } ]
+    },
+    {
       "$Comment": "Over the centre, or out of time: it drops.",
       "Continue": true,
       "Sensor": {
@@ -86,7 +96,7 @@
           {
             "Type": "And",
             "Sensors": [
-              { "Type": "Timer", "Name": "Christmas_Sleigh_Reel_Rise", "State": "Stopped" },
+              { "Type": "Timer", "Name": "Christmas_Sleigh_Reel_Least", "State": "Stopped" },
               { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Reel_Centre", "Range": { "Compute": "CrashReach" } }
             ]
           }
@@ -97,8 +107,8 @@
       ]
     },
     {
-      "$Comment": "Up first.",
-      "Sensor": { "Type": "Timer", "Name": "Christmas_Sleigh_Reel_Rise", "State": "Running" },
+      "$Comment": "Lower than ClearHeight: up first.",
+      "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Reel_Deep", "Range": { "Compute": "1000 + ClearHeight" } },
       "Instructions": [
         {
           "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Reel_Top", "Range": 200 },
