@@ -122,6 +122,7 @@ import copy
 import io
 import json
 import math
+import re
 import sys
 import zipfile
 from pathlib import Path
@@ -582,6 +583,7 @@ TINT_KEYS = ("Color", "EntityTopTint", "EntityBottomTint", "HighlightColor", "Po
 EFFECT_FAMILIES = (PACK.parent.parent / "libs" / "ziggfreed-common" / "zc-entity" / "src" / "main"
                    / "resources" / "Server" / "ZiggfreedCommon" / "EffectFamilies")
 EFFECT_FAMILY_TAG = "ZigEffectFamily"
+VOIDTAKEN_LANG = "seasonsoforbis"  # the pack lang file that names his derived effects
 # The vanilla files the fire is derived from (Assets.zip paths, vendored with VANILLA_FILES).
 _TRAP = "Server/Particles/Combat/Fire_Stick/Fire_Trap"
 _STATUS = "Server/Particles/Status_Effect/Fire"
@@ -2039,18 +2041,28 @@ def voidtaken_fire(art_dir, vanilla):
         images[new_rel] = turned
         return new_rel
 
+    def name_key(effect_id):
+        """The full lang key a derived effect is named by (the client looks a Name up exactly as
+        written). An effect with its own buff bar icon must name its tile (R67), so a key the en-US
+        file does not carry stops the run."""
+        key = f"effect.{effect_id.lower()}.name"
+        lang = art_dir.parent / f"Server/Languages/en-US/{VOIDTAKEN_LANG}.lang"
+        if not re.search(rf"(?m)^{re.escape(key)}[ \t]*=[ \t]*\S", lang.read_text(encoding="utf-8-sig")):
+            raise ValueError(f"{effect_id} has its own StatusEffectIcon, so it needs a Name: add {key} to {lang}")
+        return f"{VOIDTAKEN_LANG}.{key}"
+
     def effect(effect_id):
         data = vanilla[f"Server/Entity/Effects/Status/{effect_id}.json"]
         look = void_tints(data["ApplicationEffects"])
         look["ScreenEffect"] = picture(look["ScreenEffect"], "ScreenEffects")
         look["Particles"] = [{**p, "SystemId": system(p["SystemId"])} for p in look["Particles"]]
         look["ModelVFXId"] = model_vfx(look["ModelVFXId"])
-        body = {"Parent": effect_id, "ApplicationEffects": look,
+        new_id = VOIDTAKEN_PREFIX + effect_id
+        body = {"Parent": effect_id, "Name": name_key(new_id), "ApplicationEffects": look,
                 "StatusEffectIcon": picture(data["StatusEffectIcon"], "Icons/StatusEffects")}
         families = families_of(effect_id)
         if families:
             body["Tags"] = {EFFECT_FAMILY_TAG: families}
-        new_id = VOIDTAKEN_PREFIX + effect_id
         emit(f"{VOIDTAKEN_EFFECTS}/{new_id}.json",
              note.format(f"the game's {effect_id} effect",
                          f"What the Voidtaken Horseman's patch puts on a player: {effect_id} with its tints, screen "

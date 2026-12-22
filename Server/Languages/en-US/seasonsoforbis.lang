@@ -85,6 +85,9 @@ dungeon.seasons_of_orbis_restless_graveyard.cost_hint = Skeletons drop bone frag
 dungeon.seasons_of_orbis_restless_graveyard.confirm = Burn the Bones
 notify.seasons_of_orbis_voidtaken_rides = The Voidtaken Horseman rides!
 notify.seasons_of_orbis_voidtaken_rides.sub = Keep off the glowing rings. He comes back stronger every time.
+# His ground fire's buff-bar tile name. Its effect's Name is this key in full (seasonsoforbis.effect...),
+# written by tools/derive_art.py, which refuses to write the effect without this line.
+effect.seasons_of_orbis_voidtaken_burn.name = Voidfire
 factor.seasons_of_orbis_restless_graveyard.best_wave = a best wave in the Restless Graveyard of
 # The header of its own corner of the Seasons achievements, beside the ladder.
 achievement.category.seasons.restless_graveyard = The Restless Graveyard
