@@ -1,0 +1,45 @@
+{
+  "$Comment": "Written by tools/derive_art.py from Hallows_Eve_Headless_Horseman_Mounted; do not edit by hand. The Voidtaken Horseman in the saddle: that model with every green turned the void's purple. Parent keeps his horse, size and animations; Texture and DefaultAttachments name the void copies of the textures that held green (an attachment list replaces its parent's whole, so all of it is written); the flame in his neck is the game's void flame and Light the void's violet. Change a colour in the tool and rerun it.",
+  "Parent": "Hallows_Eve_Headless_Horseman_Mounted",
+  "Texture": "NPC/Seasons_Of_Orbis/Voidtaken_Horseman/Texture_black_horse_Void.png",
+  "DefaultAttachments": [
+    {
+      "Model": "NPC/Hallows_Eve/Headless_Horseman/Horse/Armor.blockymodel",
+      "Texture": "NPC/Seasons_Of_Orbis/Voidtaken_Horseman/Armor_black_Void.png"
+    },
+    {
+      "Model": "NPC/Hallows_Eve/Headless_Horseman/Horse/Mane.blockymodel",
+      "Texture": "NPC/Seasons_Of_Orbis/Voidtaken_Horseman/Mane_rotted_Void.png"
+    },
+    {
+      "Model": "NPC/Hallows_Eve/Headless_Horseman/Horseman_Rider.blockymodel",
+      "Texture": "NPC/Undead/Skeleton/Models/Model_Textures/Burnt.png"
+    },
+    {
+      "Model": "NPC/Hallows_Eve/Headless_Horseman/Horseman_Rider_Chest.blockymodel",
+      "Texture": "NPC/Seasons_Of_Orbis/Voidtaken_Horseman/Chest_Texture_Void.png"
+    },
+    {
+      "Model": "NPC/Hallows_Eve/Headless_Horseman/Horseman_Rider_Legs.blockymodel",
+      "Texture": "Items/Hallows_Eve/Horseman_Armor/Legs_Texture.png"
+    },
+    {
+      "Model": "NPC/Hallows_Eve/Headless_Horseman/Horseman_Rider_Hands.blockymodel",
+      "Texture": "Items/Hallows_Eve/Horseman_Armor/Hands_Texture.png"
+    },
+    {
+      "Model": "NPC/Hallows_Eve/Headless_Horseman/Horseman_Rider_Lantern.blockymodel",
+      "Texture": "Items/Hallows_Eve/Jack_Lantern/Jack_Lantern_Texture.png"
+    }
+  ],
+  "Particles": [
+    {
+      "SystemId": "Void_Spectre_Hands",
+      "TargetNodeName": "Fire",
+      "Scale": 0.55
+    }
+  ],
+  "Light": {
+    "Color": "#84f"
+  }
+}

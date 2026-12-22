@@ -1,3 +1,6 @@
 *.blockymodel text eol=lf
 *.py text eol=lf
 *.png binary
+# Written by tools/derive_art.py, whose --check compares bytes.
+Server/Models/Seasons_Of_Orbis/NPC/Seasons_Of_Orbis_Voidtaken_Horseman_Mounted.json text eol=lf
+Common/NPC/Christmas/Sleigh/Animations/Rest.blockyanim text eol=lf

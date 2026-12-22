@@ -25,7 +25,7 @@
     "Lap: eight points 7 blocks from the fountain's centre and 8 blocks up, 2 over its brazier, round",
     "in order for LapTime, about one or two laps. Swoop: the game's own Charge on a flier, shaped like its",
     "Gobliterator's dash: half a second locked on to his target, then a one-second wind-up in which",
-    "his horse rears and screams and he glows (Hallows_Eve_Horseman_Swoop_Glow) while a warning ring",
+    "his horse rears and screams and he glows (SwoopGlow, Hallows_Eve_Horseman_Swoop_Glow as written) while a warning ring",
     "(Feastmaster_Slam_Warning) lights on the ground where his target stands, then he charges at 20",
     "blocks a second straight down through that spot, which a wind-up that never turns",
     "(WindingUpRelativeTurnSpeed 0) keeps true, until the ground stops him, and fights low from",
@@ -166,6 +166,10 @@
     "LineDrop": {
       "Value": "Root_Hallows_Eve_Horseman_Line_Drop",
       "Description": "The root interaction dropped onto each ring of a bomb pass. It should fall from high above, about 2 seconds."
+    },
+    "SwoopGlow": {
+      "Value": "Hallows_Eve_Horseman_Swoop_Glow",
+      "Description": "The entity effect he glows with as he winds up a swoop."
     },
     "UnstickTime": {
       "Value": [ 1, 1 ],
@@ -579,7 +583,7 @@
                     "Actions": [
                       { "Type": "PlayAnimation", "Animation": "Alerted", "Slot": "Action" },
                       { "Type": "PlaySound", "SoundEventId": "SFX_Horse_Death" },
-                      { "Type": "ApplyEntityEffect", "UseTarget": false, "EntityEffect": "Hallows_Eve_Horseman_Swoop_Glow" }
+                      { "Type": "ApplyEntityEffect", "UseTarget": false, "EntityEffect": { "Compute": "SwoopGlow" } }
                     ]
                   },
                   {

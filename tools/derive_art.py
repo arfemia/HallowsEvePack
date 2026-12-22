@@ -80,6 +80,10 @@ What it writes (pack-relative):
       their icons are the game's wool icons recoloured the same way.
   Common/Icons/ItemsGenerated/Christmas_*.png           the Toy Sleigh's, the Iron Reindeer Figure's and the
       sleigh driver's gear's icons.
+  Common/NPC/Seasons_Of_Orbis/Voidtaken_Horseman/       the Voidtaken Horseman's textures: a void purple copy
+      (VOID_RAMP) of each texture the Horseman's mounted Model JSON names that holds any green; and, beside
+      Common/, his own Model JSON (VOIDTAKEN_MOUNTED_MODEL), written from that one with those copies, the
+      void flame and the violet light.
 
 What it reads from the pack and never writes: the artist's hand-made Headless Horseman art, copied
 into Common/ as it came. Common/Items/Hallows_Eve/Horseman_Armor/ holds his armour (the collar
@@ -531,6 +535,27 @@ TROPHY_PLINTH_SIDE_AT = (384, 128)      # its four sides: a 32x4 strip, gold alo
 K_TROPHY = 0.125                        # the horse rig is about 177 px tall: 1/8 stands it ~0.7 block high
 TROPHY_PLINTH_HEIGHT = 3                # px; block models are 32 px to the block
 TROPHY_PLINTH_MARGIN = 4                # px of plinth left around the horse, in all
+
+# --- the Voidtaken Horseman: the mounted Horseman with every green of his turned void purple -----
+# His Model JSON is written from the Horseman's mounted one, so a new attachment or a repainted texture
+# reaches him on the next run: each texture that model names which holds any green gets a void copy
+# (voidtaken_recolour), and one without keeps the Horseman's file.
+HORSEMAN_MOUNTED_MODEL = "Server/Models/Hallows_Eve/NPC/Hallows_Eve_Headless_Horseman_Mounted.json"
+VOIDTAKEN_MOUNTED_MODEL = ("Server/Models/Seasons_Of_Orbis/NPC/"
+                           "Seasons_Of_Orbis_Voidtaken_Horseman_Mounted.json")
+VOIDTAKEN_ART = "NPC/Seasons_Of_Orbis/Voidtaken_Horseman"
+# The pack's one void purple: #6633cc is the Light of the Voidtaken armour ("#63c"), #8843ff and #d3baff
+# the two colours of the game's Dungeon_Goblin_Void_Glow that his ward already wears. A green pixel takes
+# the ramp's colour at its own brightness, so dark cloth stays dark and the eyes and ember stay bright.
+VOID_RAMP = [(0.0, "#0c0814"), (0.45, "#6633cc"), (0.7, "#8843ff"), (1.0, "#d3baff")]
+VOID_LIGHT = "#84f"      # #8843ff as a model light: brighter than the armour's, so he shows at night
+# The flame in his neck: the game's own purple void flame (the Void Spectre's hands). A tint cannot
+# purple Fire_Green, whose own texture is green.
+VOID_FLAME = "Void_Spectre_Hands"
+GREEN_FLAME = "Fire_Green"      # the one particle swapped for it; any other the Horseman wears passes through
+GREEN_HUES = (50.0, 180.0)      # degrees: yellow-green through blue-green
+GREEN_MIN_SATURATION = 0.1
+GREEN_MIN_VALUE = 0.04
 
 # --- the Horseman's Reins: the vanilla leather strap model, on a black leather texture ---------
 REINS_TEXTURE = f"{HE_ITEMS}/Horsemans_Reins/Horsemans_Reins_Texture.png"
@@ -1827,6 +1852,63 @@ def geode_wraith_texture(texture):
     return rgba
 
 
+def voidtaken_recolour(texture):
+    """The texture with every green pixel turned the void's purple by its own brightness (VOID_RAMP),
+    or None when it holds no green."""
+    rgba = texture.astype(np.float64) / 255.0
+    hsv = rgb_to_hsv(rgba[..., :3])
+    hue = hsv[..., 0] * 360.0
+    green = ((rgba[..., 3] > 0) & (hue >= GREEN_HUES[0]) & (hue <= GREEN_HUES[1])
+             & (hsv[..., 1] > GREEN_MIN_SATURATION) & (hsv[..., 2] > GREEN_MIN_VALUE))
+    if not green.any():
+        return None
+    rgba[..., :3] = np.where(green[..., None], ramp(luminance(rgba[..., :3]), VOID_RAMP), rgba[..., :3])
+    return rgba
+
+
+def voidtaken_horseman(art_dir, vanilla):
+    """The Voidtaken Horseman's mounted look, from the Horseman's own Model JSON beside `art_dir`:
+    ({pack-relative model path: bytes}, {Common/-relative texture path: rgba})."""
+    mounted = json.loads((art_dir.parent / HORSEMAN_MOUNTED_MODEL).read_text(encoding="utf-8-sig"))
+    images, swaps = {}, {}
+
+    def void_of(rel):
+        if rel not in swaps:
+            if (art_dir / rel).is_file():
+                with Image.open(art_dir / rel) as image:
+                    source = np.array(image.convert("RGBA"))
+            else:
+                source = vanilla[rel]       # a game texture: it must be one of VANILLA_FILES
+            turned = voidtaken_recolour(source)
+            swaps[rel] = rel
+            if turned is not None:
+                stem = rel.rsplit("/", 1)[-1][:-len(".png")].replace("_green", "")
+                swaps[rel] = f"{VOIDTAKEN_ART}/{stem}_Void.png"
+                if swaps[rel] in images:
+                    raise ValueError(f"two green textures named {stem}: one void copy would overwrite the "
+                                     f"other ({rel})")
+                images[swaps[rel]] = turned
+        return swaps[rel]
+
+    model = {
+        "$Comment": "Written by tools/derive_art.py from Hallows_Eve_Headless_Horseman_Mounted; do not edit "
+                    "by hand. The Voidtaken Horseman in the saddle: that model with every green turned the "
+                    "void's purple. Parent keeps his horse, size and animations; Texture and "
+                    "DefaultAttachments name the void copies of the textures that held green (an attachment "
+                    "list replaces its parent's whole, so all of it is written); the flame in his neck is the "
+                    "game's void flame and Light the void's violet. Change a colour in the tool "
+                    "and rerun it.",
+        "Parent": HORSEMAN_MOUNTED_MODEL.rsplit("/", 1)[-1][:-len(".json")],
+        "Texture": void_of(mounted["Texture"]),
+        "DefaultAttachments": [{**part, "Texture": void_of(part["Texture"])}
+                               for part in mounted["DefaultAttachments"]],
+        "Particles": [{**{k: v for k, v in part.items() if k != "Color"}, "SystemId": VOID_FLAME}
+                      if part["SystemId"] == GREEN_FLAME else part for part in mounted["Particles"]],
+        "Light": {"Color": VOID_LIGHT},
+    }
+    return {VOIDTAKEN_MOUNTED_MODEL: (json.dumps(model, indent=2) + "\n").encode("utf-8")}, images
+
+
 def reins_texture(texture):
     """The Horseman's Reins: the vanilla leather strap's shading on black leather, its brightest
     edges going the rotted green of his horse's tail."""
@@ -2349,7 +2431,10 @@ def build(seed_dir, art_dir=PACK / "Common"):
     images[REINDEER_FIGURE_TEXTURE] = reindeer_figure_texture(xmas_textures[REINDEER_TEXTURE], figure_plinth)
     images[DRIVER_HANDS_TEXTURE] = sleigh_driver_recolour(vanilla[WOOL_HANDS_TEXTURE])
     images[DRIVER_FEET_TEXTURE] = sleigh_driver_recolour(vanilla[WOOL_FEET_TEXTURE])
+    voidtaken_model, voidtaken_images = voidtaken_horseman(art_dir, vanilla)
+    images.update(voidtaken_images)
     outputs = {f"Common/{SLEIGH}": sleigh_seed}     # the seed's own bytes, as the artist made it
+    outputs.update(voidtaken_model)
     outputs[f"Common/{SLEIGH_REST}"] = (json.dumps(rest_animation(), indent=2) + "\n").encode("utf-8")
     for name, model in models.items():
         outputs[f"Common/{name}"] = (json.dumps(model, indent=2) + "\n").encode("utf-8")
