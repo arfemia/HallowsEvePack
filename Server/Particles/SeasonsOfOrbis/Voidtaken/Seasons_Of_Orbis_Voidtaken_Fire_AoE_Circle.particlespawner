@@ -37,7 +37,7 @@
         }
       },
       "50": {
-        "Opacity": 1.0,
+        "Opacity": 0.35,
         "Rotation": {
           "Z": {
             "Min": 200.0,
@@ -56,10 +56,10 @@
         }
       },
       "20": {
-        "Opacity": 1.0
+        "Opacity": 0.35
       },
       "80": {
-        "Opacity": 1.0
+        "Opacity": 0.35
       }
     },
     "InitialAnimationFrame": {
@@ -84,7 +84,7 @@
         }
       },
       "Color": "#ffffff",
-      "Opacity": 0.948
+      "Opacity": 0.332
     }
   },
   "SpawnBurst": true,

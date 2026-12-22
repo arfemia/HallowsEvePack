@@ -1,5 +1,5 @@
 {
-  "$Comment": "Written by tools/derive_art.py from Orbis_Boss_Fire_Patch; do not edit by hand. The fire the Voidtaken Horseman's thrown bomb leaves: that patch, the same size, length and burn, in void purple. Seasons_Of_Orbis_Voidtaken_Fire_Patch_Spawn lays it.",
+  "$Comment": "Written by tools/derive_art.py from Orbis_Boss_Fire_Patch; do not edit by hand. The fire the Voidtaken Horseman's thrown bomb leaves: that patch, the same size, length and burn, in void purple with its filled discs thinned. Seasons_Of_Orbis_Voidtaken_Fire_Patch_Spawn lays it.",
   "Effects": [
     {
       "Type": "PlayVfx",

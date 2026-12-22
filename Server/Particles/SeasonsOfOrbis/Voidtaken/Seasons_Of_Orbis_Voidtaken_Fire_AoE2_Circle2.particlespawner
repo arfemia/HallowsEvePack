@@ -34,7 +34,7 @@
         "Opacity": 0.0
       },
       "50": {
-        "Opacity": 1.0
+        "Opacity": 0.35
       }
     },
     "InitialAnimationFrame": {
@@ -49,7 +49,7 @@
         }
       },
       "Color": "#ffffff",
-      "Opacity": 0.948,
+      "Opacity": 0.332,
       "Rotation": {
         "X": {
           "Min": 90.0,

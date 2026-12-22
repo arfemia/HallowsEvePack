@@ -1,0 +1,6 @@
+{
+  "$Comment": "Run by the Orbis_Boss_Fire_Relay volume as the struck player: the shared patch spawn with no hit point needed, so it falls back to where that player stands.",
+  "Interactions": [
+    {"Parent": "Orbis_Boss_Fire_Patch_Spawn", "RequireHitLocation": false}
+  ]
+}

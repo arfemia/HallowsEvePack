@@ -25,7 +25,7 @@
           "Min": 0,
           "Max": 0
         },
-        "Opacity": 1.0,
+        "Opacity": 0.35,
         "Color": "#be98ff",
         "Scale": {
           "X": {
@@ -47,10 +47,10 @@
             "Max": 1.0
           }
         },
-        "Opacity": 1.0
+        "Opacity": 0.35
       },
       "50": {
-        "Opacity": 1.0,
+        "Opacity": 0.35,
         "Rotation": {
           "Z": {
             "Min": 200.0,
@@ -91,7 +91,7 @@
         }
       },
       "Color": "#ffffff",
-      "Opacity": 1.0
+      "Opacity": 0.35
     },
     "SoftParticles": "Enable"
   },
