@@ -1,0 +1,11 @@
+{
+  "$Comment": "The shell the stolen sleigh's guns fire: the game's own blunderbuss ball (Parent), dark against the snow, drawn two and a half times its size, with a bright yellow to orange streak behind it (Trails: the game's Out_Of_Control_Trail twice, crossed, so it shows from any side) and a warm glow of its own (Light). To make the guns throw something else, a coal lump or a snowball, change Parent to that thing's model and leave the rest. MinScale and MaxScale set the drawn size; the game scales the parent's small HitBox with them.",
+  "Parent": "Bullet_Blunderbuss",
+  "MinScale": 2.5,
+  "MaxScale": 2.5,
+  "Light": {"Color": "#fb8"},
+  "Trails": [
+    {"TrailId": "Out_Of_Control_Trail", "RotationOffset": {"Yaw": 90, "Pitch": 0, "Roll": 45}},
+    {"TrailId": "Out_Of_Control_Trail", "RotationOffset": {"Yaw": 0, "Pitch": 45, "Roll": 90}}
+  ]
+}

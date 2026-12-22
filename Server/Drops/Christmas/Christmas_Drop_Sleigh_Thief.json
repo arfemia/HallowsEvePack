@@ -1,0 +1,7 @@
+{
+  "$Comment": "What the Present Thieves who join the Thief Chief's fight drop: a snowball or two, to jam the sleigh's gun with (Christmas_Sleigh_Jam_Hit), so a party that threw all of the reindeer's can still get more. They drop nothing else, so the fight's adds never pay as the wild thieves do. The role names this list in its DropList (NPC/Roles/Christmas/Christmas_Sleigh_Thief.json).",
+  "Container": {
+    "Type": "Single",
+    "Item": { "ItemId": "Christmas_Snowball", "QuantityMin": 1, "QuantityMax": 2 }
+  }
+}

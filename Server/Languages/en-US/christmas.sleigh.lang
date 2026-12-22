@@ -30,7 +30,10 @@ dungeon.christmas_thieves_camp.chest = Your reward waits in the chest where he f
 # ---- The Thief Chief's fight ----
 notify.christmas_sleigh_engaged = The Thief Chief swoops in on Santa's sleigh!
 notify.christmas_sleigh_engaged.sub = Bring him down and Santa gets his sleigh back.
+notify.christmas_sleigh_snowballs = The reindeer dropped snowballs. Save them for the sleigh's gun.
 notify.christmas_sleigh_gun = The present on the sleigh is a gun! When the sleigh hovers over the camp and opens up, get under it or behind a pile of presents.
+notify.christmas_sleigh_open = The present is open! Get under the sleigh, or throw a snowball at the gun.
+notify.christmas_sleigh_jammed = The gun is jammed! Hit the sleigh now.
 notify.christmas_sleigh_crashed = The sleigh comes down! Finish the Thief Chief on foot.
 notify.christmas_sleigh_defeated = The Thief Chief slips off into the snow. Santa's sleigh is safe!
 notify.christmas_sleigh_defeated.sub = Your share: {0}%, in {1, number} seconds.

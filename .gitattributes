@@ -1,4 +1,5 @@
 *.blockymodel text eol=lf
+*.blockyanim text eol=lf
 *.py text eol=lf
 *.png binary
 # Written by tools/derive_art.py, whose --check compares bytes.

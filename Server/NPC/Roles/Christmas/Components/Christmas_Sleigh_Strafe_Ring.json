@@ -1,0 +1,102 @@
+{
+  "$Comment": [
+    "One ring of the stolen sleigh's strafing run: it lights on the ground as the sleigh comes toward it, and the sleigh fires its wing guns into it as it flies over. The row (Christmas_Sleigh_Strafe_Way) references this file once for each ring, giving each its Distance, its own two flags and which way back along the row lies, and stores what the ring measures from: Christmas_Sleigh_Line_Mid, 10 blocks above the spot the target stood on, and Christmas_Sleigh_Line_Axis, 200 blocks past that spot along the row at the same height.",
+    "How far the sleigh is from that far-off axis point is how far along the row it is, 200 at that spot and more before it, whatever it drifts to the side, so the ring lights and the guns fire by where the sleigh is and never by the clock. The guns fire once, between FireLead blocks before the ring's middle and FireWindow blocks later; a ring the sleigh passed before it could fire is left alone rather than fired at late. tools/test_sleigh_guns.py works out where the shots land from these numbers.",
+    "Christmas_Sleigh_Line_Passing says the sleigh has come round and lined up on the row: only then do rings light and guns fire, so a lit ring always gets its shots. While it is down, before each run, the ring's own flags are put back, so a row is ready again with nothing else to reset."
+  ],
+  "Type": "Component",
+  "Class": "Instruction",
+  "Interface": "Hytale.Instruction.Combat",
+  "Parameters": {
+    "Distance": {
+      "Value": 0,
+      "Description": "Blocks from the spot the target stood on back to this ring, toward where the run starts. Below 0 is past the spot."
+    },
+    "LitFlag": {
+      "Value": "Christmas_Sleigh_Ring_Lit",
+      "Description": "The flag that marks this ring as lit. Give each ring its own."
+    },
+    "FiredFlag": {
+      "Value": "Christmas_Sleigh_Ring_Fired",
+      "Description": "The flag that marks this ring as fired at. Give each ring its own."
+    },
+    "BackX": {
+      "Value": 0,
+      "Description": "Which way back along the row lies, east (1) or west (-1)."
+    },
+    "BackZ": {
+      "Value": 1,
+      "Description": "The same, south (1) or north (-1)."
+    },
+    "LightLead": {
+      "Value": 9,
+      "Description": "Blocks the sleigh still has to fly before it fires at this ring when the ring lights; at full speed 9 is one second. The ring's particle burns 1.8 seconds before it fades, so keep the wait, with the third of a second the shots fall, under that."
+    },
+    "FireLead": {
+      "Value": 3.3,
+      "Description": "Blocks before the ring's middle at which the guns fire. Their shots land about 2.7 blocks ahead of the sleigh, and it flies on a little between the two."
+    },
+    "FireWindow": {
+      "Value": 1,
+      "Description": "Blocks past the firing point in which it may still fire."
+    },
+    "LineFire": {
+      "Value": "Root_Christmas_Sleigh_Strafe_Fire",
+      "Description": "The root interaction fired into the ring; it must carry the Attack tag."
+    }
+  },
+  "Content": {
+    "Continue": true,
+    "Instructions": [
+      {
+        "Continue": true,
+        "Sensor": { "Type": "Flag", "Name": "Christmas_Sleigh_Line_Passing", "Set": false },
+        "Actions": [
+          { "Type": "SetFlag", "Name": { "Compute": "LitFlag" }, "SetTo": false },
+          { "Type": "SetFlag", "Name": { "Compute": "FiredFlag" }, "SetTo": false }
+        ]
+      },
+      {
+        "$Comment": "Light the ring.",
+        "Continue": true,
+        "Sensor": {
+          "Type": "And",
+          "Sensors": [
+            { "Type": "Flag", "Name": "Christmas_Sleigh_Line_Passing" },
+            { "Type": "Flag", "Name": { "Compute": "LitFlag" }, "Set": false },
+            { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Line_Axis", "Range": { "Compute": "200 + Distance + FireLead + LightLead" } }
+          ]
+        },
+        "Instructions": [
+          {
+            "Continue": true,
+            "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Line_Mid", "Range": 200 }, "Offset": { "Compute": "[ BackX * Distance, 0, BackZ * Distance ]" } },
+            "Actions": [ { "Type": "ProjectToGround", "Actions": [ { "Type": "ForEach", "Actions": [ { "Type": "SpawnParticles", "PositionSource": "Sensor", "ParticleSystem": "Stalactite_Ground_Indicator" } ] } ] } ]
+          },
+          {
+            "Continue": true,
+            "Actions": [ { "Type": "SetFlag", "Name": { "Compute": "LitFlag" } } ]
+          }
+        ]
+      },
+      {
+        "$Comment": "Fire into it. ActionsAtomic: the burst and its flag go together or not at all, so a burst still running from the last ring never costs this one.",
+        "Continue": true,
+        "Sensor": {
+          "Type": "And",
+          "Sensors": [
+            { "Type": "Flag", "Name": "Christmas_Sleigh_Line_Passing" },
+            { "Type": "Flag", "Name": { "Compute": "LitFlag" } },
+            { "Type": "Flag", "Name": { "Compute": "FiredFlag" }, "Set": false },
+            { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Line_Axis", "MinRange": { "Compute": "200 + Distance + FireLead - FireWindow" }, "Range": { "Compute": "200 + Distance + FireLead" } }
+          ]
+        },
+        "ActionsAtomic": true,
+        "Actions": [
+          { "Type": "Attack", "Attack": { "Compute": "LineFire" }, "SkipAiming": true, "AvoidFriendlyFire": false, "AttackPauseRange": [ 0, 0 ] },
+          { "Type": "SetFlag", "Name": { "Compute": "FiredFlag" } }
+        ]
+      }
+    ]
+  }
+}

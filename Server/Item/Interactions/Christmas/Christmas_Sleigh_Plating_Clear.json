@@ -1,5 +1,5 @@
 {
-  "$Comment": "Takes the stolen sleigh's frost plating (Christmas_Sleigh_Plating) off it, the way the Headless Horseman loses his shield (Hallows_Eve_Horseman_Clear_Shield). Its fight's script runs it where the boss stands (Root_Christmas_Sleigh_Plating_Clear): the Selector finds every creature within Range of that spot, players never, and clears the plating from each, so only the boss, the one wearing it, changes. Range only needs to reach him from where he stood a moment before. The sleigh's own gun sweep takes the plating off and puts it back by itself (Christmas_Sleigh_Sweep_Left and _Right); this is for the crash, the chief's landing and the fight's reset.",
+  "$Comment": "Takes everything its gun phase puts on the stolen sleigh off it, the frost plating (Christmas_Sleigh_Plating) and the three effects of the snowball jam (Christmas_Sleigh_Gun_Ready, Christmas_Sleigh_Jammed and Christmas_Sleigh_Jam_Rest), the way the Headless Horseman loses his shield (Hallows_Eve_Horseman_Clear_Shield). Its fight's script runs it where the boss stands (Root_Christmas_Sleigh_Plating_Clear): the Selector finds every creature within Range of that spot, players never, and clears them from each, so only the boss, the one wearing them, changes. An effect a sweep or a jam gains belongs in this list too. Range only needs to reach him from where he stood a moment before. The sleigh's own gun sweep takes the plating off and puts it back by itself (Christmas_Sleigh_Plating_Off and _On); this is for the shot that brings the sleigh down, the chief's landing and the fight's reset.",
   "Type": "Selector",
   "RunTime": 0.1,
   "Selector": {"Id": "AOECircle", "Range": 4},
@@ -12,6 +12,21 @@
           {
             "Type": "ClearEntityEffect",
             "EntityEffectId": "Christmas_Sleigh_Plating",
+            "Entity": "Target"
+          },
+          {
+            "Type": "ClearEntityEffect",
+            "EntityEffectId": "Christmas_Sleigh_Gun_Ready",
+            "Entity": "Target"
+          },
+          {
+            "Type": "ClearEntityEffect",
+            "EntityEffectId": "Christmas_Sleigh_Jammed",
+            "Entity": "Target"
+          },
+          {
+            "Type": "ClearEntityEffect",
+            "EntityEffectId": "Christmas_Sleigh_Jam_Rest",
             "Entity": "Target"
           }
         ]

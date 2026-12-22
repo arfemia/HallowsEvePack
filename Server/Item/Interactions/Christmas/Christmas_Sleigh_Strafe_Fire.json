@@ -1,0 +1,8 @@
+{
+  "$Comment": "One burst of the stolen sleigh's strafing run: the left wing gun, then the right a moment later, both nearly straight down, so both land inside the ring it is flying over. Its flight fires it once at each ring of the row (Christmas_Sleigh_Strafe_Ring) through Root_Christmas_Sleigh_Strafe_Fire. Keep the whole burst under the third of a second between two rings, or the next ring goes unfired.",
+  "Type": "Serial",
+  "Interactions": [
+    "Christmas_Sleigh_Fire_Wing_Left",
+    "Christmas_Sleigh_Fire_Wing_Right"
+  ]
+}

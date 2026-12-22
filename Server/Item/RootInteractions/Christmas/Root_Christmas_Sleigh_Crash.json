@@ -1,0 +1,4 @@
+{
+  "$Comment": "The stolen sleigh's crash, the id the falling sleigh (Christmas_Sleigh_Falling) spawns where it strikes the ground. It runs Christmas_Sleigh_Crash.",
+  "Interactions": ["Christmas_Sleigh_Crash"]
+}

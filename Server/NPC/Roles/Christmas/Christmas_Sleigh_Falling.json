@@ -1,0 +1,143 @@
+{
+  "$Comment": "Santa's stolen sleigh shot down, the form between its gun form and the Thief Chief on foot: the Thieves' Camp fight swaps it in at 35% health (Christmas_Sleigh_Encounter, Phase3Transition), and it swaps itself to the chief. It is the game's own way to carry a boss from one phase to the next (the Gobliterator's SawTransition role), a Generic role that does one thing. It has no wings here: its one motion is a Walk controller, so it drops straight down from wherever it was. As it starts, its engine howls and a ring lights on the ground below; when it strikes, it explodes and throws back every player within 5 blocks (Root_Christmas_Sleigh_Crash); ClimbTime later Santa's sleigh stands wrecked just behind the spot (WreckRole) and it becomes the chief (NextRole), climbing out in front of the wreck. TimeLimit is the longest the drop may last: past it the crash comes where the sleigh is, on the ground or not, so a sleigh caught on a roof or a tree can never hold up the fight. The fight's script leaves it unhurt until its LandingSeconds are over (Christmas_Sleigh_Encounter, Phase3Behavior), so one rule ties the three numbers: TimeLimit and ClimbTime together stay under LandingSeconds, or a sleigh still falling can be hurt (tools/test_sleigh_guns.py checks it). MaxHealth equals the other forms', since its health carries across; it never heals. It is in Christmas_Sleigh_Group with them, so the fight keeps hold of it and clears it on a reset.",
+  "Type": "Generic",
+  "Parameters": {
+    "LeastFall": {
+      "Value": [ 0.5, 0.5 ],
+      "Description": "Seconds before the crash can come, so a sleigh already low still has its moment."
+    },
+    "TimeLimit": {
+      "Value": [ 2.3, 2.3 ],
+      "Description": "Seconds after which the crash comes wherever the sleigh is; a drop from the top of its flight takes about 2. With ClimbTime it must stay under the fight's LandingSeconds."
+    },
+    "ClimbTime": {
+      "Value": [ 0.6, 0.6 ],
+      "Description": "Seconds from the crash to the chief standing in front of the wreck. With TimeLimit it must stay under the fight's LandingSeconds."
+    },
+    "WreckRole": {
+      "Value": "Christmas_Sleigh_Parked",
+      "TypeHint": "String",
+      "Description": "The creature left where it struck."
+    },
+    "NextRole": {
+      "Value": "Christmas_Thief_Chief",
+      "TypeHint": "String",
+      "Description": "The form it becomes after the crash."
+    }
+  },
+  "Appearance": "Christmas_Sleigh_Falling",
+  "KnockbackScale": 0,
+  "DefaultPlayerAttitude": "Ignore",
+  "DefaultNPCAttitude": "Ignore",
+  "MotionControllerList": [
+    {
+      "Type": "Walk",
+      "MaxWalkSpeed": 3,
+      "Gravity": 10,
+      "MaxFallSpeed": 15,
+      "Acceleration": 10
+    }
+  ],
+  "MaxHealth": 1400,
+  "DropList": "Empty",
+  "Instructions": [
+    {
+      "$Comment": "Once, as it is hit: no healing, whatever its gun was doing stops (the last animation of a jam or a sweep would hold otherwise), the drop's two clocks, and the engine howls.",
+      "Continue": true,
+      "Sensor": { "Type": "Any", "Once": true },
+      "Actions": [
+        { "Type": "SetHealthRegen", "EnableRegen": false },
+        { "Type": "PlayAnimation", "Slot": "Action" },
+        { "Type": "TimerStart", "Name": "Christmas_Sleigh_Fall_Least", "StartValueRange": { "Compute": "LeastFall" }, "RestartValueRange": { "Compute": "LeastFall" } },
+        { "Type": "TimerStart", "Name": "Christmas_Sleigh_Fall_Limit", "StartValueRange": { "Compute": "TimeLimit" }, "RestartValueRange": { "Compute": "TimeLimit" } },
+        { "Type": "PlaySound", "SoundEventId": "SFX_Gobliterator_Control_Loss_A" }
+      ]
+    },
+    {
+      "$Comment": "Once: a ring on the ground below, as wide as the crash throws players (Christmas_Sleigh_Crash, Range).",
+      "Continue": true,
+      "Sensor": { "Type": "Self", "Filters": [], "Once": true },
+      "Actions": [
+        {
+          "Type": "ProjectToGround",
+          "Actions": [
+            {
+              "Type": "ForEach",
+              "Actions": [
+                { "Type": "SpawnParticles", "PositionSource": "Sensor", "ParticleSystem": "Feastmaster_Slam_Warning", "Scale": 5 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "$Comment": "The crash: on the ground, or out of time.",
+      "Continue": true,
+      "Sensor": {
+        "Type": "And",
+        "Sensors": [
+          { "Type": "Flag", "Name": "Christmas_Sleigh_Crashed", "Set": false },
+          { "Type": "Timer", "Name": "Christmas_Sleigh_Fall_Least", "State": "Stopped" },
+          {
+            "Type": "Or",
+            "Sensors": [
+              { "Type": "OnGround" },
+              { "Type": "Timer", "Name": "Christmas_Sleigh_Fall_Limit", "State": "Stopped" }
+            ]
+          }
+        ]
+      },
+      "Actions": [
+        { "Type": "SetFlag", "Name": "Christmas_Sleigh_Crashed" },
+        { "Type": "TimerStart", "Name": "Christmas_Sleigh_Climb", "StartValueRange": { "Compute": "ClimbTime" }, "RestartValueRange": { "Compute": "ClimbTime" } },
+        { "Type": "SpawnParticles", "ParticleSystem": "Explosion_Big", "IsDetachedFromModel": true },
+        { "Type": "PlaySound", "SoundEventId": "SFX_Gobliterator_Barrel_Explosion" },
+        { "Type": "SpawnInteraction", "Interaction": "Root_Christmas_Sleigh_Crash", "OrientationSource": "Absolute" }
+      ]
+    },
+    {
+      "$Comment": "The wreck, a little behind where it struck (SpawnDirection 180 is straight behind). If nothing can stand there it is left out and the chief comes all the same.",
+      "Continue": true,
+      "Sensor": {
+        "Type": "And",
+        "Once": true,
+        "Sensors": [
+          { "Type": "Flag", "Name": "Christmas_Sleigh_Crashed" },
+          { "Type": "Timer", "Name": "Christmas_Sleigh_Climb", "State": "Stopped" }
+        ]
+      },
+      "Actions": [
+        {
+          "Type": "Spawn",
+          "Kind": { "Compute": "WreckRole" },
+          "SpawnDirection": 180,
+          "SpawnAngle": 60,
+          "DistanceRange": [ 2, 2 ],
+          "CountRange": [ 1, 1 ]
+        }
+      ]
+    },
+    {
+      "$Comment": "The chief climbs out.",
+      "Continue": true,
+      "Sensor": {
+        "Type": "And",
+        "Sensors": [
+          { "Type": "Flag", "Name": "Christmas_Sleigh_Crashed" },
+          { "Type": "Timer", "Name": "Christmas_Sleigh_Climb", "State": "Stopped" }
+        ]
+      },
+      "Actions": [
+        { "Type": "Role", "Role": { "Compute": "NextRole" } }
+      ]
+    },
+    {
+      "Sensor": { "Type": "Any" },
+      "BodyMotion": { "Type": "Nothing" },
+      "HeadMotion": { "Type": "Nothing" }
+    }
+  ],
+  "IsMemory": false,
+  "NameTranslationKey": "npcs.Christmas_Thief_Chief.name"
+}

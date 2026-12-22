@@ -1,0 +1,23 @@
+{
+  "$Comment": "Santa's stolen sleigh on its way down, the look Christmas_Sleigh_Falling wears: Christmas_Sleigh (Parent), rider and all, with its engine burning higher and black smoke pouring off the engine and out of the present (Particles, which replaces the parent's list whole).",
+  "Parent": "Christmas_Sleigh",
+  "Particles": [
+    {
+      "SystemId": "Gobliterator_Rocket_Trail",
+      "TargetNodeName": "Engine",
+      "PositionOffset": {"X": 0, "Y": 0.3, "Z": -0.875},
+      "Scale": 1.6
+    },
+    {
+      "SystemId": "Smoke_Black",
+      "TargetNodeName": "Engine",
+      "PositionOffset": {"X": 0, "Y": 0.3, "Z": -0.6},
+      "Scale": 1
+    },
+    {
+      "SystemId": "Smoke_Black",
+      "TargetNodeName": "Present",
+      "Scale": 1
+    }
+  ]
+}
