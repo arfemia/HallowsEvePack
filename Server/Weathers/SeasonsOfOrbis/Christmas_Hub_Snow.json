@@ -1,0 +1,8 @@
+{
+  "Parent": "Forgotten_Temple",
+  "Particle": {
+    "SystemId": "Snow_Light",
+    "OvergroundOnly": true,
+    "Color": "#ffffff"
+  }
+}

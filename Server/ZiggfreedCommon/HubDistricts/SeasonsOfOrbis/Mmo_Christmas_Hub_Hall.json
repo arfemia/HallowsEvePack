@@ -1,0 +1,17 @@
+{
+  "$Comment": [
+    "Christmas on MMO Skill Tree's Adventurers' Hall in the temple hub, laid while the calendar event Christmas",
+    "runs: two firs before it, a garland and wreaths at the door, a little inside. The hytale:mod_installed",
+    "condition in Requires leaves the file out on a server without that mod. Drawn from",
+    "tools/hub/Christmas.json by CommonLib's tools/rooms/dress_hub.py. An owner switches it off by this id in",
+    "mods/ziggfreedcommon/hub-districts.json."
+  ],
+  "Season": "Christmas",
+  "Requires": {
+    "Factors": [
+      { "Factor": "hytale:mod_installed", "Param": "Ziggfreed:MMOSkillTree", "Min": 1 }
+    ]
+  },
+  "Dresses": { "District": "Mmo_Adventurers_Hall" },
+  "Prefab": { "Base": "Christmas.Hub.Hall" }
+}
