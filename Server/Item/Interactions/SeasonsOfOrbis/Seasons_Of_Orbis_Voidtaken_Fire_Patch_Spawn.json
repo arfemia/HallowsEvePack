@@ -1,0 +1,5 @@
+{
+  "$Comment": "Leaves the Voidtaken Horseman's ground fire where his thrown bomb lands: the shared boss fire patch (Parent, Orbis_Boss_Fire_Patch_Spawn, the same size and length) laying his void purple patch instead. tools/derive_art.py writes that patch from the shared one.",
+  "Parent": "Orbis_Boss_Fire_Patch_Spawn",
+  "EffectAsset": "Seasons_Of_Orbis_Voidtaken_Fire_Patch"
+}

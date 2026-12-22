@@ -136,6 +136,20 @@ HORNS = {"R-Horn", "R-Horn2", "R-Horn3", "R-Horn-End", "R-Horn-End2",
 VOIDTAKEN_PATHS = ["Server/Models/Seasons_Of_Orbis/NPC/Seasons_Of_Orbis_Voidtaken_Horseman_Mounted.json"] + [
     f"Common/NPC/Seasons_Of_Orbis/Voidtaken_Horseman/{n}_Void.png"
     for n in ("Armor_black", "Chest_Texture", "Mane_rotted", "Texture_black_horse")]
+# His void purple ground fire: the patch, its burn effect and sheen, the screen overlay and the particle files.
+_PARTICLES = "Server/Particles/SeasonsOfOrbis/Voidtaken/Seasons_Of_Orbis_Voidtaken_"
+VOIDTAKEN_PATHS += [
+    "Server/TriggerVolumes/Effects/SeasonsOfOrbis/Seasons_Of_Orbis_Voidtaken_Fire_Patch.json",
+    "Server/Entity/Effects/SeasonsOfOrbis/Seasons_Of_Orbis_Voidtaken_Burn.json",
+    "Server/Entity/ModelVFX/SeasonsOfOrbis/Seasons_Of_Orbis_Voidtaken_Burn_VFX.json",
+    "Common/ScreenEffects/Seasons_Of_Orbis_Voidtaken_Fire.png",
+    "Common/Icons/StatusEffects/Seasons_Of_Orbis_Voidtaken_Burn.png",
+] + [f"{_PARTICLES}{n}.particlesystem" for n in ("Fire_AoE_Spawn", "Fire_AoE2", "Effect_Fire")] + [
+    f"{_PARTICLES}{n}.particlespawner" for n in (
+        "Fire_AoE_Spawn_Flash", "Fire_AoE_Spawn_Sparks", "Fire_AoE_Spawn_Spawn2", "Fire_AoE_Spawn_Spawn",
+        "Fire_AoE_Spawn_Circle", "Fire_AoE_Sparks", "Fire_AoE_FireFloor", "Fire_AoE2_FireFloor2",
+        "Fire_AoE2_Circle2", "Fire_AoE_Circle", "Fire_AoE_CirclesFloor", "StatusFire_Sparks_Up",
+        "StatusFire_Sparks", "StatusFire_Fire")]
 
 
 def expected_paths():

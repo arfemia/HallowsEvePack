@@ -1,0 +1,6 @@
+{
+  "$Comment": "Written by tools/derive_art.py from the game's Burn model effect; do not edit by hand. Its warm colours turned the void's purple.",
+  "Parent": "Burn",
+  "PostColor": "#1d1037",
+  "HighlightColor": "#a774ff"
+}
