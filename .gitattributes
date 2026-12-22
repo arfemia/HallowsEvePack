@@ -1,3 +1,4 @@
 *.blockymodel text eol=lf
+*.blockyanim text eol=lf
 *.py text eol=lf
 *.png binary

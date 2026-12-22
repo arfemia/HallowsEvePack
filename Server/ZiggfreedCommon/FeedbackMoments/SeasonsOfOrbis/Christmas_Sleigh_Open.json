@@ -1,0 +1,12 @@
+{
+  "$Comment": [
+    "What each member of the fight for Santa's stolen sleigh is told the first time the sleigh's present",
+    "opens for a gun sweep, while there are still two seconds before the first shot: the two answers to it",
+    "(the fight's Phase2Behavior, Macro_Christmas_Sleigh_Phase, draws it as its OpenMoment, once per try).",
+    "The file name is the moment id. Key is a line in this pack's christmas.sleigh.lang, written bare."
+  ],
+  "Toast": {
+    "Title": { "Key": "notify.christmas_sleigh_open" },
+    "Tone": "Warning"
+  }
+}

@@ -8,7 +8,8 @@ The strafing run lights rings on the ground and fires at them by where the sleig
 one and fires a burst at it, and the gun sweep fires 24 shots beside an animation that turns the gun.
 Neither the game nor the files tie the two halves of any of these together, so a change to one of
 them (a ring's spacing, the flight's speed, a shot's pitch, the animation) can leave the other behind
-with nothing said at load.
+with nothing said at load. A snowball's jam is spread the same way, over the snowball, the sweep, three
+effects, the flight and the fight's clear, so it is held together here too.
 
 So the run and the dive are flown here, tick by tick, by the rules of the game's flying creatures (Fly,
 below) and the numbers in the pack's own files, from everywhere the fight lets them start. A flier
@@ -427,6 +428,93 @@ class SleighGuns(unittest.TestCase):
         self.assertTrue(fired["high"], "a dive from a swing's height never fires")
         took = sum(step(entry)["RunTime"] + TICK for entry in read(STEPS / "Christmas_Sleigh_Nose_Fire.json")["Interactions"])
         self.assertGreaterEqual(need["NoseHold"][0] + 0.001, need["NoseWarn"][1] + took - TICK, "the dive holds to its ring until the burst is out")
+
+    def test_a_jam_begins_and_ends_whole(self):
+        """One snowball jams an open gun, once until a whole sweep has run, and nothing is left on after it."""
+        self.setUpFlight()
+        effects = SERVER / "Entity" / "Effects" / "Christmas"
+        ready, jammed, rest = ("Christmas_Sleigh_" + name for name in ("Gun_Ready", "Jammed", "Jam_Rest"))
+
+        def does(tree, kind, key):
+            return [o[key] for o in found(tree, lambda o: o.get("Type") == kind)]
+
+        snowball = read(SHOTS / "Christmas_Snowball_Projectile.json")["Interactions"]
+        self.assertIn("Christmas_Sleigh_Jam_Hit", snowball["ProjectileHit"]["Interactions"])
+        hit = read(STEPS / "Christmas_Sleigh_Jam_Hit.json")
+        self.assertEqual((hit["Type"], hit["Entity"], hit["Match"], hit["EntityEffectIds"]), ("EffectCondition", "Target", "All", [ready]))
+        self.assertNotIn("Failed", hit, "a snowball on anyone else does nothing more")
+        self.assertEqual({o["Entity"] for o in found(hit["Next"], lambda o: "Entity" in o)}, {"Target"})
+        self.assertEqual((does(hit["Next"], "ClearEntityEffect", "EntityEffectId"), does(hit["Next"], "ApplyEffect", "EffectId")), ([ready], [jammed, rest]))
+        kind, tag = next(iter(does(hit["Next"], "Interrupt", "RequiredTag"))).split("=")
+
+        opening, closing = (read(STEPS / ("Christmas_Sleigh_Gun_%s.json" % half))["Interactions"] for half in ("Open", "Close"))
+        window = next(o for o in opening if isinstance(o, dict) and o["Type"] == "EffectCondition")
+        self.assertLess(opening.index("Christmas_Sleigh_Plating_Off"), opening.index(window), "a jam needs the plating off already")
+        self.assertEqual((window["Entity"], window["Match"], window["EntityEffectIds"], window["Next"]["EffectId"]), ("User", "None", [rest], ready))
+        self.assertEqual(set(does(closing, "ClearEntityEffect", "EntityEffectId")), {ready, rest})
+        for side in ("Left", "Right"):
+            root = read(SERVER / "Item" / "RootInteractions" / "Christmas" / ("Root_Christmas_Sleigh_Sweep_%s.json" % side))
+            self.assertIn(tag, root["Tags"][kind], "a snowball cannot stop this sweep")
+            sweep = read(STEPS / ("Christmas_Sleigh_Sweep_%s.json" % side))["Interactions"]
+            self.assertEqual((sweep[0], sweep[-1]), ("Christmas_Sleigh_Gun_Open", "Christmas_Sleigh_Gun_Close"))
+            shots = [step(o) for o in found(sweep, lambda o: "Config" in o)]
+            lasts = sum(o.get("RunTime", 0) for o in opening if isinstance(o, dict)) + sum(math.ceil(fire["RunTime"] / TICK - 0.01) + 1 for fire in shots) * TICK
+            self.assertGreaterEqual(read(effects / (ready + ".json"))["Duration"], lasts, "the gun stops being jammable before its last shot")
+
+        self.assertTrue(read(effects / (rest + ".json"))["Infinite"])
+        self.assertGreater(read(effects / (jammed + ".json"))["Duration"], 0)
+        for effect in (ready, jammed, rest):
+            self.assertNotIn("StatusEffectIcon", read(effects / (effect + ".json")), "an icon would put a tile on the buff bar")
+        cleared = set(does(read(STEPS / "Christmas_Sleigh_Plating_Clear.json"), "ClearEntityEffect", "EntityEffectId"))
+        self.assertEqual(cleared, {"Christmas_Sleigh_Plating", ready, jammed, rest}, "the crash and the reset leave something on")
+
+        owed = {"Type": "Flag", "Name": "Christmas_Sleigh_Jam_On"}
+        ending = next(found(self.chase, lambda o: owed in o.get("Sensor", {}).get("Sensors", []) and "Actions" in o))["Actions"]
+        self.assertIn("Christmas_Sleigh_Plating", does(ending, "ApplyEntityEffect", "EntityEffect"))
+        self.assertIn("Close_Present", does(ending, "PlayAnimation", "Animation"))
+        self.assertIn({**owed, "Type": "SetFlag", "SetTo": False}, ending)
+        self.assertEqual(does(ending, "State", "State"), [".Swing"])
+
+    def test_a_sweep_cut_short_gets_its_plating_back(self):
+        """A stun bomb ends a sweep before Gun_Close, so the end of SweepTime has to leave the sleigh as a whole sweep does."""
+        self.setUpFlight()
+        effects = SERVER / "Entity" / "Effects" / "Christmas"
+        plating = read(effects / "Christmas_Sleigh_Plating.json")
+        self.assertTrue(plating["Infinite"], "a second plating must change nothing after a whole sweep")
+        over = {"Type": "Timer", "Name": "Christmas_Sleigh_Sweep", "State": "Stopped"}
+        for side in ("Left", "Right"):
+            ending = next(o for o in self.state(".Sweep_" + side)["Instructions"] if o.get("Sensor") == over)["Actions"]
+            self.assertIn({"Type": "ApplyEntityEffect", "UseTarget": False, "EntityEffect": "Christmas_Sleigh_Plating"}, ending)
+        ends = self.numbers["SweepTime"][0]
+        whole = sum(o.get("RunTime", 0) for half in ("Open", "Close") for o in read(STEPS / ("Christmas_Sleigh_Gun_%s.json" % half))["Interactions"] if isinstance(o, dict))
+        whole += sum(step(o)["RunTime"] for o in found(read(STEPS / "Christmas_Sleigh_Sweep_Left.json"), lambda o: "Config" in o))
+        self.assertGreater(ends, whole, "the plating goes on before a whole sweep is over")
+        self.assertGreater(ends, read(effects / "Christmas_Sleigh_Gun_Ready.json")["Duration"], "a snowball still jams the gun once the present is shut")
+
+    def test_a_jammed_sleigh_sags_to_a_sword_and_stays_in_the_air(self):
+        self.setUpFlight()
+        hover, goal = (plus(MARKER, self.offset(self.chase, slot, self.numbers)) for slot in ("Sweep_Point", "Jam_Point"))
+        self.assertGreater(self.motion(".Jammed")[0], 0, "a flier told not to move falls and cannot fly again")
+        lasts = read(SERVER / "Entity" / "Effects" / "Christmas" / "Christmas_Sleigh_Jammed.json")["Duration"]
+        for heading in range(0, 360, 30):
+            for swept in (0.1, 1, 2, 3, 4):
+                sleigh = Fly(hover, math.radians(heading), 3, self.top)
+                for _ in range(int(swept / TICK)):
+                    sleigh.seek(hover, self.motion(".Sweep_Left"))
+                for tick in range(int(lasts / TICK)):
+                    sleigh.seek(goal, self.motion(".Jammed"))
+                    self.assertGreater(sleigh.place[1], 0.5, "a jammed sleigh touches the ground")
+                    self.assertLess(math.hypot(sleigh.place[0], sleigh.place[2]), 5, "a jammed sleigh drifts off")
+                    if tick * TICK > 1:
+                        self.assertLess(sleigh.place[1], 2, "a jammed sleigh is out of a sword's reach")
+
+    def test_the_reindeer_bring_enough_snowballs(self):
+        """A player alone may miss twice and still jam the gun."""
+        fight = read(SERVER / "EncounterManager" / "Christmas" / "Christmas_Sleigh_Encounter.json")["Modify"]["_ForwardedModifiers"]
+        wave = fight["GuardWave"]
+        drops = read(SERVER / "Drops" / "Christmas" / (read(FLIGHT / (wave["Role"] + ".json"))["Modify"]["DropList"] + ".json"))
+        self.assertEqual((drops["Container"]["Type"], drops["Container"]["Item"]["ItemId"]), ("Single", "Christmas_Snowball"))
+        self.assertGreaterEqual((wave["NearCount"][0] + wave["FarCount"][0]) * drops["Container"]["Item"]["QuantityMin"], 3)
 
     def test_the_fall_ends_before_it_can_be_hurt(self):
         fall = parameters(read(FLIGHT / "Christmas_Sleigh_Falling.json"))

@@ -11,7 +11,7 @@
     "entity toward the way it faces (north for an entity placed unturned): NearCount spread evenly",
     "across NearAngle degrees NearDistance blocks out, and FarCount across FarAngle degrees FarDistance",
     "blocks out. Once one is seen and none of Groups is left alive within Range, the wave is done and",
-    "the boss may rise. If none is ever seen (every spot blocked), the wave lets the boss rise after",
+    "the boss may rise, and each member is shown ClearedMoment, if one is named. If none is ever seen (every spot blocked), the wave lets the boss rise after",
     "WatchSeconds, so a failed spawn never holds the fight.",
     "",
     "Its flags and timers are named Orbis_Boss_Guards_; the template clears the flags when the fight",
@@ -72,6 +72,10 @@
     "WatchSeconds": {
       "Value": [ 3, 3 ],
       "Description": "Seconds the wave waits to see a guard before it lets the boss rise anyway."
+    },
+    "ClearedMoment": {
+      "Value": "",
+      "Description": "The FeedbackMoment each member is shown once the wave is cleared. Empty shows nothing."
     }
   },
   "Content": {
@@ -274,15 +278,36 @@
             }
           ]
         },
-        "Actions": [
+        "Instructions": [
           {
-            "Type": "SetFlag",
-            "Name": "Orbis_Boss_Guards_Done"
+            "$Comment": "Only for a wave that truly stood and fell, never for one whose every spawn failed.",
+            "Enabled": { "Compute": "!isEmpty(ClearedMoment)" },
+            "Continue": true,
+            "Sensor": {
+              "Type": "Flag",
+              "Name": "Orbis_Boss_Guards_Seen"
+            },
+            "Actions": [
+              {
+                "Type": "ZigFeedback",
+                "Moment": { "Compute": "ClearedMoment" },
+                "ToMembers": true
+              }
+            ]
           },
           {
-            "Type": "SetFlag",
-            "Name": "Orbis_Boss_Guards_Pending",
-            "SetTo": false
+            "Continue": true,
+            "Actions": [
+              {
+                "Type": "SetFlag",
+                "Name": "Orbis_Boss_Guards_Done"
+              },
+              {
+                "Type": "SetFlag",
+                "Name": "Orbis_Boss_Guards_Pending",
+                "SetTo": false
+              }
+            ]
           }
         ]
       }

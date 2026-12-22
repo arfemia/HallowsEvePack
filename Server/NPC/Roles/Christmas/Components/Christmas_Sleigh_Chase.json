@@ -9,12 +9,13 @@
     "Strafing run: it flies out from the camp's middle over the spot its target stood on, its wing guns firing into a row of six rings 3 blocks apart, the fifth of them on that spot and the last one past it; the present on its back stays shut. It first rises steeply until it is LineClimb up, clear of the heaps of presents, then climbs to a point 23 blocks back from the spot and 10 blocks up, braking hard so that it can turn there in a small space. Its guns whine, it comes round and lines up slowly on a point of the row 3 blocks ahead (Line_Gate), and only from there does it speed up and fly the row: that is when the first rings light, each one at least a second before the shots land in it. If it cannot reach the start or line up within LineLegLimit it gives the run up, before any ring lights. Christmas_Sleigh_Strafe_Way lays the row for one quarter of the camp (referenced below once for each) and Christmas_Sleigh_Strafe_Ring lights and fires at one ring. The run lives here, not in the fight's script, because the row and the flight are one move.",
     "Its reach: the camp is cut in four quarters by its two diagonals and the run flies outward along the quarter the sleigh is over as it breaks off, still low by its target. No sensor can place the target itself against the centre, so two ranges hold the run inside the camp instead: the sleigh must be within LineCampRange of the centre and its target within LineRange of the sleigh, or it swings and the run waits for the next break-off. With 18 and 5 the target is at most 23 out, and the whole run, its turns included, stays within 30 blocks of the centre and is 9 blocks up or more wherever it is over 24 out. tools/test_sleigh_guns.py flies it from everywhere those ranges allow and checks both, and where every shot lands: run it after changing a range, a speed or a distance.",
     "",
-    "Gun sweep, only with Sweeps on: it comes first whenever it is due (FirstSweepAfter into the phase, then SweepGap after the last one began), cutting short a low fight or following a swing or a strafing run. The sleigh flies to the point 3 blocks above the camp's centre (Sweep_Point, its spawn plus 0, 3, 6, directly over the fight's entity), until it is within SweepReach or SweepApproachLimit runs out; then an even chance (SweepLeftWeight against SweepRightWeight) picks a left or a right sweep, and it keeps to that point for SweepTime while it runs the sweep once with the NPC Attack action (SweepLeft or SweepRight). The sweep itself, in Christmas_Sleigh_Sweep_Left, takes the frost plating off, opens the present, spins the barrels up, turns the gun a full circle while it fires a ring of 24 shots, closes the present and puts the plating back: five seconds, inside SweepTime. Then it swings, so its next attack comes from high up like any other; straight from the sweep point it would be too low to fire at anyone or to swoop. A flier never hovers still: it keeps moving at its template's least air speed, so it drifts a block or two round the sweep point, and the shots turn with it as its gun does.",
+    "Gun sweep, only with Sweeps on: it comes first whenever it is due (FirstSweepAfter into the phase, then SweepGap after the last one began), cutting short a low fight or following a swing or a strafing run. The sleigh flies to the point 3 blocks above the camp's centre (Sweep_Point, its spawn plus 0, 3, 6, directly over the fight's entity), until it is within SweepReach or SweepApproachLimit runs out; then an even chance (SweepLeftWeight against SweepRightWeight) picks a left or a right sweep, and it keeps to that point for SweepTime while it runs the sweep once with the NPC Attack action (SweepLeft or SweepRight). The sweep itself, in Christmas_Sleigh_Sweep_Left, takes the frost plating off, opens the present, spins the barrels up, turns the gun a full circle while it fires a ring of 24 shots, closes the present and puts the plating back: five seconds, inside SweepTime. Something other than a snowball can cut it short (the game's stun bomb does), so when SweepTime runs out the plating goes on whatever happened, which changes nothing after a whole sweep, and the present shuts if the sweep never got to it. Then it swings, so its next attack comes from high up like any other; straight from the sweep point it would be too low to fire at anyone or to swoop. A flier never hovers still: it keeps moving at its template's least air speed, so it drifts a block or two round the sweep point, and the shots turn with it as its gun does.",
+    "Jammed, only with Sweeps on: a snowball that hits it while its present is open cuts the sweep short and puts Christmas_Sleigh_Jammed on it (Christmas_Sleigh_Jam_Hit). While that effect lasts it does nothing else, whatever move it was in: the gun stands still with the present open, and it sags to JamHeight above the camp's floor, where a sword reaches it, with its plating off. When the effect is gone, by running out or by being cleared, the present shuts, the plating goes back on and it swings. Those three go together (Jam_On marks that they are owed), so no jam ends without them, and how long one lasts is the effect's Duration alone.",
     "",
     "Every shot of its guns goes the way the sleigh is heading, so each move that fires tells its head to do nothing (HeadMotion Nothing), or the template would turn its look onto a player, and the Attack skips aiming (SkipAiming, so AvoidFriendlyFire must be off).",
     "",
-    "Unstick: its flight stops dead against any block it touches and never slides along it, so when it touches one (the tent, the cliffs round the camp, a heap of presents) in any move but a swoop, it spends UnstickTime on the way out the game gives its own flying hunters when they stick: a Wander, which tests the directions round it and flies off along the clearest, toward its combat band. Then it carries on with the move it was in, whose timers kept running.",
-    "Return: its fight holds it to the camp. When it strays past its LeashRange, its fight's script notifies it with Orbis_Boss_Leash, and in any move but a swoop it breaks off and flies back at full speed to the point 9 blocks above the camp's centre, then swings round before it dives again. Its health is untouched; only its fight's reset restores it.",
+    "Unstick: its flight stops dead against any block it touches and never slides along it, so when it touches one (the tent, the cliffs round the camp, a heap of presents) in any move but a swoop or a jam, it spends UnstickTime on the way out the game gives its own flying hunters when they stick: a Wander, which tests the directions round it and flies off along the clearest, toward its combat band. Then it carries on with the move it was in, whose timers kept running.",
+    "Return: its fight holds it to the camp. When it strays past its LeashRange, its fight's script notifies it with Orbis_Boss_Leash, and in any move but a swoop or a jam it breaks off and flies back at full speed to the point 9 blocks above the camp's centre, then swings round before it dives again. Its health is untouched; only its fight's reset restores it.",
     "",
     "A timer starts only once in a role's life (TimerStart does nothing after that), so every move here arms its timer with a TimerStart and a TimerRestart together; TimerRestart draws from the RestartValueRange its first TimerStart gave. Every point is an Offset from where it spawned (its leash point, read through the Leash sensor) or from where its target stood: its spawn marker (Christmas_Sleigh_Marker) stands 6 blocks north of the camp's centre, south of the tent's door (tools/arenas/Christmas_Thieves_Camp.json). Move that marker and these offsets move with it, so change them together. Offsets read X east, Y up from the floor, Z south. The timers, flags and position slots are this file's own Christmas_Sleigh_ names. Never set one of its speeds to 0: a flier that is told not to move falls out of the air."
   ],
@@ -189,7 +190,15 @@
     },
     "SweepTime": {
       "Value": [ 6, 6 ],
-      "Description": "Seconds it keeps to the sweep point once the sweep starts; keep it over the sweep's five seconds."
+      "Description": "Seconds it keeps to the sweep point once the sweep starts; keep it over the sweep's five seconds, and over Christmas_Sleigh_Gun_Ready's Duration, so a sweep cut short is never jammable once the present shuts."
+    },
+    "JamHeight": {
+      "Value": 1.5,
+      "Description": "How high above the camp's floor it keeps while its gun is jammed: low enough for a sword, high enough not to touch the ground."
+    },
+    "JamSpeed": {
+      "Value": 0.4,
+      "Description": "Its speed while its gun is jammed, relative to its role's MotionFlyMaxHorizontalSpeed. Never 0, or it falls and cannot fly again."
     },
     "UnstickTime": {
       "Value": [ 1, 1 ],
@@ -246,12 +255,71 @@
         ]
       },
       {
-        "$Comment": "Called back: its fight's script notifies it with Orbis_Boss_Leash while it is past its LeashRange. In any move but a swoop (a charge already launched runs its course) it breaks off and returns. The message is only read here, so one that comes while it is already returning is left to lapse.",
+        "$Comment": "Jammed: a snowball put Christmas_Sleigh_Jammed on it. The barrels stop where they are with the present open (the Jammed animation), it staggers aloud and it drops what it was doing.",
+        "Enabled": { "Compute": "Sweeps" },
+        "Sensor": {
+          "Type": "And",
+          "Sensors": [
+            { "Type": "Self", "Filters": [ { "Type": "EntityEffect", "EffectId": "Christmas_Sleigh_Jammed" } ] },
+            { "Type": "Not", "Sensor": { "Type": "State", "State": ".Jammed" } }
+          ]
+        },
+        "Actions": [
+          { "Type": "SetFlag", "Name": "Christmas_Sleigh_Jam_On" },
+          { "Type": "PlayAnimation", "Animation": "Jammed", "Slot": "Action" },
+          { "Type": "PlaySound", "SoundEventId": "SFX_Gobliterator_Stagger" },
+          { "Type": "State", "State": ".Jammed" }
+        ]
+      },
+      {
+        "$Comment": "The jam is over, whatever it is doing by then: the present shuts, the plating goes back on and it swings.",
+        "Enabled": { "Compute": "Sweeps" },
+        "Sensor": {
+          "Type": "And",
+          "Sensors": [
+            { "Type": "Flag", "Name": "Christmas_Sleigh_Jam_On" },
+            { "Type": "Self", "Filters": [ { "Type": "Not", "Filter": { "Type": "EntityEffect", "EffectId": "Christmas_Sleigh_Jammed" } } ] }
+          ]
+        },
+        "Actions": [
+          { "Type": "SetFlag", "Name": "Christmas_Sleigh_Jam_On", "SetTo": false },
+          { "Type": "PlayAnimation", "Animation": "Close_Present", "Slot": "Action" },
+          { "Type": "ApplyEntityEffect", "UseTarget": false, "EntityEffect": "Christmas_Sleigh_Plating" },
+          { "Type": "TimerStart", "Name": "Christmas_Sleigh_Swing", "StartValueRange": { "Compute": "SwingTime" }, "RestartValueRange": { "Compute": "SwingTime" } },
+          { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Swing" },
+          { "Type": "State", "State": ".Swing" }
+        ]
+      },
+      {
+        "$Comment": "A sweep that was cut short, and not by a snowball: SweepTime is over with the plating still off, so the present never shut. It shuts here; the sweep's own step below puts the plating on in the same tick.",
+        "Enabled": { "Compute": "Sweeps" },
+        "Continue": true,
+        "Sensor": {
+          "Type": "And",
+          "Sensors": [
+            {
+              "Type": "Or",
+              "Sensors": [
+                { "Type": "State", "State": ".Sweep_Left" },
+                { "Type": "State", "State": ".Sweep_Right" }
+              ]
+            },
+            { "Type": "Timer", "Name": "Christmas_Sleigh_Sweep", "State": "Stopped" },
+            { "Type": "Self", "Filters": [ { "Type": "Not", "Filter": { "Type": "EntityEffect", "EffectId": "Christmas_Sleigh_Plating" } } ] }
+          ]
+        },
+        "Actions": [
+          { "Type": "PlayAnimation", "Animation": "Close_Present", "Slot": "Action" }
+        ]
+      },
+      {
+        "$Comment": "Called back: its fight's script notifies it with Orbis_Boss_Leash while it is past its LeashRange. In any move but a swoop (a charge already launched runs its course) or a jam it breaks off and returns. The message is only read here, so one that comes while it is already returning is left to lapse.",
         "Sensor": {
           "Type": "And",
           "Sensors": [
             { "Type": "Not", "Sensor": { "Type": "State", "State": ".Return" } },
             { "Type": "Not", "Sensor": { "Type": "State", "State": ".Swoop" } },
+            { "Type": "Flag", "Name": "Christmas_Sleigh_Jam_On", "Set": false },
             { "Type": "Beacon", "Message": "Orbis_Boss_Leash", "Range": 100 }
           ]
         },
@@ -262,13 +330,14 @@
         ]
       },
       {
-        "$Comment": "Unstick, armed: its flight touched a block (the blocked flag) in any move but a swoop, and no unstick is running.",
+        "$Comment": "Unstick, armed: its flight touched a block (the blocked flag) in any move but a swoop or a jam, and no unstick is running.",
         "Continue": true,
         "Sensor": {
           "Type": "And",
           "Sensors": [
             { "Type": "Eval", "Expression": "blocked" },
             { "Type": "Timer", "Name": "Christmas_Sleigh_Unstick", "State": "Stopped" },
+            { "Type": "Flag", "Name": "Christmas_Sleigh_Jam_On", "Set": false },
             { "Type": "Not", "Sensor": { "Type": "State", "State": ".Swoop" } }
           ]
         },
@@ -283,6 +352,7 @@
           "Type": "And",
           "Sensors": [
             { "Type": "Timer", "Name": "Christmas_Sleigh_Unstick", "State": "Running" },
+            { "Type": "Flag", "Name": "Christmas_Sleigh_Jam_On", "Set": false },
             { "Type": "Not", "Sensor": { "Type": "State", "State": ".Swoop" } }
           ]
         },
@@ -602,7 +672,7 @@
       },
       {
         "Enabled": { "Compute": "Sweeps" },
-        "$Comment": "Sweep turning left: the sweep runs once (the Attack, then the Fired flag, in order), while it keeps to the sweep point with its head left alone, until SweepTime runs out; then it swings.",
+        "$Comment": "Sweep turning left: the sweep runs once (the Attack, then the Fired flag, in order), while it keeps to the sweep point with its head left alone, until SweepTime runs out; then the plating goes on, if the sweep did not put it back itself, and it swings.",
         "Sensor": {
           "Type": "State",
           "State": ".Sweep_Left"
@@ -611,6 +681,7 @@
           {
             "Sensor": { "Type": "Timer", "Name": "Christmas_Sleigh_Sweep", "State": "Stopped" },
             "Actions": [
+              { "Type": "ApplyEntityEffect", "UseTarget": false, "EntityEffect": "Christmas_Sleigh_Plating" },
               { "Type": "TimerStart", "Name": "Christmas_Sleigh_Swing", "StartValueRange": { "Compute": "SwingTime" }, "RestartValueRange": { "Compute": "SwingTime" } },
               { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Swing" },
               { "Type": "State", "State": ".Swing" }
@@ -643,6 +714,7 @@
           {
             "Sensor": { "Type": "Timer", "Name": "Christmas_Sleigh_Sweep", "State": "Stopped" },
             "Actions": [
+              { "Type": "ApplyEntityEffect", "UseTarget": false, "EntityEffect": "Christmas_Sleigh_Plating" },
               { "Type": "TimerStart", "Name": "Christmas_Sleigh_Swing", "StartValueRange": { "Compute": "SwingTime" }, "RestartValueRange": { "Compute": "SwingTime" } },
               { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Swing" },
               { "Type": "State", "State": ".Swing" }
@@ -660,6 +732,26 @@
           {
             "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Sweep_Point", "Range": 200 },
             "BodyMotion": { "Type": "Seek", "DesiredAltitudeWeight": 0, "RelativeSpeed": { "Compute": "SweepHoverSpeed" }, "SlowDownDistance": 3, "StopDistance": 0.5 },
+            "HeadMotion": { "Type": "Nothing" }
+          }
+        ]
+      },
+      {
+        "Enabled": { "Compute": "Sweeps" },
+        "$Comment": "Jammed: slowly down to JamHeight above the floor at the camp's centre, its head left alone, until the effect is gone (the ending is above, with the entry).",
+        "Sensor": {
+          "Type": "State",
+          "State": ".Jammed"
+        },
+        "Instructions": [
+          {
+            "Continue": true,
+            "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "Leash", "Range": 0.1 }, "Offset": { "Compute": "[ 0, JamHeight, 6 ]" } },
+            "Actions": [ { "Type": "StorePosition", "Slot": "Christmas_Sleigh_Jam_Point" } ]
+          },
+          {
+            "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Jam_Point", "Range": 200 },
+            "BodyMotion": { "Type": "Seek", "DesiredAltitudeWeight": 0, "RelativeSpeed": { "Compute": "JamSpeed" }, "SlowDownDistance": 3, "StopDistance": 0.5 },
             "HeadMotion": { "Type": "Nothing" }
           }
         ]

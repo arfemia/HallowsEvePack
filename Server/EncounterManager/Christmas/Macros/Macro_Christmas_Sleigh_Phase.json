@@ -12,6 +12,11 @@
     "fight's entity and PropCount of PropRole PropDistance blocks from it (none when either is empty), and",
     "shows every member Moment.",
     "",
+    "With OpenMoment and JamMoment named, it also teaches the snowball jam as it happens: every member is",
+    "shown the first the first time the sleigh wears Christmas_Sleigh_Gun_Ready (its present is open and a",
+    "snowball would jam the gun), and the second the first time it wears Christmas_Sleigh_Jammed, each",
+    "once per try.",
+    "",
     "With LandedFlag named, the phase also lands him: the transition into it left him invulnerable, and",
     "LandingSeconds later he can be hurt again and ClearInteraction runs once more where he stands. Keep",
     "LandingSeconds over the falling sleigh's TimeLimit and ClimbTime together. The swap to the",
@@ -79,6 +84,14 @@
     "Moment": {
       "Value": "",
       "Description": "The FeedbackMoment every member is shown as the phase starts. Empty shows nothing."
+    },
+    "OpenMoment": {
+      "Value": "",
+      "Description": "The FeedbackMoment every member is shown the first time the present opens and its gun can be jammed. Empty shows nothing."
+    },
+    "JamMoment": {
+      "Value": "",
+      "Description": "The FeedbackMoment every member is shown the first time a snowball jams the gun. Empty shows nothing."
     },
     "Range": {
       "Value": 80,
@@ -166,6 +179,80 @@
             "Enabled": { "Compute": "!isEmpty(Moment)" },
             "Type": "ZigFeedback",
             "Moment": { "Compute": "Moment" },
+            "ToMembers": true
+          }
+        ]
+      },
+      {
+        "$Comment": "The present is open for the first time: what to do about it, once.",
+        "Enabled": { "Compute": "!isEmpty(OpenMoment)" },
+        "Continue": true,
+        "Sensor": {
+          "Type": "And",
+          "Sensors": [
+            {
+              "Type": "Flag",
+              "Name": "Christmas_Sleigh_Open_Told",
+              "Set": false
+            },
+            {
+              "Type": "Target",
+              "TargetSlot": "Boss",
+              "Range": { "Compute": "Range" },
+              "Filters": [
+                {
+                  "Type": "EntityEffect",
+                  "EffectId": "Christmas_Sleigh_Gun_Ready"
+                }
+              ]
+            }
+          ]
+        },
+        "Actions": [
+          {
+            "Type": "SetFlag",
+            "Name": "Christmas_Sleigh_Open_Told"
+          },
+          {
+            "Type": "ZigFeedback",
+            "Moment": { "Compute": "OpenMoment" },
+            "ToMembers": true
+          }
+        ]
+      },
+      {
+        "$Comment": "The gun is jammed for the first time, once.",
+        "Enabled": { "Compute": "!isEmpty(JamMoment)" },
+        "Continue": true,
+        "Sensor": {
+          "Type": "And",
+          "Sensors": [
+            {
+              "Type": "Flag",
+              "Name": "Christmas_Sleigh_Jam_Told",
+              "Set": false
+            },
+            {
+              "Type": "Target",
+              "TargetSlot": "Boss",
+              "Range": { "Compute": "Range" },
+              "Filters": [
+                {
+                  "Type": "EntityEffect",
+                  "EffectId": "Christmas_Sleigh_Jammed"
+                }
+              ]
+            }
+          ]
+        },
+        "Actions": [
+          {
+            "Type": "SetFlag",
+            "Name": "Christmas_Sleigh_Jam_Told"
+          },
+          {
+            "Type": "ZigFeedback",
+            "Moment": { "Compute": "JamMoment" },
             "ToMembers": true
           }
         ]

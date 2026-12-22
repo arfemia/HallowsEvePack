@@ -42,11 +42,12 @@
   "DropList": "Empty",
   "Instructions": [
     {
-      "$Comment": "Once, as it is hit: no healing, the drop's two clocks, and the engine howls.",
+      "$Comment": "Once, as it is hit: no healing, whatever its gun was doing stops (the last animation of a jam or a sweep would hold otherwise), the drop's two clocks, and the engine howls.",
       "Continue": true,
       "Sensor": { "Type": "Any", "Once": true },
       "Actions": [
         { "Type": "SetHealthRegen", "EnableRegen": false },
+        { "Type": "PlayAnimation", "Slot": "Action" },
         { "Type": "TimerStart", "Name": "Christmas_Sleigh_Fall_Least", "StartValueRange": { "Compute": "LeastFall" }, "RestartValueRange": { "Compute": "LeastFall" } },
         { "Type": "TimerStart", "Name": "Christmas_Sleigh_Fall_Limit", "StartValueRange": { "Compute": "TimeLimit" }, "RestartValueRange": { "Compute": "TimeLimit" } },
         { "Type": "PlaySound", "SoundEventId": "SFX_Gobliterator_Control_Loss_A" }

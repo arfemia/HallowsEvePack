@@ -1,0 +1,12 @@
+{
+  "$Comment": [
+    "What each member of the fight for Santa's stolen sleigh is told the first time a snowball jams its gun:",
+    "the sleigh sinks to sword height with its plating off, so hit it (the fight's Phase2Behavior,",
+    "Macro_Christmas_Sleigh_Phase, draws it as its JamMoment, once per try). The file name is the moment id.",
+    "Key is a line in this pack's christmas.sleigh.lang, written bare."
+  ],
+  "Toast": {
+    "Title": { "Key": "notify.christmas_sleigh_jammed" },
+    "Tone": "Success"
+  }
+}

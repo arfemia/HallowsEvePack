@@ -7,7 +7,8 @@
     "",
     "The guards first: 5 seconds after a player arrives, three Iron Reindeer rise before the tent",
     "(GuardWave, Macro_Orbis_Boss_Guards: two 15 blocks out across 40 degrees, one 15 blocks straight",
-    "ahead, the script facing north). Once none is left alive, the sleigh rises from",
+    "ahead, the script facing north). They drop snowballs, and as the last one falls the members are told",
+    "what for (ClearedMoment, Christmas_Sleigh_Snowballs). Once none is left alive, the sleigh rises from",
     "Christmas_Sleigh_Marker with the Thief Chief at the reins, one health step per player beyond the",
     "first (600 each on its 1400). It is one creature the whole fight, in four forms that share the",
     "same maximum health, so its health and the party's steps carry across each swap.",
@@ -17,9 +18,13 @@
     "transition swaps it to Christmas_Sleigh_Gun, waiting a moment for a move in flight to end. Phase 2,",
     "the present gun (Macro_Christmas_Sleigh_Phase): the plating goes on (Christmas_Sleigh_Plating, which",
     "the gun's sweep takes off while the present is open), two Present Thieves rise and the members are",
-    "told (Christmas_Sleigh_Gun). At 35% the same transition swaps it to Christmas_Sleigh_Falling,",
+    "told (Christmas_Sleigh_Gun). One snowball that hits the sleigh while the present is open jams the gun",
+    "(Christmas_Sleigh_Jam_Hit): the sleigh sags to sword height unplated for as long as",
+    "Christmas_Sleigh_Jammed lasts, and the gun then has to run one whole sweep before it can jam again.",
+    "The members are told once as the present first opens (OpenMoment) and once as it first jams",
+    "(JamMoment). At 35% the same transition swaps it to Christmas_Sleigh_Falling,",
     "invulnerable, waiting up to 3 seconds for a sweep to finish. Phase 3, the crash (the same macro): the",
-    "plating comes off, two more thieves rise and the members are told (Christmas_Sleigh_Crashed), while",
+    "plating comes off, and a jam with it, two more thieves rise and the members are told (Christmas_Sleigh_Crashed), while",
     "the falling sleigh, by its own role, drops, explodes, leaves Santa's sleigh wrecked where it struck",
     "(Christmas_Sleigh_Parked) and becomes Christmas_Thief_Chief on foot; 3 seconds after the swap he can",
     "be hurt. The fall has a time limit of its own, so the chief always comes; its TimeLimit and",
@@ -93,7 +98,8 @@
         "FarCount": [ 1, 1 ],
         "FarAngle": 0,
         "FarDistance": [ 15, 15 ],
-        "Range": 60
+        "Range": 60,
+        "ClearedMoment": "Christmas_Sleigh_Snowballs"
       },
       "Phase2Transition": {
         "HealthRange": [ 0, 0.7 ],
@@ -119,6 +125,8 @@
         "PropRole": "",
         "MusicPhase": "Phase2",
         "Moment": "Christmas_Sleigh_Gun",
+        "OpenMoment": "Christmas_Sleigh_Open",
+        "JamMoment": "Christmas_Sleigh_Jam",
         "Range": 80
       },
       "Phase3Transition": {

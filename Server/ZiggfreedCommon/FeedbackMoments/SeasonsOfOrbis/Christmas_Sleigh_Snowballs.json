@@ -1,0 +1,13 @@
+{
+  "$Comment": [
+    "What each member of the fight for Santa's stolen sleigh is told as the last of the three Iron Reindeer",
+    "falls, with the snowballs they dropped lying on the snow: what those are for (the fight's GuardWave,",
+    "Macro_Orbis_Boss_Guards, draws it as its ClearedMoment). It comes once per try, since a new try raises",
+    "the reindeer again. The file name is the moment id. Key is a line in this pack's christmas.sleigh.lang,",
+    "written bare."
+  ],
+  "Toast": {
+    "Title": { "Key": "notify.christmas_sleigh_snowballs" },
+    "Tone": "Info"
+  }
+}
