@@ -1,0 +1,30 @@
+{
+  "$Comment": "The snowy mountains round the Thieves' Camp: the game's own Zone 3 mountain setting with its wind, held to one weather at every hour. No creature of the world spawns here, since the game's spawn rules name their environments one by one and none names this.",
+  "Parent": "Env_Zone3_Mountains",
+  "WeatherForecasts": {
+    "0": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "1": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "2": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "3": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "4": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "5": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "6": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "7": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "8": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "9": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "10": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "11": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "12": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "13": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "14": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "15": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "16": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "17": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "18": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "19": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "20": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "21": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "22": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ],
+    "23": [ { "WeatherId": "Christmas_Mountain_Snow", "Weight": 100 } ]
+  }
+}
