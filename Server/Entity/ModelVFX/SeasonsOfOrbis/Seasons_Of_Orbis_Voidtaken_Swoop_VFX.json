@@ -1,0 +1,6 @@
+{
+  "$Comment": "The sheen the Voidtaken Horseman wears as he winds up a swoop (the effect Seasons_Of_Orbis_Voidtaken_Swoop_Glow): the game's own charge highlight (Parent, Saw_Charge_VFX) in the void's purple, the two colours his ward glows in. HighlightColor is the bright edge that sweeps over him, PostColor the wash left on him; keep the edge the brighter of the two so the wind-up still reads as a warning.",
+  "Parent": "Saw_Charge_VFX",
+  "HighlightColor": "#d3baff",
+  "PostColor": "#8843ff"
+}
