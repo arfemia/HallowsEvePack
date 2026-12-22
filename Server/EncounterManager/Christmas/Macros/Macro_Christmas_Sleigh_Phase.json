@@ -1,21 +1,27 @@
 {
   "$Comment": [
     "One of the stolen sleigh's later phases: its fight's Phase2Behavior (the present gun) and",
-    "Phase3Behavior (the crash, the Thief Chief on foot) both run this, each forwarded its own settings",
+    "Phase3Behavior (the sleigh shot down, then the Thief Chief on foot) both run this, each forwarded its own settings",
     "(Christmas_Sleigh_Encounter.json). The swap of form itself is the transition's (the game's",
     "Gobliterator macro); this macro does what follows it.",
     "",
     "The first moment the phase sees the boss bound in the Boss slot, it raises ArmedFlag (so all of this",
     "happens once per try), runs ClearInteraction where he stands (none when empty: the crash takes the",
     "present gun's plating off this way), puts Effect on him (none when empty: the gun phase puts the",
-    "plating on), moves the music to MusicPhase, raises AddCount of AddRole around the fight's entity and",
-    "PropCount of PropRole PropDistance blocks from it (none when either is empty: the crash parks Santa's",
-    "sleigh there), and shows every member Moment.",
+    "plating on), moves the music to MusicPhase, raises AddCount of AddRole AddDistance blocks out from the",
+    "fight's entity and PropCount of PropRole PropDistance blocks from it (none when either is empty), and",
+    "shows every member Moment.",
+    "",
+    "With OpenMoment and JamMoment named, it also teaches the snowball jam as it happens: every member is",
+    "shown the first the first time the sleigh wears Christmas_Sleigh_Gun_Ready (its present is open and a",
+    "snowball would jam the gun), and the second the first time it wears Christmas_Sleigh_Jammed, each",
+    "once per try.",
     "",
     "With LandedFlag named, the phase also lands him: the transition into it left him invulnerable, and",
-    "LandingSeconds later he can be hurt again and ClearInteraction runs once more where he stands. The",
-    "swap to his foot form already ends any sweep still running as the sleigh crashed, so this second",
-    "clear is only a safety, in case anything left plating on him. With LandedFlag empty nothing of the",
+    "LandingSeconds later he can be hurt again and ClearInteraction runs once more where he stands. Keep",
+    "LandingSeconds over the falling sleigh's TimeLimit and ClimbTime together. The swap to the",
+    "falling sleigh already ends any sweep still running, so this second clear is only a safety, in case",
+    "anything left plating on him. With LandedFlag empty nothing of the",
     "landing runs. Give each phase its own ArmedFlag, LandedFlag and LandingTimer,",
     "and clear every flag here in Macro_Christmas_Sleigh_Reset, so the next try plays them again."
   ],
@@ -55,6 +61,10 @@
       "Value": [ 2, 2 ],
       "Description": "How many of AddRole rise, as a [min, max] range."
     },
+    "AddDistance": {
+      "Value": [ 10, 14 ],
+      "Description": "Blocks from the fight's entity to where AddRole rises, as a [min, max] range: far enough out that none lands on top of the players."
+    },
     "PropRole": {
       "Value": "",
       "Description": "A still prop raised as the phase starts. Empty raises none."
@@ -74,6 +84,14 @@
     "Moment": {
       "Value": "",
       "Description": "The FeedbackMoment every member is shown as the phase starts. Empty shows nothing."
+    },
+    "OpenMoment": {
+      "Value": "",
+      "Description": "The FeedbackMoment every member is shown the first time the present opens and its gun can be jammed. Empty shows nothing."
+    },
+    "JamMoment": {
+      "Value": "",
+      "Description": "The FeedbackMoment every member is shown the first time a snowball jams the gun. Empty shows nothing."
     },
     "Range": {
       "Value": 80,
@@ -132,7 +150,7 @@
             "Type": "Spawn",
             "Kind": { "Compute": "AddRole" },
             "SpawnAngle": 360,
-            "DistanceRange": [ 4, 8 ],
+            "DistanceRange": { "Compute": "AddDistance" },
             "CountRange": { "Compute": "AddCount" }
           },
           {
@@ -161,6 +179,80 @@
             "Enabled": { "Compute": "!isEmpty(Moment)" },
             "Type": "ZigFeedback",
             "Moment": { "Compute": "Moment" },
+            "ToMembers": true
+          }
+        ]
+      },
+      {
+        "$Comment": "The present is open for the first time: what to do about it, once.",
+        "Enabled": { "Compute": "!isEmpty(OpenMoment)" },
+        "Continue": true,
+        "Sensor": {
+          "Type": "And",
+          "Sensors": [
+            {
+              "Type": "Flag",
+              "Name": "Christmas_Sleigh_Open_Told",
+              "Set": false
+            },
+            {
+              "Type": "Target",
+              "TargetSlot": "Boss",
+              "Range": { "Compute": "Range" },
+              "Filters": [
+                {
+                  "Type": "EntityEffect",
+                  "EffectId": "Christmas_Sleigh_Gun_Ready"
+                }
+              ]
+            }
+          ]
+        },
+        "Actions": [
+          {
+            "Type": "SetFlag",
+            "Name": "Christmas_Sleigh_Open_Told"
+          },
+          {
+            "Type": "ZigFeedback",
+            "Moment": { "Compute": "OpenMoment" },
+            "ToMembers": true
+          }
+        ]
+      },
+      {
+        "$Comment": "The gun is jammed for the first time, once.",
+        "Enabled": { "Compute": "!isEmpty(JamMoment)" },
+        "Continue": true,
+        "Sensor": {
+          "Type": "And",
+          "Sensors": [
+            {
+              "Type": "Flag",
+              "Name": "Christmas_Sleigh_Jam_Told",
+              "Set": false
+            },
+            {
+              "Type": "Target",
+              "TargetSlot": "Boss",
+              "Range": { "Compute": "Range" },
+              "Filters": [
+                {
+                  "Type": "EntityEffect",
+                  "EffectId": "Christmas_Sleigh_Jammed"
+                }
+              ]
+            }
+          ]
+        },
+        "Actions": [
+          {
+            "Type": "SetFlag",
+            "Name": "Christmas_Sleigh_Jam_Told"
+          },
+          {
+            "Type": "ZigFeedback",
+            "Moment": { "Compute": "JamMoment" },
             "ToMembers": true
           }
         ]

@@ -1,0 +1,9 @@
+{
+  "$Comment": "The stolen sleigh's present gun is out and can be jammed: while this is on the sleigh, one snowball that hits it jams the gun (Christmas_Sleigh_Jam_Hit, a step of the snowball's own hit). A warm glow over the sleigh shows it. The gun sweep puts it on as the present opens (Christmas_Sleigh_Gun_Open), unless the gun is still resting from the last jam (Christmas_Sleigh_Jam_Rest), and takes it off as the present shuts (Christmas_Sleigh_Gun_Close). Duration is only a safety for a sweep that never reaches its end; keep it over the seconds from the present opening to the last shot and under the flight's SweepTime (Christmas_Sleigh_Chase), when the present shuts whatever happened (tools/test_sleigh_guns.py checks it). It carries no icon, so it shows on no buff bar.",
+  "Duration": 5.5,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": false,
+  "ApplicationEffects": {
+    "EntityBottomTint": "#ffb347"
+  }
+}

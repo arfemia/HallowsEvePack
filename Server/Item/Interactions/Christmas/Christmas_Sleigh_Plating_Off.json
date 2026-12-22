@@ -1,0 +1,6 @@
+{
+  "$Comment": "Takes the stolen sleigh's frost plating (Christmas_Sleigh_Plating) off the sleigh that runs it, so it takes full damage. Christmas_Sleigh_Gun_Open runs it as the present opens; Christmas_Sleigh_Plating_On puts it back. The fight's script, which is not the sleigh, clears it with Christmas_Sleigh_Plating_Clear instead.",
+  "Type": "ClearEntityEffect",
+  "EntityEffectId": "Christmas_Sleigh_Plating",
+  "Entity": "User"
+}

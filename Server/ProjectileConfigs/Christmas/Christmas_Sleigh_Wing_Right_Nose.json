@@ -1,0 +1,6 @@
+{
+  "$Comment": "The stolen sleigh's right wing gun firing ahead as it dives (Christmas_Sleigh_Nose_Fire): Christmas_Sleigh_Shot from that gun's mouth along the way the sleigh is diving, tipped 22 degrees further down (Pitch), since the dive aims 2 blocks over the ring it lit, so that it lands in the ring and not past it (tools/test_sleigh_guns.py flies the dive and checks). SpawnOffset is the same gun mouth as in Christmas_Sleigh_Wing_Right_Down.",
+  "Parent": "Christmas_Sleigh_Shot",
+  "SpawnRotationOffset": {"Pitch": -22, "Yaw": 0, "Roll": 0},
+  "SpawnOffset": {"X": 0.875, "Y": -2.038, "Z": -0.875}
+}

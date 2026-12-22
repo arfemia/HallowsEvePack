@@ -1,0 +1,20 @@
+{
+  "$Comment": "One shot from the left barrel of the stolen sleigh's present gun, the step a sweep (Christmas_Sleigh_Sweep_Left and _Right) takes as Parent and gives its own Config, the shot aimed where the gun points by then. The flash is the game's Shotgun muzzle burst on the model's node Barrel, so it turns with the gun; never use the node named Gun, since the model has two of them. PositionOffset puts it at the barrel's mouth, in blocks, and RotationOffset turns the burst to fire forward. RunTime is the wait before the next shot, a twelfth of a second, so 24 fill the two seconds the gun takes to turn. The sleigh's own tilt is ignored (IgnorePitch, IgnoreRoll) and its heading is not, so a shot goes where the barrel points. Lifetime is how long a shot lives, in seconds, if it hits nothing.",
+  "Type": "Projectile",
+  "Config": "Christmas_Sleigh_Shot_Y015",
+  "IgnorePitch": true,
+  "IgnoreRoll": true,
+  "RunTime": 0.0833,
+  "Lifetime": 3,
+  "Effects": {
+    "Particles": [
+      {
+        "SystemId": "Shotgun",
+        "TargetEntityPart": "Entity",
+        "TargetNodeName": "Barrel",
+        "PositionOffset": {"Z": 0.25},
+        "RotationOffset": {"Yaw": 90}
+      }
+    ]
+  }
+}

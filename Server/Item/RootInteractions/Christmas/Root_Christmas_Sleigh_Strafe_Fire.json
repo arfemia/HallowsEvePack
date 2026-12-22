@@ -1,0 +1,5 @@
+{
+  "$Comment": "One burst of the stolen sleigh's strafing run, the attack its flight (Christmas_Sleigh_Chase, LineFire) starts at each ring of the row. It runs Christmas_Sleigh_Strafe_Fire. The Attack tag is what lets an NPC's Attack action use it at all (the game refuses an untagged one).",
+  "Interactions": ["Christmas_Sleigh_Strafe_Fire"],
+  "Tags": {"Attack": ["Ranged"]}
+}

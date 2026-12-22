@@ -1,0 +1,20 @@
+{
+  "$Comment": "One shot from the stolen sleigh's left wing gun, the step its strafing run (Christmas_Sleigh_Strafe_Fire) and its dive (Christmas_Sleigh_Nose_Fire) take as Parent. The flash is the game's Shotgun muzzle burst on the model's node Wing L, moved out to the gun's mouth by PositionOffset (blocks from that node, X to the model's left) and turned to fire forward by RotationOffset. As written it fires straight down for a strafing run; the dive swaps Config and reads the sleigh's own tilt (IgnorePitch false). RunTime is the wait before the next shot, Lifetime how long a shot lives, in seconds, if it hits nothing.",
+  "Type": "Projectile",
+  "Config": "Christmas_Sleigh_Wing_Left_Down",
+  "IgnorePitch": true,
+  "IgnoreRoll": true,
+  "RunTime": 0.06,
+  "Lifetime": 3,
+  "Effects": {
+    "Particles": [
+      {
+        "SystemId": "Shotgun",
+        "TargetEntityPart": "Entity",
+        "TargetNodeName": "Wing L",
+        "PositionOffset": {"X": 0.875, "Y": 0.08, "Z": -0.125},
+        "RotationOffset": {"Yaw": 90}
+      }
+    ]
+  }
+}

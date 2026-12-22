@@ -1,0 +1,6 @@
+{
+  "$Comment": "The stolen sleigh's gun was jammed and cannot be jammed again yet: while this is on, its present opens without Christmas_Sleigh_Gun_Ready, so a snowball does nothing to it. A jam puts it on (Christmas_Sleigh_Jam_Hit) and the next sweep that runs to its end takes it off (Christmas_Sleigh_Gun_Close), so however many players throw, the gun always gets one whole sweep in between two jams. A sweep cut short by anything else does not count, and leaves this on. Infinite, so only a whole sweep, the crash and the fight's reset (Christmas_Sleigh_Plating_Clear) take it off. It carries no icon, so it shows on no buff bar.",
+  "Infinite": true,
+  "OverlapBehavior": "Ignore",
+  "Debuff": false
+}

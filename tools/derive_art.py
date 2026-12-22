@@ -65,7 +65,8 @@ What it writes (pack-relative):
       light strings and the present on the seat (SLEIGH_FLYING_CUT), so the flying sleigh and its rider
       stay under the node cap. Animations/Rest.blockyanim is an animation with no node tracks, which the
       flying sleigh's Model JSON names for the animations the game asks for by name (Alerted) that the
-      artist's six do not cover, so it plays and nothing moves.
+      artist's six do not cover, so it plays and nothing moves. Animations/Jammed.blockyanim holds the last
+      frame of the artist's Open_Present, for the gun a snowball has jammed.
   Common/NPC/Christmas/Thief_Chief/                    the Thief Chief seated in the flying sleigh: the
       vanilla Trork rig posed in the seat (Thief_Chief_Rider.blockymodel), and the Chieftain's chest,
       tusks and eyes and the Santa hat worn on him (Thief_Chief_Rider_*.blockymodel), all scaled to the
@@ -101,7 +102,7 @@ Common/NPC/Hallows_Eve/Headless_Horseman/Horse/ holds his black horse's texture,
 rotted tail, which his mounted Model JSON and the steed's name directly, and which the Steed
 Trophy is baked from. Replace those files to change his look.
 Common/NPC/Christmas/Sleigh/ holds the artist's sleigh texture and its six animations
-(Animations/, beside the Rest.blockyanim this tool writes), which the sleigh's Model JSONs name
+(Animations/, beside the Rest.blockyanim and Jammed.blockyanim this tool writes), which the sleigh's Model JSONs name
 directly, and Common/NPC/Christmas/Iron_Reindeer/
 his iron reindeer, which the reindeer's Model JSON names and the Iron Reindeer Figure is baked from.
 Replace those files (and tools/seed/sleigh/ for the sleigh's model) to change their look.
@@ -621,6 +622,9 @@ SLEIGH_TEXTURE = f"{SLEIGH_ART}/Sleigh1_Texture.png"
 # model for by name (Alerted) that the artist's six do not cover: the shape of the game's own empty
 # animation (NPC/Beast/Scarak_Broodmother/Animations/Roll.blockyanim).
 SLEIGH_REST = f"{SLEIGH_ART}/Animations/Rest.blockyanim"
+# The gun jammed by a snowball: the pose the artist's opening ends in, held, with nothing turning.
+SLEIGH_OPENING = f"{SLEIGH_ART}/Animations/Open_Present.blockyanim"
+SLEIGH_JAMMED = f"{SLEIGH_ART}/Animations/Jammed.blockyanim"
 # The flying sleigh drops the two light strings, by name, and the small present on the seat's front
 # edge, by id, where the rider's legs go.
 SLEIGH_FLYING_CUT = ("Lights L", "Lights R")
@@ -2547,6 +2551,16 @@ def rest_animation():
     return {"formatVersion": 1, "duration": 60, "holdLastKeyframe": False, "nodeAnimations": {}}
 
 
+def jammed_animation(opening):
+    """The sleigh's gun stopped with its present open (SLEIGH_JAMMED): the last frame of the artist's opening
+    (SLEIGH_OPENING), held. It moves no node the opening leaves alone, so the barrels stand still."""
+    return {
+        **opening, "holdLastKeyframe": True,
+        "nodeAnimations": {node: {track: [{**keys[-1], "time": 0}] if keys else [] for track, keys in tracks.items()}
+                           for node, tracks in opening["nodeAnimations"].items()},
+    }
+
+
 def build(seed_dir, art_dir=PACK / "Common"):
     """Returns ({pack-relative path: bytes}, {Common/-relative model path: model dict, the vanilla
     rigs an icon renders from, the hand-made armour and its worn icon models included},
@@ -2615,6 +2629,8 @@ def build(seed_dir, art_dir=PACK / "Common"):
     outputs.update(voidtaken_model)
     outputs.update(voidtaken_patch)
     outputs[f"Common/{SLEIGH_REST}"] = (json.dumps(rest_animation(), indent=2) + "\n").encode("utf-8")
+    opening = json.loads((art_dir / SLEIGH_OPENING).read_text(encoding="utf-8-sig"))
+    outputs[f"Common/{SLEIGH_JAMMED}"] = (json.dumps(jammed_animation(opening), indent=2) + "\n").encode("utf-8")
     for name, model in models.items():
         outputs[f"Common/{name}"] = (json.dumps(model, indent=2) + "\n").encode("utf-8")
     texture_rgba = {}

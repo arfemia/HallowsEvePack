@@ -1,6 +1,6 @@
 {
-  "$Comment": "One shot of the stolen sleigh's gun sweep, the base its 24 aimed shots (Christmas_Sleigh_Shot_Y000 to _Y345) take as Parent; the sweep (Christmas_Sleigh_Sweep_Left and _Right) fires those, never this one. It looks like the snowball a player throws (the game's Rubble_Ice), flies straight (Gravity 0) at LaunchForce blocks a second from the gun's height, pitched 20 degrees down, 1.5 blocks out along its path (SpawnOffset Z; the game's forward is minus Z), so it passes over anyone close under the sleigh and lands about 15 blocks out, and bursts as Christmas_Sleigh_Shot_Burst (players only) on whatever it strikes, a present pile included. A child's SpawnRotationOffset and SpawnOffset replace these whole, so each Y config restates its Pitch: to aim the ring nearer or farther, change Pitch in all 24 together.",
-  "Model": "Rubble_Ice",
+  "$Comment": "One shot from the stolen sleigh's guns, and the one place that says what those guns fire: Model is the shell and its tracer (Models/Christmas/Projectiles/Christmas_Sleigh_Bullet.json), LaunchWorldSoundEventId is the shot's sound, and both of its Interactions run Christmas_Sleigh_Shot_Burst, which names what the hit looks and sounds like and how hard it hits. Every aimed shot takes this file as its Parent and changes only where the shot starts and which way it goes: the present gun's 24 (Christmas_Sleigh_Shot_Y000 to _Y345) and the wing guns' four (Christmas_Sleigh_Wing_Left_Down, _Right_Down, _Left_Nose and _Right_Nose). None fires this file itself. A shot flies straight (Gravity 0) at LaunchForce blocks a second. The game starts it at the sleigh's eye height, 2.6 blocks over its floor, moved by SpawnOffset; RotateSpawnOffsetByPitch off keeps that offset level however steeply the shot points, so a child's X (right), Y (up) and Z (back) are plain blocks. SpawnRotationOffset turns the shot from the sleigh's own heading: Pitch below 0 points it down, Yaw above 0 to the left.",
+  "Model": "Christmas_Sleigh_Bullet",
   "UseModelScale": true,
   "Physics": {
     "Type": "Standard",
@@ -12,9 +12,9 @@
     "SticksVertically": true
   },
   "LaunchForce": 30,
-  "SpawnOffset": {"X": 0, "Y": 0, "Z": -1.5},
+  "RotateSpawnOffsetByPitch": false,
   "SpawnRotationOffset": {"Pitch": -20, "Yaw": 0, "Roll": 0},
-  "LaunchWorldSoundEventId": "SFX_Staff_Ice_Shoot",
+  "LaunchWorldSoundEventId": "SFX_Handgun_Fire",
   "Interactions": {
     "ProjectileHit": {
       "Interactions": [

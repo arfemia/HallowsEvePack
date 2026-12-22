@@ -1,5 +1,5 @@
 {
-  "$Comment": "A Snowball's flight. Parent is the game's own thrown-rubble flight (Projectile_Config_Rubble), so its gravity gives a hand-thrown arc; LaunchForce is gentler than the rubble's 45, and Model is the game's ice rubble lump. Both interaction roots are restated, which replaces the parent's whole map (it has only these two), so the rubble's damage never fires: nothing here deals damage. On a hit, the game's Slow lands on whoever was hit for two seconds (Duration overrides Slow's own ten), a puff of snow bursts with the game's snow breaking sound, and the snowball is removed; a miss gives only the puff. The slow reaches players with PvP off and in the Forgotten Temple too, since it is no damage. The throw's Lifetime (Christmas_Snowball_Throw) removes it after 3 seconds if it never lands.",
+  "$Comment": "A Snowball's flight. Parent is the game's own thrown-rubble flight (Projectile_Config_Rubble), so its gravity gives a hand-thrown arc; LaunchForce is gentler than the rubble's 45, and Model is the game's ice rubble lump. Both interaction roots are restated, which replaces the parent's whole map (it has only these two), so the rubble's damage never fires: nothing here deals damage. On a hit, the game's Slow lands on whoever was hit for two seconds (Duration overrides Slow's own ten), the stolen sleigh's gun jams if that was the sleigh with its present open (Christmas_Sleigh_Jam_Hit, which does nothing to anyone else), a puff of snow bursts with the game's snow breaking sound, and the snowball is removed; a miss gives only the puff. The slow reaches players with PvP off and in the Forgotten Temple too, since it is no damage. The throw's Lifetime (Christmas_Snowball_Throw) removes it after 3 seconds if it never lands.",
   "Parent": "Projectile_Config_Rubble",
   "Model": "Rubble_Ice",
   "LaunchForce": 25,
@@ -8,6 +8,7 @@
       "Cooldown": {"Cooldown": 0},
       "Interactions": [
         {"Type": "ApplyEffect", "EffectId": "Slow", "Entity": "Target", "Duration": 2},
+        "Christmas_Sleigh_Jam_Hit",
         {
           "Type": "Simple",
           "RunTime": 0,

@@ -1,0 +1,7 @@
+{
+  "$Comment": "What an Iron Reindeer drops in the Thieves' Camp: snowballs, which jam the sleigh's gun when its present opens later in the fight (Christmas_Sleigh_Jam_Hit). Three reindeer guard the camp, so between them there are always enough for one player to miss a few and still jam it; keep QuantityMin at 1 or more. The role names this list in its DropList (NPC/Roles/Christmas/Christmas_Iron_Reindeer.json).",
+  "Container": {
+    "Type": "Single",
+    "Item": { "ItemId": "Christmas_Snowball", "QuantityMin": 2, "QuantityMax": 3 }
+  }
+}

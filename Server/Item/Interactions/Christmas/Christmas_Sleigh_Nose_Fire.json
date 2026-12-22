@@ -1,0 +1,10 @@
+{
+  "$Comment": "The burst the stolen sleigh fires ahead of itself as it dives: both wing guns twice, a tenth of a second apart, down into the ring its flight lit where its target stood. Its flight (Christmas_Sleigh_Chase, NoseFire) starts it through Root_Christmas_Sleigh_Nose_Fire.",
+  "Type": "Serial",
+  "Interactions": [
+    {"Parent": "Christmas_Sleigh_Fire_Wing_Left", "Config": "Christmas_Sleigh_Wing_Left_Nose", "IgnorePitch": false, "RunTime": 0.1},
+    {"Parent": "Christmas_Sleigh_Fire_Wing_Right", "Config": "Christmas_Sleigh_Wing_Right_Nose", "IgnorePitch": false, "RunTime": 0.1},
+    {"Parent": "Christmas_Sleigh_Fire_Wing_Left", "Config": "Christmas_Sleigh_Wing_Left_Nose", "IgnorePitch": false, "RunTime": 0.1},
+    {"Parent": "Christmas_Sleigh_Fire_Wing_Right", "Config": "Christmas_Sleigh_Wing_Right_Nose", "IgnorePitch": false, "RunTime": 0.1}
+  ]
+}
