@@ -1,0 +1,47 @@
+{
+  "$Comment": "The rings of one volley from the wrecked sleigh's gun (Christmas_Sleigh_Parked): six rows of three, one row for each shot of Christmas_Sleigh_Wreck_Left (East -1, the west half of the camp) or _Right (East 1), lit one after another as the gun comes round, each about a second before its shot. East and South point each row the way its shot flies, the shots being 30 degrees apart, and After is when it lights, in seconds from the present starting to open: a sixth of a second between rows, as between shots. The wreck faces north, so the rows never turn. tools/test_sleigh_guns.py holds them to the shots.",
+  "Type": "Component",
+  "Class": "Instruction",
+  "Interface": "Hytale.Instruction.Combat",
+  "Parameters": {
+    "East": {
+      "Value": -1,
+      "Description": "Which half of the camp the volley crosses: 1 for the east, -1 for the west."
+    }
+  },
+  "Content": {
+    "Continue": true,
+    "Instructions": [
+      {
+        "$Comment": "Shot 1, 15 degrees round from north.",
+        "Reference": "Christmas_Sleigh_Wreck_Lane",
+        "Modify": { "East": { "Compute": "East * 0.259" }, "South": -0.966, "After": [ 1.1, 1.1 ] }
+      },
+      {
+        "$Comment": "Shot 2, 45.",
+        "Reference": "Christmas_Sleigh_Wreck_Lane",
+        "Modify": { "East": { "Compute": "East * 0.707" }, "South": -0.707, "After": [ 1.27, 1.27 ] }
+      },
+      {
+        "$Comment": "Shot 3, 75.",
+        "Reference": "Christmas_Sleigh_Wreck_Lane",
+        "Modify": { "East": { "Compute": "East * 0.966" }, "South": -0.259, "After": [ 1.43, 1.43 ] }
+      },
+      {
+        "$Comment": "Shot 4, 105.",
+        "Reference": "Christmas_Sleigh_Wreck_Lane",
+        "Modify": { "East": { "Compute": "East * 0.966" }, "South": 0.259, "After": [ 1.6, 1.6 ] }
+      },
+      {
+        "$Comment": "Shot 5, 135.",
+        "Reference": "Christmas_Sleigh_Wreck_Lane",
+        "Modify": { "East": { "Compute": "East * 0.707" }, "South": 0.707, "After": [ 1.77, 1.77 ] }
+      },
+      {
+        "$Comment": "Shot 6, 165, almost south.",
+        "Reference": "Christmas_Sleigh_Wreck_Lane",
+        "Modify": { "East": { "Compute": "East * 0.259" }, "South": 0.966, "After": [ 1.93, 1.93 ] }
+      }
+    ]
+  }
+}

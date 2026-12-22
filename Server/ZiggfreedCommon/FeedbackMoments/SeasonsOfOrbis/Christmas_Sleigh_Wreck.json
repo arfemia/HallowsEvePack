@@ -1,0 +1,13 @@
+{
+  "$Comment": [
+    "What each member of the fight for Santa's stolen sleigh is told the first time the wrecked sleigh's",
+    "present opens after the crash, while there are still two seconds before the first shot: the gun still",
+    "works, and the two answers to it they already know (the fight's Phase3Behavior,",
+    "Macro_Christmas_Sleigh_Phase, draws it as its OpenMoment, once per try). The file name is the moment",
+    "id. Key is a line in this pack's christmas.sleigh.lang, written bare."
+  ],
+  "Toast": {
+    "Title": { "Key": "notify.christmas_sleigh_wreck" },
+    "Tone": "Warning"
+  }
+}

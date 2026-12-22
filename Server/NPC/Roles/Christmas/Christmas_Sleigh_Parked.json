@@ -1,9 +1,29 @@
 {
-  "$Comment": "Santa's sleigh parked after the crash: a prop the falling sleigh (Christmas_Sleigh_Falling, its WreckRole) leaves where it struck as the Thief Chief climbs out, so the sleigh the players fought stands there for the rest of the fight. It is the game's own pattern for a boss's prop, the Gobliterator's wrecked lower half (Goblin_Gobliterator_Bottom_Phase3): a Generic role, not a Variant of a template, that cannot be hurt or shoved, stands on the ground (a Walk controller, so it falls onto the snow) and does nothing at all. Its look is the model Christmas_Sleigh_Parked (the full sleigh, lights and all, with no rider) and its nameplate reads Santa's Sleigh. It is in Christmas_Sleigh_Prop_Group, which the fight clears when it resets, and leaves no memory entry.",
+  "$Comment": "Santa's sleigh wrecked in the snow, with its present gun still going: what the falling sleigh (Christmas_Sleigh_Falling, its WreckRole) leaves where it struck as the Thief Chief climbs out. It cannot be hurt or shoved and never moves from the spot; it only turns to face north and stays that way, so where its shots land is the same every time. FirstWait seconds after the crash, and every BetweenWait after that, it opens and fires a volley over one half of the camp, west (Left) or east (Right), picked at random: the same present, barrels, whine, shells and rings as the sleigh's gun in the air (Christmas_Sleigh_Wreck_Left and _Right), with three rings for each of its six shots (Christmas_Sleigh_Wreck_Rings). A snowball jams it as it jammed the sleigh (Christmas_Sleigh_Jam_Hit), for as long as Christmas_Sleigh_Jammed lasts, and one whole volley has to run before it can jam again; the other half of the camp is quiet, and a heap of presents stops the shells. The volley's present puts the frost plating on as it shuts, which does nothing here but show that the gun is shut. A volley cut short by a jam never shuts the present, so Wait does. Quiet is the state that never fires: the falling sleigh starts it there when it came down far from the camp's centre. The moment no form of the Thief Chief is left alive it goes in a puff of smoke, so a win leaves nothing behind, and it is in Christmas_Sleigh_Prop_Group, which the fight clears when it resets. Its look is the model Christmas_Sleigh_Parked (the full sleigh, lights and all, with no rider), its nameplate reads Santa's Sleigh, and it leaves no memory entry. It is a Generic role, the game's own pattern for a boss's prop (Goblin_Gobliterator_Bottom_Phase3).",
   "Type": "Generic",
+  "Parameters": {
+    "FirstWait": {
+      "Value": [ 6, 6 ],
+      "Description": "Seconds from the crash to the first volley, so the chief gets his entrance. Keep it over the seconds the fight's LandingSeconds may have left to run, since the landing takes a jam and the plating off anything beside the chief."
+    },
+    "BetweenWait": {
+      "Value": [ 14, 14 ],
+      "Description": "Seconds from the start of one volley to the start of the next. Keep it over VolleyTime and Christmas_Sleigh_Jammed's Duration together."
+    },
+    "VolleyTime": {
+      "Value": [ 4.5, 4.5 ],
+      "Description": "Seconds a volley is given; the present opening, the barrels, the shots and the present shutting take a little over 4."
+    },
+    "BossGroup": {
+      "Value": [ "Christmas_Sleigh_Group" ],
+      "Description": "The group holding every form of the Thief Chief: while none is alive within 80 blocks, the wreck leaves."
+    }
+  },
   "Appearance": "Christmas_Sleigh_Parked",
   "KnockbackScale": 0,
   "Invulnerable": true,
+  "DefaultPlayerAttitude": "Ignore",
+  "DefaultNPCAttitude": "Ignore",
   "MotionControllerList": [
     {
       "Type": "Walk",
@@ -14,16 +34,163 @@
     }
   ],
   "MaxHealth": 100,
+  "DropList": "Empty",
+  "StartState": "Wait",
   "Instructions": [
     {
+      "$Comment": "It faces a point far to the north and 10 degrees up, and its body follows its head. A shot takes its aim from the head: the gun's shots point 20 degrees down, so from the ground they leave 10 down and land about 15 blocks out, where they landed from the air. Offset is that point, from its feet: 100 blocks north, 17.6 above its eyes, which are 2.6 up.",
+      "Continue": true,
+      "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "Self", "Filters": [] }, "Offset": [ 0, 20.2, -100 ] },
+      "BodyMotion": { "Type": "MatchLook" },
+      "HeadMotion": { "Type": "Watch" }
+    },
+    {
+      "$Comment": "Once: the wait for the first volley.",
+      "Continue": true,
+      "Sensor": { "Type": "Any", "Once": true },
+      "Actions": [
+        { "Type": "TimerStart", "Name": "Christmas_Sleigh_Wreck_Rest", "StartValueRange": { "Compute": "FirstWait" }, "RestartValueRange": { "Compute": "BetweenWait" } }
+      ]
+    },
+    {
+      "$Comment": "The Thief Chief is gone: no more volleys. The short wait keeps the moment he changes form from counting.",
+      "Continue": true,
+      "Sensor": {
+        "Type": "And",
+        "Sensors": [
+          { "Type": "Not", "Sensor": { "Type": "State", "State": "Quiet" } },
+          { "Type": "Not", "Sensor": { "Type": "Mob", "Range": 80, "Filters": [ { "Type": "NPCGroup", "IncludeGroups": { "Compute": "BossGroup" } } ] } }
+        ]
+      },
+      "ActionsBlocking": true,
+      "Actions": [
+        { "Type": "Timeout", "Delay": [ 0.3, 0.3 ] },
+        { "Type": "State", "State": "Quiet" }
+      ]
+    },
+    {
+      "$Comment": "Quiet, and he is gone: the wreck goes too.",
+      "Continue": true,
+      "Sensor": {
+        "Type": "And",
+        "Sensors": [
+          { "Type": "State", "State": "Quiet" },
+          { "Type": "Not", "Sensor": { "Type": "Mob", "Range": 80, "Filters": [ { "Type": "NPCGroup", "IncludeGroups": { "Compute": "BossGroup" } } ] } }
+        ]
+      },
       "Instructions": [
         {
+          "Sensor": { "Type": "Self", "Filters": [] },
+          "ActionsBlocking": true,
+          "Actions": [
+            { "Type": "Timeout", "Delay": [ 0.3, 0.3 ] },
+            { "Type": "SpawnParticles", "PositionSource": "Sensor", "ParticleSystem": "Effect_Death_Medium", "Offset": [ 0, 1, 0 ] },
+            { "Type": "Remove", "UseTarget": false }
+          ]
+        }
+      ]
+    },
+    {
+      "$Comment": "Jammed: a snowball put Christmas_Sleigh_Jammed on it. The barrels stop where they are with the present open (the Jammed animation) and it groans, as it did in the air.",
+      "Continue": true,
+      "Sensor": {
+        "Type": "And",
+        "Sensors": [
+          { "Type": "Self", "Filters": [ { "Type": "EntityEffect", "EffectId": "Christmas_Sleigh_Jammed" } ] },
+          { "Type": "Not", "Sensor": { "Type": "State", "State": "Jammed" } }
+        ]
+      },
+      "Actions": [
+        { "Type": "PlayAnimation", "Animation": "Jammed", "Slot": "Action" },
+        { "Type": "PlaySound", "SoundEventId": "SFX_Gobliterator_Stagger" },
+        { "Type": "State", "State": "Jammed" }
+      ]
+    },
+    {
+      "$Comment": "The jam is over.",
+      "Continue": true,
+      "Sensor": {
+        "Type": "And",
+        "Sensors": [
+          { "Type": "State", "State": "Jammed" },
+          { "Type": "Self", "Filters": [ { "Type": "Not", "Filter": { "Type": "EntityEffect", "EffectId": "Christmas_Sleigh_Jammed" } } ] }
+        ]
+      },
+      "Actions": [ { "Type": "State", "State": "Wait" } ]
+    },
+    {
+      "Continue": true,
+      "Sensor": { "Type": "State", "State": "Wait" },
+      "Instructions": [
+        {
+          "$Comment": "A volley that was cut short never shut the present or put the plating back: both happen here.",
+          "Continue": true,
           "Sensor": {
-            "Type": "Any"
+            "Type": "And",
+            "Sensors": [
+              { "Type": "Flag", "Name": "Christmas_Sleigh_Wreck_Opened" },
+              { "Type": "Self", "Filters": [ { "Type": "Not", "Filter": { "Type": "EntityEffect", "EffectId": "Christmas_Sleigh_Plating" } } ] }
+            ]
           },
-          "BodyMotion": {
-            "Type": "Nothing"
-          }
+          "Actions": [
+            { "Type": "PlayAnimation", "Animation": "Close_Present", "Slot": "Action" },
+            { "Type": "ApplyEntityEffect", "UseTarget": false, "EntityEffect": "Christmas_Sleigh_Plating" }
+          ]
+        },
+        {
+          "$Comment": "The next volley, over either half of the camp.",
+          "Sensor": { "Type": "Timer", "Name": "Christmas_Sleigh_Wreck_Rest", "State": "Stopped" },
+          "Actions": [
+            { "Type": "SetFlag", "Name": "Christmas_Sleigh_Wreck_Opened" },
+            { "Type": "TimerRestart", "Name": "Christmas_Sleigh_Wreck_Rest" },
+            {
+              "Type": "Random",
+              "Actions": [
+                { "Weight": 50, "Action": { "Type": "State", "State": "Left" } },
+                { "Weight": 50, "Action": { "Type": "State", "State": "Right" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "$Comment": "A volley over the west half: the shots and their rings start together.",
+      "Continue": true,
+      "Sensor": { "Type": "State", "State": "Left" },
+      "Instructions": [
+        {
+          "Continue": true,
+          "ActionsBlocking": true,
+          "Actions": [
+            { "Type": "Attack", "Attack": "Root_Christmas_Sleigh_Wreck_Left", "SkipAiming": true, "AvoidFriendlyFire": false, "AttackPauseRange": [ 0, 0 ] },
+            { "Type": "Timeout", "Delay": { "Compute": "VolleyTime" } },
+            { "Type": "State", "State": "Wait" }
+          ]
+        },
+        {
+          "Reference": "Christmas_Sleigh_Wreck_Rings",
+          "Modify": { "East": -1 }
+        }
+      ]
+    },
+    {
+      "$Comment": "The same over the east half.",
+      "Continue": true,
+      "Sensor": { "Type": "State", "State": "Right" },
+      "Instructions": [
+        {
+          "Continue": true,
+          "ActionsBlocking": true,
+          "Actions": [
+            { "Type": "Attack", "Attack": "Root_Christmas_Sleigh_Wreck_Right", "SkipAiming": true, "AvoidFriendlyFire": false, "AttackPauseRange": [ 0, 0 ] },
+            { "Type": "Timeout", "Delay": { "Compute": "VolleyTime" } },
+            { "Type": "State", "State": "Wait" }
+          ]
+        },
+        {
+          "Reference": "Christmas_Sleigh_Wreck_Rings",
+          "Modify": { "East": 1 }
         }
       ]
     }

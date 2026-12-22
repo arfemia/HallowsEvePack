@@ -53,6 +53,7 @@
         "Actions": [
           { "Type": "SetFlag", "Name": "Christmas_Sleigh_P2_Armed", "SetTo": false },
           { "Type": "SetFlag", "Name": "Christmas_Sleigh_Open_Told", "SetTo": false },
+          { "Type": "SetFlag", "Name": "Christmas_Sleigh_Wreck_Told", "SetTo": false },
           { "Type": "SetFlag", "Name": "Christmas_Sleigh_Jam_Told", "SetTo": false },
           { "Type": "SetFlag", "Name": "Christmas_Sleigh_P3_Armed", "SetTo": false },
           { "Type": "SetFlag", "Name": "Christmas_Sleigh_P3_Landed", "SetTo": false },
