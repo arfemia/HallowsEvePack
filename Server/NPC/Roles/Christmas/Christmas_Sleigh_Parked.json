@@ -91,13 +91,14 @@
       ]
     },
     {
-      "$Comment": "Jammed: a snowball put Christmas_Sleigh_Jammed on it. The barrels stop where they are with the present open (the Jammed animation) and it groans, as it did in the air.",
+      "$Comment": "Jammed: a snowball put Christmas_Sleigh_Jammed on it. The barrels stop where they are with the present open (the Jammed animation) and it groans, as it did in the air. Not once it is Quiet, or a jam would call it back from leaving.",
       "Continue": true,
       "Sensor": {
         "Type": "And",
         "Sensors": [
           { "Type": "Self", "Filters": [ { "Type": "EntityEffect", "EffectId": "Christmas_Sleigh_Jammed" } ] },
-          { "Type": "Not", "Sensor": { "Type": "State", "State": "Jammed" } }
+          { "Type": "Not", "Sensor": { "Type": "State", "State": "Jammed" } },
+          { "Type": "Not", "Sensor": { "Type": "State", "State": "Quiet" } }
         ]
       },
       "Actions": [
