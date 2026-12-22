@@ -1,0 +1,11 @@
+{
+  "$Comment": [
+    "Christmas on the temple hub's streets, laid while the calendar event Christmas runs: a lit fir by each of",
+    "the four squares round the Concourse and a wreath on each lamp of the streets beside it. Drawn from",
+    "tools/hub/Christmas.json by CommonLib's tools/rooms/dress_hub.py. An owner switches it off by this id in",
+    "mods/ziggfreedcommon/hub-districts.json."
+  ],
+  "Season": "Christmas",
+  "Dresses": { "Streets": true },
+  "Prefab": { "Base": "Christmas.Hub.Streets" }
+}

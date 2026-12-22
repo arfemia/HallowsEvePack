@@ -1,0 +1,19 @@
+{
+  "$Comment": [
+    "Christmas over the temple hub's Concourse, laid while the calendar event Christmas runs: the great tree",
+    "in the north-west garden, snowy firs up the north avenue, garlands and lights on the gates and boards,",
+    "and light snow in the sky (Dresses.Environment). Dresses paints it over CommonLib's own Concourse",
+    "wherever that stands, so it claims no lot and changes no file of CommonLib's.",
+    "",
+    "Its prefab is drawn from tools/hub/Christmas.json by CommonLib's tools/rooms/dress_hub.py: edit that and",
+    "run the tool, never the prefab. Great_Tree is the spot the presents stand from",
+    "(NpcPlacements/Christmas_Hub_Presents.json). An owner switches it off with { \"Christmas_Hub_Concourse\":",
+    "{ \"Enabled\": false } } in mods/ziggfreedcommon/hub-districts.json."
+  ],
+  "Season": "Christmas",
+  "Dresses": { "District": "Zc_Hub_Concourse", "Environment": "Christmas_Hub" },
+  "Prefab": { "Base": "Christmas.Hub.Concourse" },
+  "Anchors": [
+    { "Name": "Great_Tree", "At": { "X": -19, "Y": 1, "Z": -25 }, "Yaw": 0 }
+  ]
+}

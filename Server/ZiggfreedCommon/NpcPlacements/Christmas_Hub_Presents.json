@@ -1,0 +1,33 @@
+{
+  "$Comment": [
+    "Eight wrapped presents under the great tree in the temple hub, to look at only: they are props, never",
+    "saved, never opened, drawn while the calendar event Christmas runs. No character stands here.",
+    "",
+    "The anchor is the Great_Tree spot of this pack's own dressing (HubDistricts/SeasonsOfOrbis/",
+    "Christmas_Hub_Concourse.json), so in a hub without the dressing there are no presents either. Each",
+    "Offset runs from that spot along the world's own axes, X toward the tree when it is negative; Y is 1.0",
+    "because a block is drawn centred on its point and the snow under the tree is half a block deep. After",
+    "moving one, run CommonLib's tools/rooms/dress_hub.py with --check: it fails on a present that floats,",
+    "sinks or stands on a way. An owner switches them off by this id in mods/ziggfreedcommon/npc-placements.json."
+  ],
+  "Name": "Christmas_Hub_Presents",
+  "Enabled": true,
+  "Season": "Christmas",
+  "Where": { "GameplayConfig": [ "ZiggfreedCommon_Hub" ] },
+  "Anchor": {
+    "Custom": {
+      "Provider": "ziggfreedcommon:hub",
+      "Params": { "District": "Christmas_Hub_Concourse", "Anchor": "Great_Tree" }
+    }
+  },
+  "Props": [
+    { "Item": "Furniture_Christmas_Chest_Small_Red", "Offset": { "X": -4.0, "Y": 1.0, "Z": 0.0 }, "Yaw": 15.0 },
+    { "Item": "Furniture_Christmas_Chest_Small_Green", "Offset": { "X": -4.0, "Y": 1.0, "Z": -2.0 }, "Yaw": 340.0 },
+    { "Item": "Furniture_Christmas_Chest_Small_White", "Offset": { "X": -3.0, "Y": 1.0, "Z": -1.0 }, "Yaw": 0.0 },
+    { "Item": "Furniture_Christmas_Chest_Small_RedDotted", "Offset": { "X": -5.0, "Y": 1.0, "Z": -3.0 }, "Yaw": 30.0 },
+    { "Item": "Furniture_Christmas_Chest_Small_Red", "Offset": { "X": -7.0, "Y": 1.0, "Z": -2.0 }, "Yaw": 200.0 },
+    { "Item": "Furniture_Christmas_Chest_Small_Green", "Offset": { "X": -4.0, "Y": 1.0, "Z": 2.0 }, "Yaw": 90.0 },
+    { "Item": "Furniture_Christmas_Chest_Small_White", "Offset": { "X": -6.0, "Y": 1.0, "Z": 2.0 }, "Yaw": 110.0 },
+    { "Item": "Furniture_Christmas_Chest_Small_RedDotted", "Offset": { "X": -8.0, "Y": 1.0, "Z": 1.0 }, "Yaw": 70.0 }
+  ]
+}

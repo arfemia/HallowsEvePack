@@ -1,0 +1,73 @@
+{
+  "$Comment": [
+    "What Christmas puts on the temple hub, drawn into Server/Prefabs/Christmas/Hub/ by CommonLib's",
+    "tools/rooms/dress_hub.py (its notes explain every key). Never shipped: the pack's build leaves tools/ out.",
+    "Each piece goes on a mark the hub's builders name (tools/*/spots/*.json in CommonLib and MMO Skill Tree).",
+    "After an edit here, or after a builder moves something, from CommonLib's root:",
+    "python -I tools/rooms/dress_hub.py --spec <this file> --out <this repo>/Server/Prefabs"
+  ],
+  "Season": "Christmas",
+  "SwitchesFrom": 4,
+  "Pieces": [
+    { "On": "Zc_Hub_Concourse", "At": "Garden_Tree_North_West", "Clear": true,
+      "Tree": {
+        "Height": 24, "Radius": 6, "Trunk": "Wood_Fir_Trunk_Full",
+        "Leaves": [ "Plant_Leaves_Fir_Snow", "Plant_Leaves_Fir" ],
+        "Top": "WinterHoliday_Snowflake", "Foot": "Soil_Snow_Half",
+        "Hang": [ "WinterHoliday_Ornament_Bauble", "WinterHoliday_Single_Light" ], "Every": 6
+      } },
+    { "On": "Zc_Hub_Concourse", "At": "Garden_Tree_North_West", "Block": "WinterHoliday_Snowman",
+      "Shift": { "Right": 4, "Out": -3 } },
+    { "On": "Zc_Hub_Concourse", "At": "Planter_North_*", "Clear": true,
+      "Prefab": [
+        "Trees.Fir_Snow.Stage_0.Trees_Fir_Stage_0_New_001", "Trees.Fir_Snow.Stage_0.Trees_Fir_Stage_0_New_004",
+        "Trees.Fir_Snow.Stage_0.Trees_Fir_Stage_0_New_005", "Trees.Fir_Snow.Stage_0.Trees_Fir_Stage_0_New_006",
+        "Trees.Fir_Snow.Stage_0.Trees_Fir_Stage_0_New_007", "Trees.Fir_Snow.Stage_0.Trees_Fir_Stage_0_New_008"
+      ],
+      "Hang": [ "WinterHoliday_Single_Light" ], "Every": 6 },
+    { "On": "Zc_Hub_Concourse", "At": "Main_Gate_Cloth_*", "Drape": "Cloth_Block_Wool_Red", "Rows": [ 3, 4 ] },
+    { "On": "Zc_Hub_Concourse", "At": "Main_Gate_Cloth_*", "Block": "Winter_Holiday_Wreath", "Up": 6,
+      "Shift": { "Out": 1 } },
+    { "On": "Zc_Hub_Concourse", "At": "Main_Gate_Cloth_*", "Block": "WinterHoliday_Cane", "Up": 2, "Shift": {} },
+    { "On": "Zc_Hub_Concourse", "At": "Gate_*", "Run": "WinterHoliday_Garland" },
+    { "On": "Zc_Hub_Concourse", "At": "Gate_*", "Run": "WinterHoliday_Lights", "Shift": { "Up": 1, "Out": 1 } },
+    { "On": "Zc_Hub_Concourse", "At": "Notice_Board_*", "Run": "WinterHoliday_Garland" },
+    { "On": "Zc_Hub_Concourse", "At": "Map_Board", "Run": "WinterHoliday_Garland" },
+    { "On": "Zc_Hub_Concourse", "At": "Avenue_Lamp_*", "Block": "Winter_Holiday_Wreath", "Up": 3 },
+
+    { "On": "Streets", "At": "Street_Tree_North_Concourse_1", "Clear": true,
+      "Prefab": "Trees.Fir_Snow.Stage_0.Trees_Fir_Stage_0_New_009", "Top": "WinterHoliday_Snowflake",
+      "Hang": [ "WinterHoliday_Single_Light", "WinterHoliday_Ornament_Bauble" ], "Every": 4 },
+    { "On": "Streets", "At": "Street_Tree_Concourse_East_1", "Clear": true,
+      "Prefab": "Trees.Fir_Snow.Stage_0.Trees_Fir_Stage_0_New_009", "Top": "WinterHoliday_Snowflake",
+      "Hang": [ "WinterHoliday_Single_Light", "WinterHoliday_Ornament_Bauble" ], "Every": 4 },
+    { "On": "Streets", "At": "Street_Tree_Concourse_East_3", "Clear": true,
+      "Prefab": "Trees.Fir_Snow.Stage_0.Trees_Fir_Stage_0_New_009", "Top": "WinterHoliday_Snowflake",
+      "Hang": [ "WinterHoliday_Single_Light", "WinterHoliday_Ornament_Bauble" ], "Every": 4 },
+    { "On": "Streets", "At": "Street_Tree_Concourse_South_1", "Clear": true,
+      "Prefab": "Trees.Fir_Snow.Stage_0.Trees_Fir_Stage_0_New_009", "Top": "WinterHoliday_Snowflake",
+      "Hang": [ "WinterHoliday_Single_Light", "WinterHoliday_Ornament_Bauble" ], "Every": 4 },
+    { "On": "Streets", "At": "Street_Lamp_*Concourse_*", "Block": "Winter_Holiday_Wreath", "Up": 3 },
+
+    { "On": "Mmo_Adventurers_Hall", "At": "Hall_Front_Planter_*", "Clear": true,
+      "Prefab": "Trees.Fir_Snow.Stage_1.Trees_Fir_New_011", "Top": "WinterHoliday_Snowflake",
+      "Hang": [ "WinterHoliday_Single_Light", "WinterHoliday_Ornament_Bauble" ], "Every": 7 },
+    { "On": "Mmo_Adventurers_Hall", "At": "Hall_Door", "Run": "WinterHoliday_Garland", "Shift": { "Up": 1, "Out": 1 } },
+    { "On": "Mmo_Adventurers_Hall", "At": "Hall_Door_Side_*", "Block": "Winter_Holiday_Wreath", "Up": 4 },
+    { "On": "Mmo_Adventurers_Hall", "At": "Nave_Beam_*", "Run": "WinterHoliday_Garland", "Shift": { "Out": 1 } },
+    { "On": "Mmo_Adventurers_Hall", "At": "Founders_Wall", "Run": "WinterHoliday_Stocking", "Every": 2,
+      "Shift": { "Up": -1, "Out": 1 } }
+  ],
+  "Views": [
+    { "Name": "hall-nave", "Title": "Inside the hall from the vestibule", "On": "Mmo_Adventurers_Hall",
+      "Eye": { "X": 0, "Y": 2.6, "Z": -21 }, "Yaw": 180, "Pitch": 10, "Fov": 84 },
+    { "Name": "hall-beams", "Title": "The garland over the hall's dais", "On": "Mmo_Adventurers_Hall",
+      "Eye": { "X": 0, "Y": 2.6, "Z": -21 }, "Yaw": 180, "Pitch": 32, "Fov": 84 },
+    { "Name": "hall-stockings", "Title": "The stockings on the Founders' wall", "On": "Mmo_Adventurers_Hall",
+      "Eye": { "X": -12, "Y": 2.6, "Z": -2 }, "Yaw": 180, "Pitch": 5, "Fov": 84 },
+    { "Name": "great-tree-from-arrival", "Title": "The great tree from the arrival",
+      "Eye": { "X": 0.5, "Y": 2.6, "Z": 0.5 }, "Yaw": 40, "Pitch": 14, "Fov": 84 },
+    { "Name": "great-tree-near", "Title": "Under the great tree, from the north avenue's side",
+      "Eye": { "X": -13.5, "Y": 2.6, "Z": -28.5 }, "Yaw": 105, "Pitch": 8, "Fov": 84 }
+  ]
+}
