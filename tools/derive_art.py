@@ -10,7 +10,7 @@
 The seeds are JackoLantern01.blockymodel and JackoLantern01_Texture.png, and the artist's Christmas
 sleigh, sleigh/Sleigh.blockymodel, read from tools/seed/ (byte copies, kept beside the tool so the
 pack rebuilds from its own repo) unless --seed names another folder. The vanilla inputs are byte
-copies of thirty-eight files from the installed
+copies of files from the installed
 game's Assets.zip, kept under tools/seed/vanilla/ at their Assets.zip paths (VANILLA_FILES);
 --vendor rewrites them from the Assets.zip it is given. A rerun writes byte-identical
 files: nothing here is random, and PNGs carry no metadata.
@@ -84,6 +84,11 @@ What it writes (pack-relative):
       (VOID_RAMP) of each texture the Horseman's mounted Model JSON names that holds any green; and, beside
       Common/, his own Model JSON (VOIDTAKEN_MOUNTED_MODEL), written from that one with those copies, the
       void flame and the violet light.
+  Server/.../Seasons_Of_Orbis_Voidtaken_*                the fire he leaves on the ground: the shared boss fire
+      patch, the game's Burn effect, its model sheen, screen overlay (Common/ScreenEffects/), buff bar icon
+      (Common/Icons/StatusEffects/) and both their particle systems, each a void purple copy written from
+      its source (voidtaken_fire). The effect joins the CommonLib effect families that list Burn
+      (families_of), so this output is read from CommonLib's checkout at ../../libs/ziggfreed-common.
 
 What it reads from the pack and never writes: the artist's hand-made Headless Horseman art, copied
 into Common/ as it came. Common/Items/Hallows_Eve/Horseman_Armor/ holds his armour (the collar
@@ -557,6 +562,42 @@ GREEN_HUES = (50.0, 180.0)      # degrees: yellow-green through blue-green
 GREEN_MIN_SATURATION = 0.1
 GREEN_MIN_VALUE = 0.04
 
+# What the Voidtaken Horseman leaves burning on the ground, and what standing in it does to a player,
+# is the pack's shared fire patch (FIRE_PATCH) turned void purple for him alone: the patch, the burn
+# effect it applies, that effect's model sheen and screen overlay, and both their particle systems are
+# all written from their sources, so the timing, size and damage stay the sources'. Only warm colours
+# turn (WARM_HUES), through the same VOID_RAMP; red and yellow carry little or much luminance for how
+# bright they look, so a warm colour's place on the ramp is the mean of its luminance and its value.
+FIRE_PATCH = "Server/TriggerVolumes/Effects/SeasonsOfOrbis/Orbis_Boss_Fire_Patch.json"
+VOIDTAKEN_PREFIX = "Seasons_Of_Orbis_Voidtaken_"
+VOIDTAKEN_FIRE_PATCH = f"Server/TriggerVolumes/Effects/SeasonsOfOrbis/{VOIDTAKEN_PREFIX}Fire_Patch.json"
+VOIDTAKEN_EFFECTS = "Server/Entity/Effects/SeasonsOfOrbis"
+VOIDTAKEN_MODEL_VFX = "Server/Entity/ModelVFX/SeasonsOfOrbis"
+VOIDTAKEN_PARTICLES = "Server/Particles/SeasonsOfOrbis/Voidtaken"
+WARM_HUES = (70.0, 330.0)       # degrees: warm is below the first or above the second
+TINT_KEYS = ("Color", "EntityTopTint", "EntityBottomTint", "HighlightColor", "PostColor")
+# An effect derived from a game effect is a new id, and CommonLib's effect families list the game's
+# effects by id, so the child joins that effect's families through its own Tags. Read from CommonLib's
+# family files (the file name is the family), so no list here can fall behind them.
+EFFECT_FAMILIES = (PACK.parent.parent / "libs" / "ziggfreed-common" / "zc-entity" / "src" / "main"
+                   / "resources" / "Server" / "ZiggfreedCommon" / "EffectFamilies")
+EFFECT_FAMILY_TAG = "ZigEffectFamily"
+# The vanilla files the fire is derived from (Assets.zip paths, vendored with VANILLA_FILES).
+_TRAP = "Server/Particles/Combat/Fire_Stick/Fire_Trap"
+_STATUS = "Server/Particles/Status_Effect/Fire"
+VANILLA_FIRE_FILES = (
+    "Server/Entity/Effects/Status/Burn.json", "Server/Entity/ModelVFX/Burn.json", "Common/ScreenEffects/Fire.png",
+    "Common/UI/StatusEffects/Burn.png",
+    *(f"{_TRAP}/{n}.particlesystem" for n in ("Fire_AoE_Spawn", "Fire_AoE2")),
+    *(f"{_TRAP}/{n}.particlespawner" for n in (
+        "Fire_AoE_Spawn_Flash", "Fire_AoE_Spawn_Sparks", "Fire_AoE_Spawn_Spawn2", "Fire_AoE_Spawn_Spawn",
+        "Fire_AoE_Spawn_Circle", "Fire_AoE_Sparks", "Fire_AoE_FireFloor", "Fire_AoE2_FireFloor2",
+        "Fire_AoE2_Circle2", "Fire_AoE_Circle", "Fire_AoE_CirclesFloor")),
+    f"{_STATUS}/Effect_Fire.particlesystem",
+    *(f"{_STATUS}/Spawners/StatusFire_{n}.particlespawner" for n in ("Sparks_Up", "Sparks", "Fire", "Smoke")),
+)
+VANILLA_FILES += VANILLA_FIRE_FILES
+
 # --- the Horseman's Reins: the vanilla leather strap model, on a black leather texture ---------
 REINS_TEXTURE = f"{HE_ITEMS}/Horsemans_Reins/Horsemans_Reins_Texture.png"
 
@@ -786,8 +827,8 @@ def load_vanilla(seed_dir):
     out = {}
     for rel in VANILLA_FILES:
         path = seed_dir / "vanilla" / rel
-        key = rel[len("Common/"):]
-        if key.endswith(".blockymodel"):
+        key = rel.removeprefix("Common/")
+        if key.endswith((".blockymodel", ".json", ".particlesystem", ".particlespawner")):
             out[key] = json.loads(path.read_text(encoding="utf-8"))
         else:
             with Image.open(path) as image:
@@ -1852,20 +1893,6 @@ def geode_wraith_texture(texture):
     return rgba
 
 
-def voidtaken_recolour(texture):
-    """The texture with every green pixel turned the void's purple by its own brightness (VOID_RAMP),
-    or None when it holds no green."""
-    rgba = texture.astype(np.float64) / 255.0
-    hsv = rgb_to_hsv(rgba[..., :3])
-    hue = hsv[..., 0] * 360.0
-    green = ((rgba[..., 3] > 0) & (hue >= GREEN_HUES[0]) & (hue <= GREEN_HUES[1])
-             & (hsv[..., 1] > GREEN_MIN_SATURATION) & (hsv[..., 2] > GREEN_MIN_VALUE))
-    if not green.any():
-        return None
-    rgba[..., :3] = np.where(green[..., None], ramp(luminance(rgba[..., :3]), VOID_RAMP), rgba[..., :3])
-    return rgba
-
-
 def voidtaken_horseman(art_dir, vanilla):
     """The Voidtaken Horseman's mounted look, from the Horseman's own Model JSON beside `art_dir`:
     ({pack-relative model path: bytes}, {Common/-relative texture path: rgba})."""
@@ -1907,6 +1934,150 @@ def voidtaken_horseman(art_dir, vanilla):
         "Light": {"Color": VOID_LIGHT},
     }
     return {VOIDTAKEN_MOUNTED_MODEL: (json.dumps(model, indent=2) + "\n").encode("utf-8")}, images
+
+
+def void_turn(rgba, hues, brightness):
+    """`rgba` (floats 0..1) with every saturated pixel `hues` picks turned to VOID_RAMP at its
+    brightness(rgb, hsv), or None when it picks none."""
+    hsv = rgb_to_hsv(rgba[..., :3])
+    picked = ((rgba[..., 3] > 0) & hues(hsv[..., 0] * 360.0)
+              & (hsv[..., 1] > GREEN_MIN_SATURATION) & (hsv[..., 2] > GREEN_MIN_VALUE))
+    if not picked.any():
+        return None
+    out = rgba.copy()
+    out[..., :3] = np.where(picked[..., None], ramp(brightness(rgba[..., :3], hsv), VOID_RAMP), rgba[..., :3])
+    return out
+
+
+def voidtaken_recolour(texture):
+    """The texture with every green pixel turned the void's purple by its own brightness (VOID_RAMP),
+    or None when it holds no green."""
+    return void_turn(texture.astype(np.float64) / 255.0,
+                     lambda hue: (hue >= GREEN_HUES[0]) & (hue <= GREEN_HUES[1]),
+                     lambda rgb, hsv: luminance(rgb))
+
+
+def void_fire(rgba):
+    """The same turn for fire: every warm pixel of `rgba` (floats 0..1), or None when it holds none."""
+    return void_turn(rgba, lambda hue: (hue < WARM_HUES[0]) | (hue > WARM_HUES[1]),
+                     lambda rgb, hsv: (luminance(rgb) + hsv[..., 2]) / 2)
+
+
+def void_tints(node):
+    """A copy of a JSON value with every warm colour under a TINT_KEYS key turned (void_fire)."""
+    if isinstance(node, list):
+        return [void_tints(v) for v in node]
+    if not isinstance(node, dict):
+        return node
+    out = {}
+    for key, value in node.items():
+        if key in TINT_KEYS and isinstance(value, str):
+            if len(value) != 7 or value[0] != "#":
+                raise ValueError(f"{key}: {value!r} is not a #rrggbb colour")
+            turned = void_fire(np.array([[[*hex_rgb(value), 1.0]]]))
+            if turned is not None:
+                value = "#" + "".join(f"{int(np.rint(c * 255)):02x}" for c in turned[0, 0, :3])
+        out[key] = void_tints(value)
+    return out
+
+
+def families_of(effect_id):
+    """The CommonLib effect families whose file lists the game effect `effect_id`, sorted."""
+    files = sorted(EFFECT_FAMILIES.glob("*.json"))
+    if not files:
+        raise ValueError(f"no effect family files in {EFFECT_FAMILIES}: CommonLib must sit beside the pack")
+    wanted = effect_id.lower()
+    return [f.stem for f in files
+            if wanted in (e.lower() for e in json.loads(f.read_text(encoding="utf-8-sig")).get("Effects", []))]
+
+
+def voidtaken_fire(art_dir, vanilla):
+    """The Voidtaken Horseman's ground fire, from the pack's shared patch beside `art_dir` and the
+    vanilla files it names: ({pack-relative path: bytes}, {Common/-relative texture path: rgba})."""
+    outputs, images = {}, {}
+    note = "Written by tools/derive_art.py from {}; do not edit by hand. {}"
+
+    def emit(path, comment, body):
+        outputs[path] = (json.dumps({"$Comment": comment, **body} if comment else body, indent=2)
+                         + "\n").encode("utf-8")
+
+    def source(name):
+        found = [v for k, v in vanilla.items() if k.rsplit("/", 1)[-1] == name]
+        if len(found) != 1:
+            raise ValueError(f"{name}: {len(found)} vendored files; list it once in VANILLA_FIRE_FILES")
+        return found[0]
+
+    def system(system_id):
+        data = source(f"{system_id}.particlesystem")
+        spawners = []
+        for entry in data["Spawners"]:
+            spawner = source(f"{entry['SpawnerId']}.particlespawner")
+            turned = void_tints(spawner)
+            spawner_id = entry["SpawnerId"]
+            if turned != spawner:
+                spawner_id = VOIDTAKEN_PREFIX + spawner_id
+                emit(f"{VOIDTAKEN_PARTICLES}/{spawner_id}.particlespawner", None, turned)
+            spawners.append({**entry, "SpawnerId": spawner_id})
+        new_id = VOIDTAKEN_PREFIX + system_id
+        emit(f"{VOIDTAKEN_PARTICLES}/{new_id}.particlesystem", None, {**data, "Spawners": spawners})
+        return new_id
+
+    def model_vfx(vfx_id):
+        data = vanilla[f"Server/Entity/ModelVFX/{vfx_id}.json"]
+        turned = void_tints(data)
+        new_id = f"{VOIDTAKEN_PREFIX}{vfx_id}_VFX"
+        emit(f"{VOIDTAKEN_MODEL_VFX}/{new_id}.json",
+             note.format(f"the game's {vfx_id} model effect", "Its warm colours turned the void's purple."),
+             {"Parent": vfx_id, **{k: v for k, v in turned.items() if v != data[k]}})
+        return new_id
+
+    def picture(rel, folder):
+        turned = void_fire(vanilla[rel].astype(np.float64) / 255.0)
+        if turned is None:
+            return rel
+        new_rel = f"{folder}/{VOIDTAKEN_PREFIX}{rel.rsplit('/', 1)[-1]}"
+        images[new_rel] = turned
+        return new_rel
+
+    def effect(effect_id):
+        data = vanilla[f"Server/Entity/Effects/Status/{effect_id}.json"]
+        look = void_tints(data["ApplicationEffects"])
+        look["ScreenEffect"] = picture(look["ScreenEffect"], "ScreenEffects")
+        look["Particles"] = [{**p, "SystemId": system(p["SystemId"])} for p in look["Particles"]]
+        look["ModelVFXId"] = model_vfx(look["ModelVFXId"])
+        body = {"Parent": effect_id, "ApplicationEffects": look,
+                "StatusEffectIcon": picture(data["StatusEffectIcon"], "Icons/StatusEffects")}
+        families = families_of(effect_id)
+        if families:
+            body["Tags"] = {EFFECT_FAMILY_TAG: families}
+        new_id = VOIDTAKEN_PREFIX + effect_id
+        emit(f"{VOIDTAKEN_EFFECTS}/{new_id}.json",
+             note.format(f"the game's {effect_id} effect",
+                         f"What the Voidtaken Horseman's patch puts on a player: {effect_id} with its tints, screen "
+                         "overlay, flames, sheen and buff bar icon in void purple. Parent keeps its damage, length and "
+                         f"rules; Tags keeps it in {effect_id}'s effect families, so whatever clears or counts "
+                         "those reaches it."),
+             body)
+        return new_id
+
+    patch = json.loads((art_dir.parent / FIRE_PATCH).read_text(encoding="utf-8-sig"))
+    steps = []
+    for step in patch["Effects"]:
+        step = dict(step)
+        if "ParticleSystem" in step:
+            step["ParticleSystem"] = system(step["ParticleSystem"])
+        if "ParticleSystems" in step:
+            step["ParticleSystems"] = [system(s) for s in step["ParticleSystems"]]
+        if "Effect" in step:
+            step["Effect"] = effect(step["Effect"])
+        steps.append(step)
+    body = {k: v for k, v in patch.items() if k != "$Comment"}
+    emit(VOIDTAKEN_FIRE_PATCH,
+         note.format("Orbis_Boss_Fire_Patch",
+                     "The fire the Voidtaken Horseman's thrown bomb leaves: that patch, the same size, length and "
+                     "burn, in void purple. Seasons_Of_Orbis_Voidtaken_Fire_Patch_Spawn lays it."),
+         {**body, "Effects": steps})
+    return outputs, images
 
 
 def reins_texture(texture):
@@ -2433,8 +2604,11 @@ def build(seed_dir, art_dir=PACK / "Common"):
     images[DRIVER_FEET_TEXTURE] = sleigh_driver_recolour(vanilla[WOOL_FEET_TEXTURE])
     voidtaken_model, voidtaken_images = voidtaken_horseman(art_dir, vanilla)
     images.update(voidtaken_images)
+    voidtaken_patch, voidtaken_overlays = voidtaken_fire(art_dir, vanilla)
+    images.update(voidtaken_overlays)
     outputs = {f"Common/{SLEIGH}": sleigh_seed}     # the seed's own bytes, as the artist made it
     outputs.update(voidtaken_model)
+    outputs.update(voidtaken_patch)
     outputs[f"Common/{SLEIGH_REST}"] = (json.dumps(rest_animation(), indent=2) + "\n").encode("utf-8")
     for name, model in models.items():
         outputs[f"Common/{name}"] = (json.dumps(model, indent=2) + "\n").encode("utf-8")
