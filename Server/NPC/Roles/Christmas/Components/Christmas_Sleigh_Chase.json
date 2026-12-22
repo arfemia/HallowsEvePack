@@ -291,7 +291,7 @@
         ]
       },
       {
-        "$Comment": "A sweep that was cut short, and not by a snowball: SweepTime is over with the plating still off, so the present never shut. It shuts here; the sweep's own step below puts the plating on in the same tick.",
+        "$Comment": "A sweep that was cut short, and not by a snowball: SweepTime is over with the plating still off, so the present never shut. It shuts and is plated here, both at once, so nothing that takes over the flight in the same tick (a call back, an unstick) can leave it open.",
         "Enabled": { "Compute": "Sweeps" },
         "Continue": true,
         "Sensor": {
@@ -309,7 +309,8 @@
           ]
         },
         "Actions": [
-          { "Type": "PlayAnimation", "Animation": "Close_Present", "Slot": "Action" }
+          { "Type": "PlayAnimation", "Animation": "Close_Present", "Slot": "Action" },
+          { "Type": "ApplyEntityEffect", "UseTarget": false, "EntityEffect": "Christmas_Sleigh_Plating" }
         ]
       },
       {

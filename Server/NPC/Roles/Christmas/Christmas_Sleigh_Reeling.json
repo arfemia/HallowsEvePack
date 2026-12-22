@@ -1,0 +1,117 @@
+{
+  "$Comment": "Santa's stolen sleigh hit for the last time, still in the air: the first half of the crash. The Thieves' Camp fight swaps it in at 35% health (Christmas_Sleigh_Encounter, Phase3Transition). It lurches upward for RiseTime trailing black smoke, clear of the heaps of presents, then flies to CrashHeight above the camp's centre and becomes Christmas_Sleigh_Falling, which drops it there. Coming down in the middle is what keeps the wreck's gun (Christmas_Sleigh_Parked) clear of the spot players arrive at. TimeLimit is the longest it may take: past it the sleigh drops wherever it is, so one caught on a roof or a tree never holds up the fight, and the falling sleigh leaves a wreck that does not fire if that is far from the centre. The fight leaves it unhurt until its LandingSeconds are over, so TimeLimit here with the falling sleigh's own TimeLimit and ClimbTime stay under them (tools/test_sleigh_guns.py checks it, and flies the way in). A Generic role that does one thing, like the falling sleigh, flying on the numbers of the game's Template_Flying_Aggressive but faster, and never higher than the sleigh flies in the fight (MaxHeightOverGround, Christmas_Sleigh's MotionFlyMaxHeightAboveGround), so the camp's lid stays clear of both. MaxHealth equals the other forms', since its health carries across; it never heals. It is in Christmas_Sleigh_Group with them.",
+  "Type": "Generic",
+  "Parameters": {
+    "RiseTime": {
+      "Value": [ 1.2, 1.2 ],
+      "Description": "Seconds it lurches upward before it heads for the centre. Shorter, and a sleigh hit low beside a heap of presents flies into the heap and hangs there."
+    },
+    "RiseHeight": {
+      "Value": 12,
+      "Description": "Blocks above where it was hit that it lurches toward. It turns for the centre long before it gets there; higher is a steeper lurch."
+    },
+    "CrashHeight": {
+      "Value": 9,
+      "Description": "Blocks above the floor at the camp's centre that it flies to before it drops."
+    },
+    "CrashReach": {
+      "Value": 4,
+      "Description": "How near that point, in blocks, counts as there."
+    },
+    "TimeLimit": {
+      "Value": [ 4, 4 ],
+      "Description": "Seconds after which it drops wherever it is. With the falling sleigh's TimeLimit and ClimbTime it must stay under the fight's LandingSeconds."
+    },
+    "NextRole": {
+      "Value": "Christmas_Sleigh_Falling",
+      "TypeHint": "String",
+      "Description": "The form that drops."
+    }
+  },
+  "Appearance": "Christmas_Sleigh_Falling",
+  "KnockbackScale": 0,
+  "DefaultPlayerAttitude": "Ignore",
+  "DefaultNPCAttitude": "Ignore",
+  "MotionControllerList": [
+    {
+      "Type": "Fly",
+      "Acceleration": 10,
+      "DesiredAltitudeWeight": 1,
+      "MaxClimbAngle": 90,
+      "MaxClimbSpeed": 30,
+      "MaxHeightOverGround": 13,
+      "MaxHorizontalSpeed": 14,
+      "MaxRollAngle": 40,
+      "MaxSinkAngle": 90,
+      "MaxSinkSpeed": 3,
+      "MaxTurnSpeed": 180,
+      "MinAirSpeed": 3,
+      "MinHeightOverGround": 1
+    }
+  ],
+  "MaxHealth": 1400,
+  "DropList": "Empty",
+  "Instructions": [
+    {
+      "$Comment": "Once, as it is hit: no healing, whatever its gun was doing stops (the last animation of a jam or a sweep would hold otherwise), it staggers aloud, and its two clocks start.",
+      "Continue": true,
+      "Sensor": { "Type": "Any", "Once": true },
+      "Actions": [
+        { "Type": "SetHealthRegen", "EnableRegen": false },
+        { "Type": "PlayAnimation", "Slot": "Action" },
+        { "Type": "PlaySound", "SoundEventId": "SFX_Gobliterator_Stagger" },
+        { "Type": "TimerStart", "Name": "Christmas_Sleigh_Reel_Rise", "StartValueRange": { "Compute": "RiseTime" }, "RestartValueRange": { "Compute": "RiseTime" } },
+        { "Type": "TimerStart", "Name": "Christmas_Sleigh_Reel_Limit", "StartValueRange": { "Compute": "TimeLimit" }, "RestartValueRange": { "Compute": "TimeLimit" } }
+      ]
+    },
+    {
+      "$Comment": "Once: the point it lurches toward, straight above where it was hit.",
+      "Continue": true,
+      "Sensor": { "Type": "AdjustPosition", "Once": true, "Sensor": { "Type": "Self", "Filters": [] }, "Offset": { "Compute": "[ 0, RiseHeight, 0 ]" } },
+      "Actions": [ { "Type": "StorePosition", "Slot": "Christmas_Sleigh_Reel_Top" } ]
+    },
+    {
+      "$Comment": "The point it drops from: the camp's centre is 6 blocks south of the marker the sleigh rose at, its leash point.",
+      "Continue": true,
+      "Sensor": { "Type": "AdjustPosition", "Sensor": { "Type": "Leash", "Range": 0.1 }, "Offset": { "Compute": "[ 0, CrashHeight, 6 ]" } },
+      "Actions": [ { "Type": "StorePosition", "Slot": "Christmas_Sleigh_Reel_Centre" } ]
+    },
+    {
+      "$Comment": "Over the centre, or out of time: it drops.",
+      "Continue": true,
+      "Sensor": {
+        "Type": "Or",
+        "Sensors": [
+          { "Type": "Timer", "Name": "Christmas_Sleigh_Reel_Limit", "State": "Stopped" },
+          {
+            "Type": "And",
+            "Sensors": [
+              { "Type": "Timer", "Name": "Christmas_Sleigh_Reel_Rise", "State": "Stopped" },
+              { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Reel_Centre", "Range": { "Compute": "CrashReach" } }
+            ]
+          }
+        ]
+      },
+      "Actions": [
+        { "Type": "Role", "Role": { "Compute": "NextRole" } }
+      ]
+    },
+    {
+      "$Comment": "Up first.",
+      "Sensor": { "Type": "Timer", "Name": "Christmas_Sleigh_Reel_Rise", "State": "Running" },
+      "Instructions": [
+        {
+          "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Reel_Top", "Range": 200 },
+          "BodyMotion": { "Type": "Seek", "DesiredAltitudeWeight": 0, "RelativeSpeed": 1, "SlowDownDistance": 2, "StopDistance": 0.5 }
+        }
+      ]
+    },
+    {
+      "$Comment": "Then over the centre.",
+      "Sensor": { "Type": "ReadPosition", "Slot": "Christmas_Sleigh_Reel_Centre", "Range": 200 },
+      "BodyMotion": { "Type": "Seek", "DesiredAltitudeWeight": 0, "RelativeSpeed": 1, "SlowDownDistance": 3, "StopDistance": 0.5 }
+    }
+  ],
+  "IsMemory": false,
+  "NameTranslationKey": "npcs.Christmas_Thief_Chief.name"
+}

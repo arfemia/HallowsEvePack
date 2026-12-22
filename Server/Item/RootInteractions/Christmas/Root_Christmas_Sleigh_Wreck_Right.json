@@ -1,0 +1,5 @@
+{
+  "$Comment": "The wrecked sleigh's volley over the east half of the camp, the attack the wreck (Christmas_Sleigh_Parked) starts with the NPC Attack action. It runs Christmas_Sleigh_Wreck_Right. The Attack tag is what lets an NPC's Attack action use it at all (the game refuses an untagged one), and what a snowball stops it by.",
+  "Interactions": ["Christmas_Sleigh_Wreck_Right"],
+  "Tags": {"Attack": ["Ranged"]}
+}

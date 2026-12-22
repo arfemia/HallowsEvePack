@@ -1,0 +1,48 @@
+{
+  "$Comment": "One row of the wrecked sleigh's rings (Christmas_Sleigh_Wreck_Rings names it once for each shot): the shot flies low from the wreck to the snow about 15 blocks out, so the rings, the same ones the sleigh's guns light in the air (Stalactite_Ground_Indicator, 2.5 blocks across the middle to the edge), mark the whole way it could hit somebody, not only where it lands. They light once, After seconds into the volley, the nearest first, since that is where the shot is first; the last wait holds until the volley ends and the list starts over. Distances are blocks from the wreck's gun, which stands Behind blocks south of the wreck's middle.",
+  "Type": "Component",
+  "Class": "Instruction",
+  "Interface": "Hytale.Instruction.Combat",
+  "Parameters": {
+    "East": {
+      "Value": 0,
+      "Description": "How far east one block along the row goes (below 0 is west)."
+    },
+    "South": {
+      "Value": -1,
+      "Description": "How far south one block along the row goes (below 0 is north)."
+    },
+    "After": {
+      "Value": [ 1.1, 1.1 ],
+      "Description": "Seconds from the start of the volley to these rings. The ring burns 1.8 seconds, so keep it under that before the shot lands, and a full second before it."
+    },
+    "NearRing": {
+      "Value": 4.6,
+      "Description": "Blocks out to the first ring. Nearer than about 2 the shells pass overhead."
+    },
+    "MiddleRing": {
+      "Value": 9.4,
+      "Description": "Blocks out to the second ring."
+    },
+    "FarRing": {
+      "Value": 14,
+      "Description": "Blocks out to the last ring, where the shot lands."
+    },
+    "Behind": {
+      "Value": 0.8,
+      "Description": "How far south of the wreck's middle its gun stands, facing north."
+    }
+  },
+  "Content": {
+    "Continue": true,
+    "Sensor": { "Type": "Self", "Filters": [] },
+    "ActionsBlocking": true,
+    "Actions": [
+      { "Type": "Timeout", "Delay": { "Compute": "After" } },
+      { "Type": "SpawnParticles", "PositionSource": "Sensor", "ParticleSystem": "Stalactite_Ground_Indicator", "Offset": { "Compute": "[ East * NearRing, 0, South * NearRing + Behind ]" } },
+      { "Type": "SpawnParticles", "PositionSource": "Sensor", "ParticleSystem": "Stalactite_Ground_Indicator", "Offset": { "Compute": "[ East * MiddleRing, 0, South * MiddleRing + Behind ]" } },
+      { "Type": "SpawnParticles", "PositionSource": "Sensor", "ParticleSystem": "Stalactite_Ground_Indicator", "Offset": { "Compute": "[ East * FarRing, 0, South * FarRing + Behind ]" } },
+      { "Type": "Timeout", "Delay": [ 60, 60 ] }
+    ]
+  }
+}

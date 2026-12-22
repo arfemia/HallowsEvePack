@@ -9,7 +9,8 @@ one and fires a burst at it, and the gun sweep fires 24 shots beside an animatio
 Neither the game nor the files tie the two halves of any of these together, so a change to one of
 them (a ring's spacing, the flight's speed, a shot's pitch, the animation) can leave the other behind
 with nothing said at load. A snowball's jam is spread the same way, over the snowball, the sweep, three
-effects, the flight and the fight's clear, so it is held together here too.
+effects, the flight and the fight's clear, so it is held together here too. After the crash the wreck's
+gun fires low over half the camp into rows of rings lit by the clock, and those are held to its shots.
 
 So the run and the dive are flown here, tick by tick, by the rules of the game's flying creatures (Fly,
 below) and the numbers in the pack's own files, from everywhere the fight lets them start. A flier
@@ -19,6 +20,7 @@ this cannot see is a sleigh that touches a block, or one that is shoved.
 Places on a shot or the model are in the sleigh's own frame, in blocks: left, up from its floor, ahead.
 Places in the camp are x east, y up from the floor, z south, from the camp's centre.
 """
+import itertools
 import json
 import math
 import sys
@@ -33,6 +35,7 @@ COMMON = PACK / "Common"
 SHOTS = SERVER / "ProjectileConfigs" / "Christmas"
 STEPS = SERVER / "Item" / "Interactions" / "Christmas"
 FLIGHT = SERVER / "NPC" / "Roles" / "Christmas"
+CAMP = SERVER / "Prefabs" / "Christmas" / "Christmas_Thieves_Camp.prefab.json"
 
 MODEL_UNITS = 64    # a model's units to one block, before its scale
 FRAMES = 60         # an animation's frames to one second
@@ -45,8 +48,11 @@ FEET = 8
 # The room the camp keeps clear for the sleigh: its flight stays this near the centre, and at least
 # this high wherever it is more than OPEN blocks out.
 REACH, OPEN, HIGH = 30, 24, 9
+WALL = 32           # and past this stands the wall round the camp
 # The seconds each ring's particle burns before it fades: the gun attacks may light any of these.
 RING_BURNS = {"Stalactite_Ground_Indicator": 1.8, "Feastmaster_Slam_Warning": 1.25}
+ARRIVAL = (0, 27.5)     # where players arrive, east and south of the centre
+PLAYER = 2          # the height a shot has to be under to hit somebody standing
 WARNING = 1         # the seconds every ring gives a player before the first shot lands in it
 
 def read(path):
@@ -63,8 +69,8 @@ def shot(name):
 def step(entry):
     """A burst's step: a name, or a Parent with keys of its own over it."""
     if isinstance(entry, str):
-        return read(STEPS / (entry + ".json"))
-    return {**read(STEPS / (entry["Parent"] + ".json")), **entry} if "Parent" in entry else entry
+        return step(read(STEPS / (entry + ".json")))
+    return {**step(entry["Parent"]), **entry} if "Parent" in entry else entry
 
 
 def quat(o):
@@ -205,7 +211,9 @@ class SleighGuns(unittest.TestCase):
         down = -math.radians(config["SpawnRotationOffset"]["Pitch"]) - (0 if fire["IgnorePitch"] else sleigh.pitch)
         self.assertGreater(down, 0, "%s never comes down" % fire["Config"])
         high = sleigh.place[1] + up
-        ahead += high / math.tan(down)
+        yaw = math.radians(config["SpawnRotationOffset"]["Yaw"])
+        left += high / math.tan(down) * math.sin(yaw)
+        ahead += high / math.tan(down) * math.cos(yaw)
         cos, sin = math.cos(sleigh.heading), math.sin(sleigh.heading)
         return (sleigh.place[0] + ahead * cos + left * sin, sleigh.place[2] + ahead * sin - left * cos), high / math.sin(down) / config["LaunchForce"]
 
@@ -231,12 +239,15 @@ class SleighGuns(unittest.TestCase):
 
     def test_every_gun_attack_is_flown_here(self):
         """A new attack needs its own flight below, ended by assertBurst. The sweep lights no ring: the present
-        opening is its warning."""
+        opening is its warning. The wreck's volleys have test_the_wrecks_shots_fly_over_their_rings."""
         self.setUpFlight()
         fires = {worked(o["Attack"], {**self.numbers, **parameters(self.ring)})
                  for name in ("Chase", "Gun_Run", "Strafe_Way", "Strafe_Ring")
                  for o in found(read(FLIGHT / "Components" / ("Christmas_Sleigh_%s.json" % name)), lambda o: o.get("Type") == "Attack")}
-        self.assertEqual(fires, {"Root_Christmas_Sleigh_" + name for name in ("Nose_Fire", "Strafe_Fire", "Sweep_Left", "Sweep_Right")})
+        for form in ("Reeling", "Falling", "Parked"):
+            fires |= {o["Attack"] for o in found(read(FLIGHT / ("Christmas_Sleigh_%s.json" % form)), lambda o: o.get("Type") == "Attack")}
+        self.assertEqual(fires, {"Root_Christmas_Sleigh_" + name for name in
+                                 ("Nose_Fire", "Strafe_Fire", "Sweep_Left", "Sweep_Right", "Wreck_Left", "Wreck_Right")})
 
     def setUpFlight(self):
         self.chase = read(FLIGHT / "Components" / "Christmas_Sleigh_Chase.json")
@@ -295,9 +306,20 @@ class SleighGuns(unittest.TestCase):
             self.dive(sleigh, target)
         return False
 
+    def heaps(self):
+        """How high each cell of the heaps of presents round the middle stands, from the camp's own blocks."""
+        solid = {(b["x"] - CENTRE[0], b["y"] - FEET, b["z"] - CENTRE[1]) for b in read(CAMP)["blocks"] if b["name"] != "Empty"}
+        tops = {}
+        for x, y, z in solid:
+            if y == 0 and math.hypot(x, z) < 16:
+                tops[x, z] = next(up for up in itertools.count() if (x, up, z) not in solid)
+        tops = {cell: top for cell, top in tops.items() if top > 1}     # what is one high is only trim, and under the sleigh
+        self.assertGreater(len(tops), 8, "the camp's heaps are not where this looks for them")
+        return tops
+
     def edge(self):
         """Spots a player can stand at with his back to the cliffs, all the way round, from the camp's own blocks."""
-        blocks = read(SERVER / "Prefabs" / "Christmas" / "Christmas_Thieves_Camp.prefab.json")["blocks"]
+        blocks = read(CAMP)["blocks"]
         wall = {(b["x"], b["z"]) for b in blocks if b["y"] == FEET + 2 and b["name"] != "Empty"}
         for around in range(0, 360, 15):
             x, z = math.cos(math.radians(around)), math.sin(math.radians(around))
@@ -452,10 +474,10 @@ class SleighGuns(unittest.TestCase):
         self.assertLess(opening.index("Christmas_Sleigh_Plating_Off"), opening.index(window), "a jam needs the plating off already")
         self.assertEqual((window["Entity"], window["Match"], window["EntityEffectIds"], window["Next"]["EffectId"]), ("User", "None", [rest], ready))
         self.assertEqual(set(does(closing, "ClearEntityEffect", "EntityEffectId")), {ready, rest})
-        for side in ("Left", "Right"):
-            root = read(SERVER / "Item" / "RootInteractions" / "Christmas" / ("Root_Christmas_Sleigh_Sweep_%s.json" % side))
+        for attack in ("Sweep_Left", "Sweep_Right", "Wreck_Left", "Wreck_Right"):
+            root = read(SERVER / "Item" / "RootInteractions" / "Christmas" / ("Root_Christmas_Sleigh_%s.json" % attack))
             self.assertIn(tag, root["Tags"][kind], "a snowball cannot stop this sweep")
-            sweep = read(STEPS / ("Christmas_Sleigh_Sweep_%s.json" % side))["Interactions"]
+            sweep = read(STEPS / ("Christmas_Sleigh_%s.json" % attack))["Interactions"]
             self.assertEqual((sweep[0], sweep[-1]), ("Christmas_Sleigh_Gun_Open", "Christmas_Sleigh_Gun_Close"))
             shots = [step(o) for o in found(sweep, lambda o: "Config" in o)]
             lasts = sum(o.get("RunTime", 0) for o in opening if isinstance(o, dict)) + sum(math.ceil(fire["RunTime"] / TICK - 0.01) + 1 for fire in shots) * TICK
@@ -517,34 +539,165 @@ class SleighGuns(unittest.TestCase):
         self.assertGreaterEqual((wave["NearCount"][0] + wave["FarCount"][0]) * drops["Container"]["Item"]["QuantityMin"], 3)
 
     def test_the_fall_ends_before_it_can_be_hurt(self):
-        fall = parameters(read(FLIGHT / "Christmas_Sleigh_Falling.json"))
+        reel, fall = (parameters(read(FLIGHT / ("Christmas_Sleigh_%s.json" % form))) for form in ("Reeling", "Falling"))
         fight = read(SERVER / "EncounterManager" / "Christmas" / "Christmas_Sleigh_Encounter.json")
         landing = fight["Modify"]["_ForwardedModifiers"]["Phase3Behavior"]["LandingSeconds"]
-        self.assertLess(fall["TimeLimit"][1] + fall["ClimbTime"][1], landing[0])
+        self.assertLess(reel["TimeLimit"][1] + fall["TimeLimit"][1] + fall["ClimbTime"][1], landing[0])
+
+    def test_the_crash_comes_down_in_the_middle(self):
+        """Hit anywhere, the sleigh clears the heaps and reaches the centre in time, near enough for its wreck to be armed."""
+        role = read(FLIGHT / "Christmas_Sleigh_Reeling.json")
+        need = parameters(role)
+        top = role["MotionControllerList"][0]["MaxHorizontalSpeed"]
+        rise, across = ([o["RelativeSpeed"], o["SlowDownDistance"], o["StopDistance"], 3] for o in found(role, lambda o: o.get("Type") == "Seek"))
+        goal = (0, need["CrashHeight"], 0)
+        armed = parameters(read(FLIGHT / "Christmas_Sleigh_Falling.json"))["ArmedRange"]
+        ceiling = role["MotionControllerList"][0]["MaxHeightOverGround"]
+        self.assertLessEqual(ceiling, read(FLIGHT / "Christmas_Sleigh.json")["Modify"]["MotionFlyMaxHeightAboveGround"], "the camp's lid is measured by the sleigh's own ceiling")
+        heaps, half = self.heaps(), self.model["HitBox"]["Max"]["X"] * self.model["MinScale"]
+        tallest = max(heaps.values())
+
+        def blocked(place):
+            """Whether the sleigh's box is in a heap there: a flier stops dead on a block and does not slide."""
+            if place[1] >= tallest:
+                return False
+            sides = [range(math.floor(p + 0.5 - half), math.ceil(p + 0.5 + half)) for p in (place[0], place[2])]
+            return any(heaps.get((x, z), 0) > place[1] for x in sides[0] for z in sides[1])
+
+        late = flown = 0
+        for out, around, height, turn in itertools.product(range(REACH), range(0, 360, 40), (1, 2, 3, 7, 13), range(8)):
+            speed = (3, 9)[turn % 2]
+            # A sleigh at speed needs 3 blocks to turn in, so nearer the edge than that it is never fast.
+            if out > OPEN and height < HIGH or out > REACH - 3 and speed == 9:
+                continue
+            begin = (out * math.cos(math.radians(around)), height, out * math.sin(math.radians(around)))
+            if blocked(begin):
+                continue
+            sleigh, clock, lift = Fly(begin, math.radians(turn * 45), speed, top), 0, plus(begin, (0, need["RiseHeight"], 0))
+            told = "hit %s out, %s round, %s up" % (out, around, height)
+            while clock < need["TimeLimit"][0]:
+                up = clock < need["RiseTime"][0]
+                if not up and math.dist(sleigh.place, goal) <= need["CrashReach"]:
+                    break
+                last = sleigh.place
+                sleigh.seek(lift if up else goal, rise if up else across)
+                sleigh.place = (sleigh.place[0], min(ceiling, sleigh.place[1]), sleigh.place[2])
+                if blocked(sleigh.place):
+                    sleigh.place = last
+                clock += TICK
+                self.assertLess(math.hypot(sleigh.place[0], sleigh.place[2]), WALL, told + ": it reels out of the camp")
+            flown += 1
+            late += clock >= need["TimeLimit"][0]
+            self.assertLess(math.hypot(sleigh.place[0], sleigh.place[2]), armed, told + ": it drops too far out for its wreck to fire")
+        self.assertLess(late, flown / 100, "the way to the centre takes longer than it is given")
+
+    def test_the_wrecks_shots_fly_over_their_rings(self):
+        """From the ground a shot is low enough to hit somebody long before it lands, so all of that way is ringed, a
+        full second before the shot is there; and wherever the wreck may stand, its shots stay off the arrival spot."""
+        self.setUpFlight()
+        role, lane, rows = (read(FLIGHT / name) for name in ("Christmas_Sleigh_Parked.json", "Components/Christmas_Sleigh_Wreck_Lane.json",
+                                                             "Components/Christmas_Sleigh_Wreck_Rings.json"))
+        aim = next(found(role, lambda o: o.get("HeadMotion") == {"Type": "Watch"}))["Sensor"]["Offset"]
+        self.assertEqual(aim[0], 0, "the rows are laid for a wreck that faces north")
+        self.assertLess(aim[2], 0, "the rows are laid for a wreck that faces north")
+        wreck = Fly((0, 0, 0), -math.pi / 2, 0, 0)
+        wreck.pitch = math.atan2(aim[1] - self.eye, -aim[2])
+        fall = read(FLIGHT / "Christmas_Sleigh_Falling.json")
+        stands = parameters(fall)["ArmedRange"] + next(found(fall, lambda o: o.get("Type") == "Spawn"))["DistanceRange"][1]
+        opens = sum(o.get("RunTime", 0) for o in read(STEPS / "Christmas_Sleigh_Gun_Open.json")["Interactions"] if isinstance(o, dict))
+        volleys = [(next(found(o, lambda p: p.get("Type") == "Attack"))["Attack"], next(found(o, lambda p: p.get("Reference") == "Christmas_Sleigh_Wreck_Rings"))["Modify"])
+                   for o in found(role, lambda o: o.get("Sensor") in ({"Type": "State", "State": "Left"}, {"Type": "State", "State": "Right"}))]
+        self.assertEqual(len(volleys), 2)
+        for root, half in volleys:
+            name = read(SERVER / "Item" / "RootInteractions" / "Christmas" / (root + ".json"))["Interactions"][0]
+            spin = next(part for part in read(STEPS / (name + ".json"))["Interactions"] if isinstance(part, dict))
+            steps = [step(entry) for entry in spin["Interactions"][0]["Interactions"][0]["Interactions"]]
+            lanes = [parameters(lane, **{k: worked(v, half) for k, v in o["Modify"].items()}) for o in rows["Content"]["Instructions"]]
+            self.assertEqual(len([fire for fire in steps if "Config" in fire]), len(lanes), "%s: a row of rings for each shot" % name)
+            for slack in (0, TICK):         # a step may start on the tick after its time
+                clock, waiting = opens + slack, list(lanes)
+                for fire in steps:
+                    if "Config" in fire:
+                        row = waiting.pop(0)
+                        rings = [worked(o["Offset"], row)
+                                 for o in found(lane, lambda o: o.get("Type") == "SpawnParticles")]
+                        land, flies = self.lands(wreck, fire)
+                        left, up, ahead = self.start(shot(fire["Config"]))
+                        begin = (-left, -ahead)     # facing north: left is west, ahead is north
+                        told = "%s, %s" % (name, fire["Config"])
+                        for part in range(101):
+                            way = part / 100
+                            if up * (1 - way) > PLAYER:
+                                continue
+                            spot = tuple(b + (l - b) * way for b, l in zip(begin, land))
+                            near = [i for i, ring in enumerate(rings) if math.dist(spot, (ring[0], ring[2])) < self.radius]
+                            self.assertTrue(near, "%s passes %s with no ring there" % (told, tuple(round(p, 1) for p in spot)))
+                            there = clock + flies * way
+                            self.assertGreaterEqual(there - row["After"][1] - (near[0] + 2) * TICK, WARNING - 0.001, "%s: too short a warning at %s" % (told, spot))
+                            self.assertLessEqual(there - row["After"][0], RING_BURNS["Stalactite_Ground_Indicator"], "%s: the ring fades first" % told)
+                        self.assertGreater(land[0] * half["East"], 0, "%s: the wrong half of the camp" % told)
+                        self.assertLess(math.hypot(*land) + stands + self.radius, REACH, "%s lands outside the camp" % told)
+                        off = math.dist(land, ARRIVAL)
+                        toward = min(math.dist((land[0] + stands * math.cos(a / 10), land[1] + stands * math.sin(a / 10)), ARRIVAL) for a in range(63))
+                        self.assertGreater(min(off, toward), self.radius + 2, "%s can land on players arriving" % told)
+                    clock += fire["RunTime"] + slack
+        need, jam = parameters(role), read(SERVER / "Entity" / "Effects" / "Christmas" / "Christmas_Sleigh_Jammed.json")["Duration"]
+        self.assertGreater(need["BetweenWait"][0], need["VolleyTime"][1] + jam, "a volley is due before the last one is over")
+
+    def test_the_last_phase_leaves_nothing_behind(self):
+        fight = read(SERVER / "EncounterManager" / "Christmas" / "Christmas_Sleigh_Encounter.json")["Modify"]
+        slots = fight["_ForwardedModifiers"]
+        groups = {name: read(SERVER / "NPC" / "Groups" / (name + ".json"))["IncludeRoles"] for name in fight["BossGroups"] + fight["SweepGroups"]}
+        forms, role = [fight["FallbackRole"], slots["Phase2Transition"]["NextRole"]], slots["Phase3Transition"]["NextRole"]
+        while role:
+            forms.append(role)
+            role = parameters(read(FLIGHT / (role + ".json"))).get("NextRole") if "Parameters" in read(FLIGHT / (role + ".json")) else None
+        self.assertEqual({"*" + form for form in forms}, {role for name in fight["BossGroups"] for role in groups[name]}, "a form the fight loses hold of")
+        wreck = parameters(read(FLIGHT / "Christmas_Sleigh_Falling.json"))["WreckRole"]
+        for role in (wreck, slots["Phase3Behavior"]["AddRole"], slots["FightWaves"]["Role"], slots["FightWaves"]["FarRole"]):
+            self.assertIn("*" + role, [role for name in fight["SweepGroups"] for role in groups[name]], "a lost fight leaves it standing")
+        parked = read(FLIGHT / (wreck + ".json"))
+        self.assertEqual(parameters(parked)["BossGroup"], fight["BossGroups"], "the wreck leaves while the boss lives, or never")
+        self.assertTrue(list(found(parked, lambda o: o.get("Type") == "Remove")), "a won fight leaves the wreck, still firing")
+        macros = SERVER / "EncounterManager" / "Christmas" / "Macros"
+        cleared = {o["Name"] for o in found(read(macros / "Macro_Christmas_Sleigh_Reset.json"), lambda o: o.get("Type") == "SetFlag")}
+        raised = {value for slot in slots.values() for key, value in slot.items() if key.endswith("Flag") and value}
+        self.assertLessEqual(raised, cleared, "the next try never plays this again")
+        opened = [parameters(read(macros / "Macro_Christmas_Sleigh_Phase.json"), **slots[phase])["OpenFlag"] for phase in ("Phase2Behavior", "Phase3Behavior")]
+        self.assertEqual(len(set(opened)), 2, "the first phase's line would keep the wreck's from showing")
+
+    def test_no_form_of_the_boss_heals(self):
+        """The game heals any creature left alone a while, and starts it again at every change of form."""
+        chief = read(FLIGHT / "Christmas_Thief_Chief.json")["Modify"]["AttackSequence"]
+        for name in ("Components/Christmas_Sleigh_Chase", "Christmas_Sleigh_Reeling", "Christmas_Sleigh_Falling", "Components/" + chief):
+            self.assertIn({"Type": "SetHealthRegen", "EnableRegen": False}, list(found(read(FLIGHT / (name + ".json")), lambda o: o.get("Type") == "SetHealthRegen")), name)
 
     def test_sweep_shots_leave_the_barrel_that_points_their_way(self):
-        for side in ("Left", "Right"):
-            sweep = read(STEPS / ("Christmas_Sleigh_Sweep_%s.json" % side))
+        for side, count in (("Sweep_Left", 24), ("Sweep_Right", 24), ("Wreck_Left", 6), ("Wreck_Right", 6)):
+            sweep = read(STEPS / ("Christmas_Sleigh_%s.json" % side))
             spin = next(part for part in sweep["Interactions"] if isinstance(part, dict) and part.get("Type") == "Parallel")
             entry = self.model["AnimationSets"][spin["Effects"]["ItemAnimationId"]]["Animations"][0]
             turning = read(COMMON / entry["Animation"])
             nodes = turning["nodeAnimations"]
             shots = [step(entry) for entry in spin["Interactions"][0]["Interactions"][0]["Interactions"]]
-            self.assertEqual(len(shots), 24)
+            self.assertEqual(len([fire for fire in shots if "Config" in fire]), count)
             time = 0
             for fire in shots:
+                if "Config" not in fire:
+                    time += fire["RunTime"]
+                    continue
                 config = shot(fire["Config"])
                 gun = yaw_at(nodes["Gun Base"]["orientation"], time * FRAMES)
                 aim = config["SpawnRotationOffset"]["Yaw"]
                 off = (aim - gun + 180) % 360 - 180
-                self.assertLess(abs(off), 1, "%s sweep, %s at %.2f s: the gun points %.0f" % (side, fire["Config"], time, gun % 360))
+                self.assertLess(abs(off), 1, "%s, %s at %.2f s: the gun points %.0f" % (side, fire["Config"], time, gun % 360))
                 half = math.radians(gun) / 2
                 pose = {
                     "Piston": (xyz(nodes["Piston"]["position"][0]["delta"]), (0, 0, 0, 1)),
                     "Gun": ((0, 0, 0), quat(nodes["Gun"]["orientation"][0]["delta"])),
                     "Gun Base": ((0, 0, 0), (0, math.sin(half), 0, math.cos(half))),
                 }
-                self.assertPlace(self.start(config), self.flash(fire, pose), "%s sweep, %s" % (side, fire["Config"]))
+                self.assertPlace(self.start(config), self.flash(fire, pose), "%s, %s" % (side, fire["Config"]))
                 time += fire["RunTime"]
 
 

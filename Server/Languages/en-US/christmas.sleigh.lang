@@ -35,6 +35,7 @@ notify.christmas_sleigh_gun = The present on the sleigh is a gun! When the sleig
 notify.christmas_sleigh_open = The present is open! Get under the sleigh, or throw a snowball at the gun.
 notify.christmas_sleigh_jammed = The gun is jammed! Hit the sleigh now.
 notify.christmas_sleigh_crashed = The sleigh comes down! Finish the Thief Chief on foot.
+notify.christmas_sleigh_wreck = The gun on the wreck still works! Throw a snowball at it, or get behind a pile of presents.
 notify.christmas_sleigh_defeated = The Thief Chief slips off into the snow. Santa's sleigh is safe!
 notify.christmas_sleigh_defeated.sub = Your share: {0}%, in {1, number} seconds.
 notify.christmas_sleigh_wiped = The Thief Chief keeps the sleigh, for now.

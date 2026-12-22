@@ -1,0 +1,33 @@
+{
+  "$Comment": "The Thief Chief's swings on foot: the game Chieftain's own five-swing sequence (Component_Instruction_Attack_Sequence_Trork_Chieftain), run as it is, and before the first of them his healing goes off for good (SetHealthRegen), since the game heals any creature that has gone a while without a hit and no boss of this fight may. His role (Christmas_Thief_Chief) names this file as its AttackSequence, the one place the Chieftain's template lets a role add a step of its own. TreeMode lets the template carry on with its other moves whenever the swings have nobody in reach, as they would alone.",
+  "Type": "Component",
+  "Class": "Instruction",
+  "Interface": "Hytale.Instruction.AttackSequence",
+  "Parameters": {
+    "AttackDistance": {
+      "Value": 2,
+      "Description": "The distance at which an NPC will execute attacks"
+    },
+    "CombatRelativeTurnSpeed": {
+      "Value": 1.5,
+      "Description": "Modifier that decides turn speed difference in combat"
+    }
+  },
+  "Content": {
+    "TreeMode": true,
+    "Instructions": [
+      {
+        "Continue": true,
+        "Sensor": { "Type": "Any", "Once": true },
+        "Actions": [ { "Type": "SetHealthRegen", "EnableRegen": false } ]
+      },
+      {
+        "Reference": "Component_Instruction_Attack_Sequence_Trork_Chieftain",
+        "Modify": {
+          "AttackDistance": { "Compute": "AttackDistance" },
+          "CombatRelativeTurnSpeed": { "Compute": "CombatRelativeTurnSpeed" }
+        }
+      }
+    ]
+  }
+}
