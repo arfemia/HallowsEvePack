@@ -1,5 +1,5 @@
 {
-  "$Comment": "Leaves a boss's fire patch where a bomb lands: a flat cylinder 1.5 blocks across the ground, burning for 10 seconds (the Orbis_Boss_Fire_Patch volume). A projectile names this in its ProjectileMiss, which runs when it hits the ground; RequireHitLocation leaves nothing when there is no ground under it. Radius is in blocks, LifetimeS in seconds.",
+  "$Comment": "Leaves a boss's fire patch where a bomb lands: a flat cylinder 1.5 blocks across the ground, burning for 10 seconds (the Orbis_Boss_Fire_Patch volume). A projectile names this in its ProjectileMiss, which runs when it hits the ground; RequireHitLocation leaves nothing when there is no hit point. The patch is laid at the point it is spawned from, so a body hit goes through Orbis_Boss_Fire_Relay_Spawn instead, which lays it at the struck player's feet. Radius is in blocks, LifetimeS in seconds.",
   "Type": "SpawnTriggerVolume",
   "EffectAsset": "Orbis_Boss_Fire_Patch",
   "Shape": {

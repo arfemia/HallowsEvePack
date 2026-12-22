@@ -1,5 +1,5 @@
 {
-  "$Comment": "The void bomb the Voidtaken Horseman hurls at a player from the saddle: the Headless Horseman's own aimed lob (Parent, Hallows_Eve_Horseman_Bomb_Projectile: the same arc, launch force and 5-second fuse) drawn as the game's void blast (the Void Eye's Eye_Void_Blast model). It bursts on striking a creature (ProjectileHit) or the ground (ProjectileMiss), and after 5 seconds in any case, as the shared void blast (Orbis_Boss_Void_Bomb_Burst, players only), and where it bursts it sets the ground burning in void purple (Seasons_Of_Orbis_Voidtaken_Fire_Patch_Spawn, players only, 10 seconds). All three landings are restated, since a child's Interactions replace the parent's whole.",
+  "$Comment": "The void bomb the Voidtaken Horseman hurls at a player from the saddle: the Headless Horseman's own aimed lob (Parent, Hallows_Eve_Horseman_Bomb_Projectile: the same arc, launch force and 5-second fuse) drawn as the game's void blast (the Void Eye's Eye_Void_Blast model). It bursts on striking a creature (ProjectileHit) or the ground (ProjectileMiss), and after 5 seconds in any case, as the shared void blast (Orbis_Boss_Void_Bomb_Burst, players only), and it sets the ground burning in void purple (players only, 10 seconds): where it lands (Seasons_Of_Orbis_Voidtaken_Fire_Patch_Spawn), or at the feet of a player it strikes (Orbis_Boss_Fire_Relay_Spawn with the Voidtaken relay). All three are restated, since a child's Interactions replace the parent's whole.",
   "Parent": "Hallows_Eve_Horseman_Bomb_Projectile",
   "Model": "Eye_Void_Blast",
   "Interactions": {
@@ -16,8 +16,8 @@
       "Cooldown": {"Cooldown": 0},
       "Rules": {"Interrupting": ["ProjectileSpawn"]},
       "Interactions": [
+        {"Parent": "Orbis_Boss_Fire_Relay_Spawn", "EffectAsset": "Seasons_Of_Orbis_Voidtaken_Fire_Relay"},
         "Orbis_Boss_Void_Bomb_Burst",
-        "Seasons_Of_Orbis_Voidtaken_Fire_Patch_Spawn",
         {"Type": "RemoveEntity", "Entity": "User"}
       ]
     },

@@ -1,0 +1,13 @@
+{
+  "$Comment": "Puts a boss's fire patch at the feet of whoever its bomb strikes. A patch is laid at the point it is spawned from, which on a body hit is in the air, so a projectile names this in its ProjectileHit instead of the patch spawn: it opens a relay volume at the hit for a tenth of a second (the Orbis_Boss_Fire_Relay effect), and that has each player in it lay the patch from where they stand. A boss with its own patch takes this as Parent and names its own relay in EffectAsset. Radius is in blocks around the hit, Height and Center Y reach two blocks down and one up from it. Keep the foot of the box at or below the struck player's feet even on a head hit, because the game finds who is in a volume by the feet first. LifetimeS in seconds.",
+  "Type": "SpawnTriggerVolume",
+  "EffectAsset": "Orbis_Boss_Fire_Relay",
+  "Shape": {
+    "Type": "Cylinder",
+    "Radius": 1.0,
+    "Height": 3,
+    "Center": {"Y": -2}
+  },
+  "LifetimeS": 0.1,
+  "RequireHitLocation": true
+}

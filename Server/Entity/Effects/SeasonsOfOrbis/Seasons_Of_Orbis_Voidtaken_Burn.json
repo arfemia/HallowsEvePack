@@ -3,8 +3,8 @@
   "Parent": "Burn",
   "Name": "seasonsoforbis.effect.seasons_of_orbis_voidtaken_burn.name",
   "ApplicationEffects": {
-    "EntityBottomTint": "#160d27",
-    "EntityTopTint": "#763be4",
+    "EntityBottomTint": "#090511",
+    "EntityTopTint": "#6632c5",
     "ScreenEffect": "ScreenEffects/Seasons_Of_Orbis_Voidtaken_Fire.png",
     "WorldSoundEventId": "SFX_Effect_Burn_World",
     "LocalSoundEventId": "SFX_Effect_Burn_Local",
