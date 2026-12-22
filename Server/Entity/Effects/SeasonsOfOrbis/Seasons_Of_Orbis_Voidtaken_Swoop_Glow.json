@@ -1,0 +1,7 @@
+{
+  "$Comment": "The Voidtaken Horseman's glow as he winds up a swoop in the saddle: the Headless Horseman's (Parent, Hallows_Eve_Horseman_Swoop_Glow, the same length) with the void purple sheen in place of the yellow one. His ride (Seasons_Of_Orbis_Voidtaken_Ride) puts it on him as the one-second wind-up starts.",
+  "Parent": "Hallows_Eve_Horseman_Swoop_Glow",
+  "ApplicationEffects": {
+    "ModelVFXId": "Seasons_Of_Orbis_Voidtaken_Swoop_VFX"
+  }
+}

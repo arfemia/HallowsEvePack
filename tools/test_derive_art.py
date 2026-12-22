@@ -132,6 +132,12 @@ HORNS = {"R-Horn", "R-Horn2", "R-Horn3", "R-Horn-End", "R-Horn-End2",
          "L-Horn", "L-Horn2", "L-Horn3", "L-Horn-End", "L-Horn-End2"}
 
 
+# The Voidtaken Horseman's mounted look: his generated Model JSON and his void copies of the green textures.
+VOIDTAKEN_PATHS = ["Server/Models/Seasons_Of_Orbis/NPC/Seasons_Of_Orbis_Voidtaken_Horseman_Mounted.json"] + [
+    f"Common/NPC/Seasons_Of_Orbis/Voidtaken_Horseman/{n}_Void.png"
+    for n in ("Armor_black", "Chest_Texture", "Mane_rotted", "Texture_black_horse")]
+
+
 def expected_paths():
     """Every output, as a pack-relative POSIX path."""
     paths = {f"Common/{m}" for m in MODEL_TEXTURES}
@@ -139,6 +145,7 @@ def expected_paths():
     paths |= {f"Common/{ours}" for ours, _ in RIG_TEXTURES.values()}
     paths |= {f"Common/Icons/ItemsGenerated/{i}.png" for i in ICON_IDS}
     paths |= {f"Common/Icons/ModelsGenerated/{i}.png" for i in MODEL_ICON_IDS}
+    paths |= set(VOIDTAKEN_PATHS)
     return sorted(paths)
 
 

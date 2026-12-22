@@ -6,9 +6,10 @@
     "CombatAdditionalBehaviorComponent, the hook Template_Flying_Aggressive runs ahead of its own combat moves",
     "on every tick he is fighting.",
     "",
-    "It references the Horseman's ride whole and changes one of its parameters through Modify: LineDrop, the",
+    "It references the Horseman's ride whole and changes two of its parameters through Modify: LineDrop, the",
     "bomb his bomb pass drops onto each ring, is the void bomb (Root_Seasons_Of_Orbis_Voidtaken_Line_Drop),",
-    "so the row bursts in the void. Every other move, timing and flight point is the Horseman's, measured",
+    "so the row bursts in the void, and SwoopGlow, the sheen he wears winding up a swoop, is void purple",
+    "(Seasons_Of_Orbis_Voidtaken_Swoop_Glow) instead of yellow. Every other move, timing and flight point is the Horseman's, measured",
     "from where he spawned; the Voidtaken's marker keeps the Horseman's spot on the plaza's north side, so",
     "the same moves fit the same graveyard. Retune a move for him alone by naming that parameter in Modify",
     "below; change it in the Horseman's file to move both."
@@ -20,6 +21,10 @@
     "LineDrop": {
       "Value": "Root_Seasons_Of_Orbis_Voidtaken_Line_Drop",
       "Description": "The root interaction dropped onto each ring of a bomb pass. It should fall from high above, about 2 seconds."
+    },
+    "SwoopGlow": {
+      "Value": "Seasons_Of_Orbis_Voidtaken_Swoop_Glow",
+      "Description": "The entity effect he glows with as he winds up a swoop."
     }
   },
   "Content": {
@@ -29,7 +34,8 @@
         "Continue": true,
         "Reference": "Hallows_Eve_Horseman_Ride",
         "Modify": {
-          "LineDrop": { "Compute": "LineDrop" }
+          "LineDrop": { "Compute": "LineDrop" },
+          "SwoopGlow": { "Compute": "SwoopGlow" }
         }
       }
     ]
