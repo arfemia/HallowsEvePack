@@ -1,5 +1,7 @@
 {
+  "$Comment": "Light snow over the temple hub. FogDistance keeps the hub's four landmarks in sight from the arrival spot, 130 to 150 blocks off: the fog starts at the first number, in blocks from the eye, and is whole at the second or at the player's view distance, whichever is nearer.",
   "Parent": "Forgotten_Temple",
+  "FogDistance": [ 96, 512 ],
   "Particle": {
     "SystemId": "Snow_Light",
     "OvergroundOnly": true,
