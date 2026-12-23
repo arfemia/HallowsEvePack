@@ -99,7 +99,7 @@ Install MMO Skill Tree 2.0 and every season trains your skills. Old Jack's quest
 
 Add the [MMO Skill Bounty Pack](https://www.curseforge.com/hytale/mods/mmo-skill-tree-bounty-board-pack-rich-customizable) and its Daily board posts a haunt contract each day of Hallow's Eve.
 
-Add [MMO Mob Scaling](https://www.curseforge.com/hytale/mods/mmo-mob-scaling) and the creatures in his graveyard roll rarer for a stronger group, while the Horseman fights as the pack made him.
+With [Ziggfreed's Mob Scaling](https://www.curseforge.com/hytale/mods/mmo-mob-scaling) installed, the creatures in the Horseman's graveyard can appear as special monsters.
 
 ## With Alec's Tamework
 
@@ -132,7 +132,7 @@ Without Tamework the Reins never drop, and the Almanac leaves them out.
 - [MMO Skill Tree](https://www.curseforge.com/hytale/mods/mmo-skill-tree) (optional)
 - [Alec's Tamework](https://www.curseforge.com/hytale/mods/alecs-tamework) (optional)
 - [MMO Skill Bounty Pack](https://www.curseforge.com/hytale/mods/mmo-skill-tree-bounty-board-pack-rich-customizable)
-- [MMO Mob Scaling](https://www.curseforge.com/hytale/mods/mmo-mob-scaling)
+- [Ziggfreed's Mob Scaling](https://www.curseforge.com/hytale/mods/mmo-mob-scaling)
 - [Documentation](https://mmo-skill-tree-docs.ziggfreed.com)
 - [Patch notes for every version](https://github.com/arfemia/HallowsEvePack/tree/main/patch-notes)
 - [Discord](https://discord.gg/5NFdZsUxHZ)
