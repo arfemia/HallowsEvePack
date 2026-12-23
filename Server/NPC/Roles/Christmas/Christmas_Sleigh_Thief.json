@@ -1,28 +1,9 @@
 {
-  "$Comment": "A Present Thief who fights at the Thief Chief's side in the Thieves' Camp: the camp fight's script raises two when the sleigh opens its present gun at 70% and two more when it crashes at 35% (Macro_Christmas_Sleigh_Phase, its AddRole), and nothing else ever spawns one. It wears the wild Present Thief's look and name (the game's Trork in a Santa hat, Trork_Christmas) and, like it, is a Variant of Template_Trork_Melee with the game's unarmed Trork's 42 health (Trork_Unarmed), but he carries the crude club of the game's Trork Brawler (Weapons), and Melee_Damage's BaseDamage is one hit with it before armour, about half the Brawler's since they come in pairs. What a fight needs is changed on top: it sees every player in the camp and turns on them at once, follows them anywhere in the camp, drops only a snowball or two for the sleigh's gun (Christmas_Drop_Sleigh_Thief) and leaves no memory entry. It is its own role so that it sits in Christmas_Sleigh_Adds_Group, which the fight clears when it resets, and in no group Santa's Nice List or the daily thief hunts count, so a fight's adds never pay as wild thieves do. The sleigh's shots hit players only, so they never hurt it. A Variant's Modify reaches only the Parameters its immediate Reference declares, and any key the template does not declare makes the game refuse the whole role.",
+  "$Comment": "A Present Thief who fights at the Thief Chief's side in the Thieves' Camp: the camp fight's script raises two when the sleigh opens its present gun at 70% and two more when it crashes at 35% (Macro_Christmas_Sleigh_Phase, its AddRole), and nothing else ever spawns one. It is a Variant of the wild Christmas_Present_Thief, so its look, health, crude club, hit and name are that file's: change them there. Modify names only what a fight needs changed, each a Parameter the wild thief declares for this role: it sees every player in the camp and turns on them at once, follows them anywhere in the camp and drops only a snowball or two for the sleigh's gun (Christmas_Drop_Sleigh_Thief). It is its own role so that it sits in Christmas_Sleigh_Adds_Group, which the fight clears when it resets, and in no group Santa's Nice List or the daily thief hunts count, so a fight's adds never pay as wild thieves do. The sleigh's shots hit players only, so they never hurt it. A Variant's Modify reaches only the Parameters its immediate Reference declares, and any key the Reference does not declare makes the game refuse the whole role.",
   "Type": "Variant",
-  "Reference": "Template_Trork_Melee",
+  "Reference": "Christmas_Present_Thief",
   "Modify": {
-    "Appearance": "Trork_Christmas",
-    "FlinchAnimation": "Hurt",
     "DropList": "Christmas_Drop_Sleigh_Thief",
-    "Weapons": [ "Weapon_Club_Crude" ],
-    "MaxHealth": 42,
-    "_InteractionVars": {
-      "Melee_Damage": {
-        "Interactions": [
-          {
-            "Parent": "NPC_Attack_Melee_Damage",
-            "DamageCalculator": {
-              "BaseDamage": {
-                "Physical": 12
-              }
-            }
-          }
-        ]
-      }
-    },
-    "IsMemory": false,
     "ViewRange": 40,
     "ViewSector": 360,
     "HearingRange": 24,
@@ -30,7 +11,6 @@
     "LeashDistance": 45,
     "LeashMinPlayerDistance": 15,
     "LeashTimer": [10, 15],
-    "HardLeashDistance": 60,
-    "NameTranslationKey": "npcs.Christmas_Present_Thief.name"
+    "HardLeashDistance": 60
   }
 }

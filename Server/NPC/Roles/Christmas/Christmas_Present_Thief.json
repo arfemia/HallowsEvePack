@@ -1,13 +1,73 @@
 {
-  "$Comment": "A Present Thief: one of the Trorks in Santa hats who robbed Santa's sleigh, out at night in the first zone's woods and plains and any time in the snow while Christmas runs. It is a Variant of Template_Trork_Melee carrying the game's unarmed Trork's own Modify (Trork_Unarmed: fists, 42 health, a fight a new player wins), with the look, the drop list and the nameplate changed. A Variant's Modify reaches only the Parameters its immediate Reference declares, so it is never a Variant of Trork_Unarmed itself, and any key the template does not declare makes the game refuse the whole role while the boot still reads PASS. The look is the game's own Trork in a Santa hat (Trork_Christmas). The template already keeps it out of the Memories collection. Its drops (Drops/Christmas/Christmas_Drop_Present_Thief.json) carry a Christmas Present 1 time in 3. Each one put down pays favor on Santa's Nice List through the group Christmas_Present_Thieves. It spawns only through this pack's calendar rules (CalendarSpawns/SeasonsOfOrbis/Christmas_Present_Thief_*_Spawns.json).",
+  "$Comment": "A Present Thief: one of the Trorks in Santa hats who robbed Santa's sleigh, out at night in the first zone's woods and plains and any time in the snow while Christmas runs. It is a Variant of Template_Trork_Melee: the game's unarmed Trork (Trork_Unarmed, 42 health) with the look (the game's Trork in a Santa hat, Trork_Christmas), the drop list and the nameplate changed, holding the crude club of the game's Trork Brawler (Weapons). Melee_Damage's BaseDamage is one hit with it before armour, about half the Brawler's since thieves come in numbers. The Thieves' Camp fight's thief (Christmas_Sleigh_Thief) is a Variant of this role, so his look, health, club, hit and name are set here and nowhere else: change the club or the hit here and every Present Thief follows. Parameters declares what that kin changes (its drops, senses and leash), and Modify passes each on with Compute; the values here other than DropList are the template's own. A Variant's Modify reaches only the Parameters its immediate Reference declares, so this is never a Variant of Trork_Unarmed itself, and any key the Reference does not declare makes the game refuse the whole role while the boot still reads PASS. Its drops (Drops/Christmas/Christmas_Drop_Present_Thief.json) carry a Christmas Present 1 time in 3. Each one put down pays favor on Santa's Nice List through the group Christmas_Present_Thieves. It spawns only through this pack's calendar rules (CalendarSpawns/SeasonsOfOrbis/Christmas_Present_Thief_*_Spawns.json).",
   "Type": "Variant",
   "Reference": "Template_Trork_Melee",
+  "Parameters": {
+    "DropList": {
+      "Value": "Christmas_Drop_Present_Thief",
+      "Description": "Drop Items"
+    },
+    "ViewRange": {
+      "Value": 15,
+      "Description": "View range"
+    },
+    "ViewSector": {
+      "Value": 180,
+      "Description": "View sector"
+    },
+    "HearingRange": {
+      "Value": 8,
+      "Description": "Hearing range"
+    },
+    "AlertedRange": {
+      "Value": 50,
+      "Description": "A range within which the player can be seen/sensed when the NPC is alerted to their presence"
+    },
+    "LeashDistance": {
+      "Value": 30,
+      "Description": "The range after which an NPC will start to want to return to their spawn point"
+    },
+    "LeashMinPlayerDistance": {
+      "Value": 7,
+      "Description": "The minimum distance from the player before the NPC will be willing to give up on the chase"
+    },
+    "LeashTimer": {
+      "Value": [ 8, 8 ],
+      "Description": "How long the NPC must be more than the minimum distance from the player and too far from leash before giving up"
+    },
+    "HardLeashDistance": {
+      "Value": 160,
+      "Description": "An absolute maximum from the leash position the NPC can go before turning back"
+    }
+  },
   "Modify": {
     "Appearance": "Trork_Christmas",
     "FlinchAnimation": "Hurt",
-    "DropList": "Christmas_Drop_Present_Thief",
-    "Weapons": [],
+    "DropList": { "Compute": "DropList" },
+    "Weapons": [ "Weapon_Club_Crude" ],
     "MaxHealth": 42,
+    "_InteractionVars": {
+      "Melee_Damage": {
+        "Interactions": [
+          {
+            "Parent": "NPC_Attack_Melee_Damage",
+            "DamageCalculator": {
+              "BaseDamage": {
+                "Physical": 12
+              }
+            }
+          }
+        ]
+      }
+    },
+    "ViewRange": { "Compute": "ViewRange" },
+    "ViewSector": { "Compute": "ViewSector" },
+    "HearingRange": { "Compute": "HearingRange" },
+    "AlertedRange": { "Compute": "AlertedRange" },
+    "LeashDistance": { "Compute": "LeashDistance" },
+    "LeashMinPlayerDistance": { "Compute": "LeashMinPlayerDistance" },
+    "LeashTimer": { "Compute": "LeashTimer" },
+    "HardLeashDistance": { "Compute": "HardLeashDistance" },
     "NameTranslationKey": "npcs.Christmas_Present_Thief.name"
   }
 }
