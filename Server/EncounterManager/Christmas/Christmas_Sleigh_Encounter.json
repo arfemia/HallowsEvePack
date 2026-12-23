@@ -45,7 +45,7 @@
     "Macro_Christmas_Sleigh_Reset clears the phases' flags.",
     "",
     "The fight's reach. This script stands at the camp's centre, the tent north of it and the arrival spot",
-    "27 and a half blocks south; the cliffs stand 29 blocks out at the nearest, and the floor's far",
+    "27 and a half blocks south; the cliffs stand 28 blocks out at the nearest, and the floor's far",
     "corners 41, never more than 42. ArenaRange 44 (who is in the fight, the wipe and empty-camp checks,",
     "the music) and ScalePlayerRange (the health steps) count a player anywhere in the camp, its corners",
     "and the arrival spot included, and CorpseRange 50 finds a fallen player anywhere in it with room to",

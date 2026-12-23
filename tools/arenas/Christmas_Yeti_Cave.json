@@ -1,48 +1,177 @@
 {
   "$Comment": [
-    "The Yeti Cave, Christmas's repeatable fight: the game's own Yeti camp (Yeti_Camps_YetiCamps_004,",
-    "copied from the game on each machine by tools/arena_markers.py --vendor, never committed) as the Yeti's den, with a hall",
-    "dug out south of it. The camp is made to be carved into the ground, so on its own it would float in",
-    "the dungeon's empty world: Crop keeps only its ground (its dirt and ice floor, the low ring of shale",
-    "and ice around its brazier, the rubble), Skin opens the den and the hall to one height and wraps",
-    "them in two blocks of shale (walls, floor and roof), and Fills lays the snow floor and four ice",
-    "pillars. Every cell counts from the camp's anchor, three cells above its brazier, so y -4 is the",
-    "floor and y -3 where a player stands.",
+    "The Yeti Cave, Christmas's repeatable fight: a natural ice cavern dug by tools/arena_markers.py from the",
+    "numbers below (tools/arena_cave.py says every key; the shapes are CommonLib's tools/buildkit/caves.py).",
+    "Every cell counts from the prefab's anchor; y -4 is the floor and y -3 where a player stands. North is -z.",
     "",
-    "The den is 19 blocks across and 13 deep, the hall south of it 35 across and 37 long, both 14 high,",
-    "and a passage 5 wide leads south from the hall to the arrival spot and the way-out pad",
-    "(Leave_Instance) behind it. Nothing a player can climb stands more than two blocks high, and no",
-    "corner is too low for the Yeti, so he can always reach whoever he chases: a predator that cannot",
-    "walks home and heals. The fight's entity (Christmas_Yeti_Encounter) stands in the hall a little",
-    "north of its middle, and the Yeti's spawn marker between it and the den. Its reach and leash",
-    "(ArenaRange and the rest, in EncounterManager/Christmas/Christmas_Yeti_Encounter.json) count from",
-    "the entity's cell, so move them with it. The six Orbis_Boss_Health_Pack points are where health",
-    "packs may drop, and seven braziers light the hall and the passage beside the camp's own. Containers",
-    "sets a red Christmas Packet against the den's back wall, stocked from",
-    "Server/Drops/Christmas/Christmas_Drop_Yeti_Cave_Chest.json and full again on every paste. The cave",
-    "is high enough for the Yeti's snowballs, which start 10 blocks above the ring they fall on."
+    "A party lands at the south end of a bending tunnel (Way) and follows a trodden trail (Skin.Ground.Trail)",
+    "into one round hall, the first of Rooms.Ovals. The second is the den at its north end, the last two are side",
+    "pockets, each holding a camp the Yeti raided: a hide tent fallen in on the snow that filled it, a dead fire,",
+    "crates and bones (Tents, Things, Dirt). The den holds his nest (Nest), open to the south, before two frozen",
+    "falls and the ice between them (the last three Pieces), the left one clawed (Claws), and the chest stands in",
+    "the cleft between them. The middle of the hall stays open: two slim columns of ice stand at its sides and two",
+    "more at the den's mouth (the first four Pieces). Blocks holds the way-out pad and the warm braziers; the cold",
+    "light is Crystals, thicker toward the den.",
+    "",
+    "What the fight needs of the place is Fight, and test_arena_cave.py proves it on the finished prefab: the hall",
+    "and the den lie within the fight's range, a snowball starts in clear air over every spot a player can stand on",
+    "in them, the Yeti can walk to or reach every such spot, no ledge is one a player can jump to, ice is never",
+    "underfoot and the cave is sealed. The fight's entity (Encounter) stands in the hall a little north of its",
+    "middle, and the Yeti's marker between it and the den. The fight's reach (ArenaRange and the rest, in",
+    "EncounterManager/Christmas/Christmas_Yeti_Encounter.json) counts from the entity's cell, so move them with it.",
+    "The six Orbis_Boss_Health_Pack points are where health packs may drop. Containers sets a red Christmas Packet,",
+    "stocked from Server/Drops/Christmas/Christmas_Drop_Yeti_Cave_Chest.json and full again on every paste."
   ],
-  "Source": { "Game": "Npc/Yeti/Camps/Yeti_Camps_YetiCamps_004" },
   "Output": "Server/Prefabs/Christmas/Christmas_Yeti_Cave.prefab.json",
-  "StripSpawnMarkers": true,
-  "Crop": { "From": [-9, -5, -9], "To": [9, -2, 3] },
-  "Fills": [
-    { "Block": "Soil_Snow", "From": [-9, -4, -9], "To": [9, -4, 3] },
-    { "Block": "Soil_Snow", "From": [-17, -4, 4], "To": [17, -4, 40] },
-    { "Block": "Soil_Snow", "From": [-2, -4, 41], "To": [2, -4, 58] },
-    { "Block": "Rock_Ice", "From": [-10, -3, 15], "To": [-9, 10, 16] },
-    { "Block": "Rock_Ice", "From": [9, -3, 15], "To": [10, 10, 16] },
-    { "Block": "Rock_Ice", "From": [-10, -3, 29], "To": [-9, 10, 30] },
-    { "Block": "Rock_Ice", "From": [9, -3, 29], "To": [10, 10, 30] }
-  ],
-  "Skin": {
-    "Block": "Rock_Shale",
-    "Thickness": 2,
-    "Air": [
-      { "From": [-9, -3, -9], "To": [9, 10, 3] },
-      { "From": [-17, -3, 4], "To": [17, 10, 40] },
-      { "From": [-2, -3, 41], "To": [2, 1, 58] }
-    ]
+  "Cavern": {
+    "Seed": 41,
+    "Stand": -3,
+    "Arrival": [0, -3, 55],
+    "Fight": {
+      "Range": { "Read": "Server/EncounterManager/Christmas/Christmas_Yeti_Encounter.json", "Key": "Modify/ArenaRange" },
+      "Drop": { "Read": "Server/ProjectileConfigs/Christmas/Christmas_Yeti_Snowball_Projectile.json", "Key": "SpawnOffset/Z" },
+      "Spare": 2,
+      "Body": [1.4, 2.6],
+      "Scale": { "Read": "Server/Models/Christmas/NPC/Christmas_Yeti.json", "Key": "MaxScale" },
+      "Steps": 1,
+      "Reach": { "Read": "Server/NPC/Roles/Christmas/Christmas_Yeti.json", "Key": "Modify/AttackDistance" },
+      "Jump": { "Up": 4, "Across": 7, "Slope": 1 },
+      "Burns": ["Furniture_Crude_Brazier"]
+    },
+    "Clear": { "Rooted": 0.5, "Arrival": 3, "Encounter": 5, "Markers": 4, "Points": 2.2, "Containers": 1.5, "Blocks": 1.5 },
+    "Rooms": {
+      "Ovals": [
+        { "At": [0, 21], "Size": [18.5, 20.5] },
+        { "At": [0, -1], "Size": [11.5, 11] },
+        { "At": [-14.5, 13], "Size": [8, 8] },
+        { "At": [15, 30], "Size": [7.5, 7] }
+      ],
+      "Melt": 5,
+      "Rough": { "Grain": 6, "By": 3.2 },
+      "Roof": { "Edge": 15, "Rise": 6.4, "Over": 13, "Rough": { "Grain": 7, "By": 3 } },
+      "Ledges": { "From": 7, "Rise": 3, "Deep": 5.5, "Rough": { "Grain": 9, "By": 5 } }
+    },
+    "Way": {
+      "Through": [[0, 60], [0, 54], [-6, 48], [-4, 42], [0, 37]],
+      "Width": 3,
+      "Rough": { "Grain": 4, "By": 1.2 },
+      "Roof": { "Edge": 5.4, "Rough": { "Grain": 5, "By": 2.2 } }
+    },
+    "Pieces": [
+      { "At": [-10, 28], "Radius": 1.3, "Foot": 0.8, "Crown": 0.5 },
+      { "At": [11, 16], "Radius": 1.4, "Foot": 0.8, "Crown": 0.5 },
+      { "At": [-10, 3.5], "Radius": 2, "Swell": -0.05, "Lean": [0.75, 0] },
+      { "At": [10, 4.5], "Radius": 1.8, "Swell": -0.05, "Lean": [-0.75, 0] },
+      { "At": [-5.8, -9.6], "Radius": 2.8, "Foot": 1.4, "Swell": 0.06, "Ribs": 1.3 },
+      { "At": [5.4, -9.2], "Radius": 2.6, "Foot": 1.4, "Swell": 0.08, "Ribs": 1.6 },
+      { "At": [0.5, -12.6], "Radius": 3.4, "Swell": 0.03, "Ribs": 0.6 }
+    ],
+    "Claws": {
+      "Block": "Rock_Slate",
+      "Piece": 4,
+      "Slashes": [
+        { "From": [-9, 5], "To": [-8, 10] },
+        { "From": [-7, 3], "To": [-5, 11] },
+        { "From": [-4, 4], "To": [-3, 9] }
+      ]
+    },
+    "Skin": {
+      "Thick": 2,
+      "Ground": {
+        "Snow": "Soil_Snow",
+        "Under": "Rock_Shale",
+        "Bare": ["Soil_Pebbles_Frozen", "Rock_Shale"],
+        "Share": 0.2,
+        "Trail": {
+          "Through": [[0, 60], [0, 54], [-6, 48], [-4, 42], [2, 35], [1, 27], [-3, 20], [3, 12], [1, 4], [0, -4]],
+          "Width": 2.2,
+          "Block": "Soil_Pebbles_Frozen"
+        }
+      },
+      "Rock": { "Main": "Rock_Shale", "Band": "Rock_Slate" },
+      "Ice": { "Light": "Rock_Ice", "Dark": "Rock_Ice_Permafrost", "Cold": [58, -10], "Heart": "Rock_Crystal_Cyan_Block",
+        "Hearts": 0.13 },
+      "Snow": "Soil_Snow"
+    },
+    "Banks": {
+      "Full": "Soil_Snow",
+      "Half": "Soil_Snow_Half",
+      "Stone": { "Full": "Rock_Shale", "Half": "Rock_Shale_Half", "Bits": ["Rubble_Shale_Medium", "Rubble_Shale", "Rubble_Ice_Medium"] }
+    },
+    "Hung": {
+      "Prefabs": [
+        "Cave/Stalagmites/Rock_Ice/Ceiling/Stalagmites_Ice_Ceiling_001",
+        "Cave/Stalagmites/Rock_Ice/Ceiling/Stalagmites_Ice_Ceiling_002",
+        "Cave/Stalagmites/Rock_Ice/Ceiling/Stalagmites_Ice_Ceiling_003",
+        "Cave/Stalagmites/Rock_Ice/Ceiling/Stalagmites_Ice_Ceiling_004",
+        "Rock_Formations/Ice_Formations/Stalactites/Ceiling/Ice_Formations_Stalactites_Ceiling_001",
+        "Rock_Formations/Ice_Formations/Stalactites/Ceiling/Ice_Formations_Stalactites_Ceiling_002"
+      ],
+      "Count": 34,
+      "Apart": 4.2,
+      "Inside": 2
+    },
+    "Drips": { "Block": "Rock_Ice_Icicles", "Share": 0.3, "Low": 5 },
+    "Crystals": {
+      "Blocks": ["Rock_Crystal_Cyan_Large", "Rock_Crystal_Cyan_Medium", "Rock_Crystal_Cyan_Medium"],
+      "Share": [0.016, 0.09],
+      "Lit": [8, -10],
+      "Low": 7
+    },
+    "Nest": {
+      "At": [0, -2.5],
+      "Size": [6.6, 5.4],
+      "Gap": 2.5,
+      "Bed": ["Soil_Dirt_Cold", "Soil_Needles", "Soil_Needles"],
+      "Rim": { "Log": "Wood_Dry_Trunk", "Half": "Wood_Dry_Trunk_Half", "Fill": "Soil_Needles" },
+      "Tusk": "Deco_Bone_Spike_Large",
+      "Tusks": 9,
+      "Litter": { "Cloth_Roof_Hide_Flat": 0.16, "Plant_Hay_Bundle": 0.14, "Deco_Bone_Pile": 0.06 }
+    },
+    "Tents": [
+      { "At": [-18, 12], "Way": -1, "Ridge": [2, 2, 2, 1], "Hide": "Cloth_Roof_Hide", "Sheet": "Cloth_Roof_Hide_Flat",
+        "Snow": "Soil_Snow", "Drift": "Soil_Snow_Half", "Torn": 0.2 },
+      { "At": [16, 30], "Way": 1, "Ridge": [1, 2, 2, 1], "Hide": "Cloth_Roof_Hide", "Sheet": "Cloth_Roof_Hide_Flat",
+        "Snow": "Soil_Snow", "Drift": "Soil_Snow_Half", "Torn": 0.3 }
+    ],
+    "Things": [
+      { "$Comment": "The west camp, before the first tent", "Block": "Wood_Burnt_Trunk_Half", "At": [-12, 14] },
+      { "Block": "Wood_Burnt_Trunk_Half", "At": [-11, 14] },
+      { "Block": "Furniture_Village_Crate", "At": [-15, 8] },
+      { "Block": "Furniture_Village_Crate", "At": [-14, 8] },
+      { "Block": "Furniture_Village_Crate", "At": [-13, 17] },
+      { "Block": "Furniture_Tavern_Barrel", "At": [-16, 8] },
+      { "Block": "Furniture_Tavern_Barrel", "At": [-15, 16] },
+      { "Block": "Cloth_Roof_Hide_Flat", "At": [-14, 13] },
+      { "Block": "Cloth_Roof_Hide_Flat", "At": [-13, 13] },
+      { "Block": "Plant_Hay_Bundle", "At": [-15, 13] },
+      { "Block": "Deco_Bone_Skulls", "At": [-10, 15] },
+      { "Block": "Deco_Bone_Pile", "At": [-11, 13] },
+      { "$Comment": "The east camp, before the second", "Block": "Wood_Burnt_Trunk_Half", "At": [12, 29] },
+      { "Block": "Wood_Burnt_Trunk_Half", "At": [12, 28] },
+      { "Block": "Furniture_Village_Crate", "At": [14, 33] },
+      { "Block": "Furniture_Tavern_Barrel", "At": [15, 34] },
+      { "Block": "Furniture_Village_Crate", "At": [11, 26] },
+      { "Block": "Cloth_Roof_Hide_Flat", "At": [13, 31] },
+      { "Block": "Cloth_Roof_Hide_Flat", "At": [12, 31] },
+      { "Block": "Plant_Hay_Bundle", "At": [14, 31] },
+      { "Block": "Deco_Bone_Spine", "At": [9, 30] },
+      { "Block": "Deco_Bone_Skulls", "At": [10, 28] },
+      { "$Comment": "What he dragged home, and what he left by the way", "Block": "Deco_Bone_Ribs_Long", "At": [5, 7] },
+      { "Block": "Deco_Bone_Ribs_Long", "At": [5, 8] },
+      { "Block": "Deco_Bone_Spine", "At": [-6, 10] },
+      { "Block": "Deco_Bone_Skulls", "At": [-4, 45] },
+      { "Block": "Rock_Crystal_Cyan_Medium", "At": [-2, 50] },
+      { "$Comment": "The chest's own light", "Block": "Rock_Crystal_Cyan_Large", "At": [2, -8], "Up": 1 },
+      { "Block": "Rock_Crystal_Cyan_Medium", "At": [-2, -8], "Up": 1 }
+    ],
+    "Dirt": {
+      "Block": "Soil_Dirt_Cold",
+      "Paths": [
+        { "Through": [[-15, 13], [-10, 13], [-6, 15]], "Width": 1.4 },
+        { "Through": [[14, 30], [9, 31], [5, 29]], "Width": 1.4 }
+      ]
+    }
   },
   "Encounter": { "Id": "Christmas_Yeti_Encounter", "At": [0, -3, 20] },
   "Markers": [
@@ -50,13 +179,15 @@
   ],
   "Blocks": [
     { "Name": "Leave_Instance", "At": [0, -3, 57] },
-    { "Name": "Furniture_Crude_Brazier", "At": [-16, -3, 6] },
-    { "Name": "Furniture_Crude_Brazier", "At": [16, -3, 6] },
-    { "Name": "Furniture_Crude_Brazier", "At": [-16, -3, 22] },
-    { "Name": "Furniture_Crude_Brazier", "At": [16, -3, 22] },
-    { "Name": "Furniture_Crude_Brazier", "At": [-16, -3, 38] },
-    { "Name": "Furniture_Crude_Brazier", "At": [16, -3, 38] },
-    { "Name": "Furniture_Crude_Brazier", "At": [2, -3, 48] }
+    { "Name": "Furniture_Crude_Brazier", "At": [2, -3, 53] },
+    { "Name": "Furniture_Crude_Brazier", "At": [-7, -3, 46] },
+    { "Name": "Furniture_Crude_Brazier", "At": [2, -3, 39] },
+    { "Name": "Furniture_Crude_Brazier", "At": [-15, -3, 19] },
+    { "Name": "Furniture_Crude_Brazier", "At": [15, -3, 14] },
+    { "Name": "Furniture_Crude_Brazier", "At": [15, -3, 26] },
+    { "Name": "Furniture_Crude_Brazier", "At": [-13, -3, 31] },
+    { "Name": "Furniture_Crude_Brazier", "At": [-7, -3, 6] },
+    { "Name": "Furniture_Crude_Brazier", "At": [7, -3, 6] }
   ],
   "Points": [
     { "Name": "Health Pack North West", "Tags": ["Orbis_Boss_Health_Pack"], "At": [-11, -3, 10] },
@@ -69,5 +200,17 @@
   "Containers": [
     { "At": [0, -3, -9], "Block": "Furniture_Christmas_Chest_Small_Red", "Capacity": 18, "Rotation": 2,
       "Droplist": "Christmas_Drop_Yeti_Cave_Chest" }
+  ],
+  "Previews": [
+    { "Name": "arrival", "At": [0.5, -1.4, 55.5], "Looks": [["north", 0, 0]] },
+    { "Name": "tunnel", "At": [-5, -1.4, 47], "Looks": [["north", 0, 2]] },
+    { "Name": "hall", "At": [0, -1.4, 38], "Looks": [["north", 0, 8]] },
+    { "Name": "corner", "At": [14, -1.4, 34], "Looks": [["den", 35, 8]] },
+    { "Name": "middle", "At": [0, -1.4, 24], "Looks": [["roof", 0, 45]] },
+    { "Name": "den", "At": [0, -1.4, 14], "Looks": [["north", 0, 8]] },
+    { "Name": "nest", "At": [0, 0.6, 7], "Looks": [["north", 0, -6]] },
+    { "Name": "back", "At": [0, -1.4, -4], "Looks": [["south", 180, 8]] },
+    { "Name": "west-camp", "At": [-11, -1.4, 15], "Looks": [["tent", 68, 4]] },
+    { "Name": "east-camp", "At": [9, -1.4, 28], "Looks": [["tent", 255, 4]] }
   ]
 }

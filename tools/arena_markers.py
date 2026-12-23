@@ -48,6 +48,10 @@ One more, for an arena under open sky:
                      shut it in, ridge behind ridge to the far peaks, their trees, a camp's pieces and
                      heaps of presents, all from the data under this key (arena_bowl.py says every key)
 
+And one for an arena under the ground, which needs no Source:
+  Cavern             a natural cave: rooms, a winding way in, ledges, standing and hung ice, snow, crystals, a
+                     beast's nest and raided camps, all from the data under this key (arena_cave.py says every key)
+
 "At" is a block cell counted from the prefab's anchor (the cell a party arrives above), the way
 the dungeon's EntryOffset counts: an entity stands on the floor of that cell, at its centre.
 "From" and "To" count the same way.
@@ -71,6 +75,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # `python -I` leaves the script's folder out
 
 import arena_bowl  # noqa: E402
+import arena_cave  # noqa: E402
 import vanilla_files  # noqa: E402
 
 TOOLS = Path(__file__).resolve().parent
@@ -239,7 +244,7 @@ def stock(blocks, container, prefab):
 
 
 def build(spec):
-    prefab = load_source(spec["Source"])
+    prefab = arena_cave.build(spec, PACK, SEED) if "Cavern" in spec else load_source(spec["Source"])
     ax, ay, az = anchor(prefab)
     entities = prefab.get("entities", [])
     if spec.get("StripSpawnMarkers"):
@@ -281,7 +286,8 @@ def same(out, data):
 def game_files(spec):
     """The game's prefabs this spec is built from, by their Assets.zip paths."""
     files = list(arena_bowl.kit_files(spec["Bowl"]).values()) if "Bowl" in spec else []
-    if isinstance(spec["Source"], dict):
+    files += arena_cave.kit_files(spec["Cavern"]).values() if "Cavern" in spec else []
+    if isinstance(spec.get("Source"), dict):
         files.append(vanilla_files.prefab(spec["Source"]["Game"]))
     return files
 
