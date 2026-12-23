@@ -19,7 +19,7 @@ sys.path.insert(0, str(TOOLS))
 
 import arena_bowl  # noqa: E402
 import arena_cave  # noqa: E402
-from buildkit import blockinfo, caves  # noqa: E402
+from buildkit import blockinfo, caves, probe  # noqa: E402
 from buildkit import prefabio as pio  # noqa: E402
 
 VANILLA = blockinfo.vanilla_server(str(TOOLS))
@@ -38,7 +38,7 @@ class Place:
         prefab = pio.load_prefab(str(PACK / self.spec["Output"]))
         self.entities = prefab.entities
         self.blocks = {c: (b["name"], b.get("rotation", 0)) for c, b in prefab.blocks.items() if b["name"] != "Empty"}
-        self.probe = caves.Probe(self.info, self.blocks)
+        self.probe = probe.Probe(self.info, self.blocks)
         cave = arena_cave.dig(self.spec, PACK, TOOLS / "seed")
         self.rooms = {c for c in cave.rooms if (c[0], cave.stand, c[1]) in cave.air}
         self.floor = set(cave.floor())

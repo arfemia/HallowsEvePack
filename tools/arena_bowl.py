@@ -119,7 +119,7 @@ import math
 
 import commonlib  # noqa: F401  (puts CommonLib's build kit on the path)
 import vanilla_files
-from buildkit import cliffs
+from buildkit import cliffs, prefabio
 from buildkit.noise import between, crease, ease, noise, roll, rough, segment_distance
 
 EYE_Y = 17.0
@@ -131,7 +131,6 @@ NORTH, EAST, SOUTH, WEST = (0, -1), (1, 0), (0, 1), (-1, 0)
 FACES = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))
 AROUND = [(dx, dy, dz) for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1) if dx or dy or dz]
 RAYS = 1100
-STANDS = 15  # the game's own mark (BlockPhysics.IS_DECO_VALUE) for a placed block that never falls for want of support
 HANGS = 8  # the rotation of a block the game hangs from the one over it (VariantRotation UpDown)
 LIES = (5, 4)  # the rotations of a trunk lying along x and along z
 
@@ -1057,7 +1056,7 @@ def grow(doc, seed_dir, source, stand, level, added):
                 *doc["Lip"].get("Fallen", {}).get("Rock", [])}
     for entry in cells.values():
         if entry["name"] not in mountain:
-            entry["support"] = STANDS
+            entry["support"] = prefabio.DECO
     walls = {cell for cell, entry in cells.items() if entry["name"] in mountain - {doc["Floor"]["SnowHalf"]}}
     unseen = {cell: name for cell, name in curtain(bowl, walls).items() if cell not in cells and cell not in source}
     cells.update((cell, {"name": name}) for cell, name in unseen.items())
