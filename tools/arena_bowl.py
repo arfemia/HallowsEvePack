@@ -1,8 +1,9 @@
 """Grows a mountain bowl around a boss arena's source prefab, from data: the `Bowl` key of a spec under tools/arenas/.
 
-arena_markers.py calls it (run that, never this file); standard library only. The bowl is one height field. Everything
-in it is measured from the edge of the play floor, so a wider floor pushes the cliffs, the ridges and their trees out
-with it, and one edit to `Floor.Circles` and a rerun is the whole change.
+arena_markers.py calls it (run that, never this file). Its rolls and curves are the noise of CommonLib's build kit,
+which commonlib.py finds. The bowl is one height field. Everything in it is measured from the edge of the play floor,
+so a wider floor pushes the cliffs, the ridges and their trees out with it, and one edit to `Floor.Circles` and a
+rerun is the whole change.
 
 Cells are [x, y, z] (or [x, z] on the ground) counted from the prefab's anchor, x east, y up, z south; y 0 is the
 floor's own layer and y 1 where a player stands. A bearing is a compass angle seen from `Centre`: 0 north, 90 east,
@@ -96,7 +97,9 @@ it stands for every key or row there, and makes a list of what is found.
 import json
 import math
 
+import commonlib  # noqa: F401  (puts CommonLib's build kit on the path)
 import vanilla_files
+from buildkit.noise import between, crease, ease, noise, roll, rough, segment_distance
 
 EYE_Y = 17.0
 EYES = 1.62
@@ -107,66 +110,6 @@ FACES = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))
 AROUND = [(dx, dy, dz) for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1) if dx or dy or dz]
 RAYS = 1100
 STANDS = 15  # the game's own mark (BlockPhysics.IS_DECO_VALUE) for a placed block that never falls for want of support
-
-
-# ----------------------------------------------------------------------------------------------------------------
-# The rolls: every one a pure function of a cell and a seed, so a rerun writes the same bytes
-
-
-def roll(ix, iz, seed):
-    n = (ix * 374761393 + iz * 668265263 + seed * 1442695041) & 0xFFFFFFFF
-    n = ((n ^ (n >> 13)) * 1274126177) & 0xFFFFFFFF
-    return ((n ^ (n >> 16)) & 0xFFFFFF) / 16777216.0
-
-
-def noise(x, z, scale, seed):
-    """Smooth value noise, 0 to 1, one hill about every `scale` blocks."""
-    x, z = x / scale, z / scale
-    ix, iz = math.floor(x), math.floor(z)
-    fx, fz = x - ix, z - iz
-    fx, fz = fx * fx * (3 - 2 * fx), fz * fz * (3 - 2 * fz)
-    a = roll(ix, iz, seed) * (1 - fx) + roll(ix + 1, iz, seed) * fx
-    b = roll(ix, iz + 1, seed) * (1 - fx) + roll(ix + 1, iz + 1, seed) * fx
-    return a * (1 - fz) + b * fz
-
-
-def rough(x, z, scale, seed, octaves=3):
-    total = weight = 0.0
-    part = 1.0
-    for i in range(octaves):
-        total += part * noise(x, z, scale, seed + i * 101)
-        weight += part
-        part *= 0.5
-        scale *= 0.5
-    return total / weight
-
-
-def crease(x, z, scale, seed, octaves=3):
-    """Noise folded into sharp crests, 0 to 1, the look of a worn mountain."""
-    total = weight = 0.0
-    part = 1.0
-    for i in range(octaves):
-        total += part * (1.0 - abs(2.0 * noise(x, z, scale, seed + i * 211) - 1.0))
-        weight += part
-        part *= 0.5
-        scale *= 0.5
-    return total / weight
-
-
-def ease(t):
-    t = 0.0 if t < 0 else (1.0 if t > 1 else t)
-    return t * t * (3 - 2 * t)
-
-
-def between(pair, t):
-    return pair[0] + (pair[1] - pair[0]) * t
-
-
-def segment_distance(x, z, a, b):
-    dx, dz = b[0] - a[0], b[1] - a[1]
-    length = dx * dx + dz * dz
-    t = 0.0 if length == 0 else max(0.0, min(1.0, ((x - a[0]) * dx + (z - a[1]) * dz) / length))
-    return math.hypot(x - a[0] - t * dx, z - a[1] - t * dz)
 
 
 # ----------------------------------------------------------------------------------------------------------------
