@@ -20,7 +20,7 @@
     "with each player's share when he falls, and a toast after a wipe. His script tells the members of",
     "each of its phases itself, so PhaseChanged is left to the library and never shows.",
     "",
-    "Scale holds only Companion, with Health and Damage on: where MMO Mob Scaling runs, it may scale the",
+    "Scale holds only Companion, with Health and Damage on: where Mob Scaling runs, it may scale the",
     "Yeti's health and his own hits, read once as the fight begins; without Mob Scaling the switches do",
     "nothing. Write no other Scale leaf: his fight scales his health with the party itself, one step per",
     "player. No Loot either: his script pays his two Claims. Switch the row off with Enabled false, or",

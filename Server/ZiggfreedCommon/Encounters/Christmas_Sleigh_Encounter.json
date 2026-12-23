@@ -23,7 +23,7 @@
     "snowballs, the jam and the wreck's gun as they come (Christmas_Sleigh_Snowballs, _Open, _Jam, _Wreck), so",
     "PhaseChanged is left to the library and never shows.",
     "",
-    "Scale holds only Companion, with Health and Damage on: where MMO Mob Scaling runs, it may scale the",
+    "Scale holds only Companion, with Health and Damage on: where Mob Scaling runs, it may scale the",
     "boss's health and his own hits, read once as the fight begins; without Mob Scaling the switches do",
     "nothing. Write no other Scale leaf: the fight scales his health with the party itself, one step per",
     "player. No Loot either: the script pays the two Claims. Switch the row off with Enabled false, or",
