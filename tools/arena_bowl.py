@@ -47,36 +47,56 @@ floor's own layer and y 1 where a player stands. A bearing is a compass angle se
                        down no more than the share Brush touch one: a cliff's corner beside a player who hugs it. The
                        camp's own things (the source, Piles, Stamps, Blocks) may stand in it: they are what a player hides
                        behind
-             Fly       the most blocks its role lets the flier rise over whatever stands under it
+             Rise      {"Jump", "Overshoot"}: how high the flier gets. It keeps the Height of Strafe or Dive, whichever
+                       is more, over the feet of the player it is after, who may Jump, and may pass that by Overshoot
+                       before it turns; its body stands over its own feet by Dive.Body. The highest spot a player can
+                       reach by Climb plus all of that has to stay under Curtain.Top
   Floor      Circles   [{"At": [x, z], "Radius": r}]: the play floor is their blend, its edge roughened by up to Rough
              Snow, SnowHalf   the snow block and its half
              Bare      [{"Share": 0..1, "Grain": g, "Blocks": [...]}]: ground showing through the snow in patches
              Drift     how high the drifts on the floor roll; Bank how high the snow heaps against the cliff's foot;
                        both only past Fight.Level, and flat around everything the spec stands on the floor
-             Paths     [{"Through": [[x, z], ...], "Width": w, "Blocks": [...]}]: trodden ground through the snow
+             Paths     [{"Through": [[x, z], ...], "Width": w, "Blocks": [...]}]: trodden ground through the snow.
+                       "Curve": true bends it smoothly through its points. "Runners" {"Apart", "Width", "Blocks"} makes
+                       it a sleigh's track: two unbroken lines that far apart (at least 1.5 wide, so no cell of one
+                       touches the next by a corner alone), Blocks the ground between and just past them
              Scatter   [{"Block": id, "One in": n, "Within": e}]: a dressing block on one floor cell in n, no more
                        than Within blocks in from the edge
   Curtain    {"Block", "Top"}: the wall no move gets through, whatever carries a player at it. Block is the game's own
              unseen one, solid to everything that moves. It stands along the outside of the air the fight has to itself
              (the floor, Edge past it, Round, every column a strafe may fly over), from the rock up to Top, and lies
-             across all of that at Top; a cell the rock already closes gets none. Top must clear Fight.Fly over the
-             tallest thing inside, the flier's own height with it. No block of a tree or a stamp may stand in it
+             across all of that at Top; a cell the rock already closes gets none. Top must clear Fight.Rise over the
+             highest spot a player can stand on. No block of a tree or a stamp may stand in it
   Lip        the unclimbable foot of the mountains: Height [low, high] of its top over the floor, Width of the ledge
              behind it, Shoulder how much higher the ledge heaves in places, Rock its blocks (the first most often), Solid
              how far past the floor's edge the ground is whole, seen or not, so nobody who gets over the lip by some
              other means falls through the shell
+             Four more, each left out for a plain wall:
+             Buttress  {"Out", "Grain"}: noses of rock and clefts, the floor's edge moved up to Out blocks either way
+             Beds      {"Thick": [least, most], "Heave", "Grain", "Slots", "Drift", "Step"}: Rock lies in beds that run
+                       along the wall, Thick rows deep, heaving by Heave rows about every Grain blocks. Slots is the share
+                       of the beds' feet cut one row back, too low to stand in, and Drift the low block lying in each:
+                       no cell of a wall is left empty, since a sight line that ends in one (a Blink's) would put a
+                       player's head there and his body in the rock. The ledge heaves in treads of Step blocks
+             Overhang  {"Share", "Grain", "Ice", "Ice one in"}: with Beds, broken ledges, one block out over the floor along Share of
+                       the edge, each with a gap no player fits in, Ice in one gap cell of so many
+             Fallen    {"Within", "One in", "Share", "Grain", "Size": [least, most], "Top", "Snowed", "Rock"}: rock lying on
+                       the floor within Within of the edge, in Share of its length, lumps of Size blocks up to Top high,
+                       the share Snowed under snow; none stands where a player could jump from it to the lip
+             Buttress and Overhang keep off whatever stands high on the floor near the edge, a step up to the lip
   Ridges     rings of crag behind the lip, near to far: At (blocks out from the floor's edge to the crest), Width (from
              foot to crest), Height [low, high], Grain (how long one crag is), Rock
   Gaps       [{"Bearing": b, "Width": degrees, "Drop": 0..1, "Ridges": [n, ...]}]: where a ridge falls away (a pass, a
              notch that shows a far peak); Ridges counts from 0 and may be left out for all
   Peaks      [{"Bearing": b, "Distance": d, "Height": h, "Radius": r}]: the far mountains; PeakRock their blocks
   Falls      [{"Bearing": b, "Width": w}]: a frozen waterfall down the first ridge and the lip, of FallIce blocks
-  Piles      Parcels {name: {"Size": [x, y, z], "Paper": id, "Ribbon": id}} or {name: {"Block": id}};
+  Piles      Parcels {name: {"Size": [x, y, z], "Paper": id, "Ribbon": id}} or {name: {"Block": id}}; "Lies": true lays a
+             trunk along the longer side of its Size;
              Shapes {name: [{"Parcel": name, "At": [x, y, z]}]}; Places [{"Shape": name, "At": [x, z], "Turn": 0..3}]:
              heaps of presents, a shape's cells counted from its place's middle on the floor
   Stamps     [{"Prefab": path, "At": [x, y, z], "Pad": r, "From": y, "Leave": [ids], "Swap": {id: id}}]: one of the game's
              own prefabs set down with its anchor row at y, its rows below From (1) and the Leave blocks left out; Pad
-             levels the mountain to y within r of it. The path is the one under the game's Server/Prefabs/, without
+             levels the mountain to y within r of it. No spawner in it is set down. The path is the one under the game's Server/Prefabs/, without
              .prefab.json; arena_markers.py --vendor copies what Stamps and Groves name off this machine's game
   Groves     [{"Prefabs": [paths], "Out": [from, to], "Count": n, "Apart": d}]: trees strewn between two distances out
              from the floor's edge, on the ground as it lies
@@ -99,17 +119,21 @@ import math
 
 import commonlib  # noqa: F401  (puts CommonLib's build kit on the path)
 import vanilla_files
+from buildkit import cliffs
 from buildkit.noise import between, crease, ease, noise, roll, rough, segment_distance
 
 EYE_Y = 17.0
 EYES = 1.62
 FLOOR_TOP = 2
+PERCH = 4  # a thing this high on the floor is a step up to the lip
 SPARE = 2
 NORTH, EAST, SOUTH, WEST = (0, -1), (1, 0), (0, 1), (-1, 0)
 FACES = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))
 AROUND = [(dx, dy, dz) for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1) if dx or dy or dz]
 RAYS = 1100
 STANDS = 15  # the game's own mark (BlockPhysics.IS_DECO_VALUE) for a placed block that never falls for want of support
+HANGS = 8  # the rotation of a block the game hangs from the one over it (VariantRotation UpDown)
+LIES = (5, 4)  # the rotations of a trunk lying along x and along z
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -117,13 +141,27 @@ STANDS = 15  # the game's own mark (BlockPhysics.IS_DECO_VALUE) for a placed blo
 
 
 class Bowl:
-    def __init__(self, doc, level):
-        """`level` lists the (x, z, radius) spots whose ground lies flat."""
+    def __init__(self, doc, level, tall=()):
+        """`level` lists the (x, z, radius) spots whose ground lies flat, `tall` the (x, z) of what stands on the floor
+        high enough to jump to the lip from: the rock leans no nearer to it."""
         self.doc = doc
         self.seed = doc["Seed"]
         self.cx, self.cz = doc["Centre"]
         self.reach = doc["Reach"]
         self.level = level
+        lip = doc["Lip"]
+        beds = lip.get("Beds")
+        if beds and "Drift" not in beds:
+            raise ValueError("Bowl: Lip.Beds has no Drift, the low block that lies in each slot")
+        self.beds = beds and cliffs.Beds(lip["Rock"], beds["Thick"], beds["Heave"], beds["Grain"], self.seed + 500)
+        self.cut = set()
+        self.leans = {}
+        climb = doc["Fight"]["Climb"]
+        far = climb["Across"] + climb["Up"]
+        self.by_tall = {(x + dx, z + dz) for x, z in tall for dx in range(-far, far + 1) for dz in range(-far, far + 1)
+                        if math.hypot(dx, dz) <= far}
+        self.tracks = [(path, curve(path["Through"]) if path.get("Curve") else path["Through"])
+                       for path in doc["Floor"].get("Paths", [])]
         self.pads = [(s["At"][0], s["At"][2], s["Pad"], s["At"][1]) for s in doc.get("Stamps", []) if "Pad" in s]
         self.out = {}
         self.top = {}
@@ -151,7 +189,14 @@ class Bowl:
             else:
                 h = max(6.0 - abs(s - d), 0.0) / 6.0
                 s = min(s, d) - h * h * 1.5
-        return s + (rough(x, z, 9.0, self.seed + 1, 2) - 0.5) * 2.0 * floor["Rough"]
+        s += (rough(x, z, 9.0, self.seed + 1, 2) - 0.5) * 2.0 * floor["Rough"]
+        nose = self.doc["Lip"].get("Buttress")
+        if not nose:
+            return s
+        by = cliffs.buttress(x, z, nose["Out"], nose["Grain"], self.seed + 520)
+        if (x, z) in self.by_tall if by < 0 else math.hypot(x - self.cx, z - self.cz) > self.doc["Fight"]["Within"] - 2:
+            return s
+        return s - by
 
     def bearing(self, x, z):
         return math.degrees(math.atan2(x - self.cx, self.cz - z)) % 360.0
@@ -202,14 +247,9 @@ class Bowl:
         h = (drift + bank) * ease((math.hypot(x - self.cx, z - self.cz) - level) / 2.5)
         for lx, lz, r in self.level:
             h *= ease((math.hypot(x - lx, z - lz) - r) / 4.0)
-        for path in floor.get("Paths", []):
-            h *= 0.25 + 0.75 * ease((self.path_distance(path, x, z) - path["Width"] * 0.4) / 3.0)
+        for path, through in self.tracks:
+            h *= 0.25 + 0.75 * ease((path_distance(through, x, z) - path["Width"] * 0.4) / 3.0)
         return min(FLOOR_TOP, int(h * 2 + 0.5) / 2.0)
-
-    @staticmethod
-    def path_distance(path, x, z):
-        through = path["Through"]
-        return min(segment_distance(x, z, a, b) for a, b in zip(through, through[1:]))
 
     def _column(self, x, z):
         doc, seed = self.doc, self.seed
@@ -230,7 +270,11 @@ class Bowl:
         best, owner = 0.0, -1
         if s < ledge + 6:
             best = between(lip["Height"], rough(x, z, 7.0, seed + 4, 2))
-            best += ease((s - 2.5) / 3.0) * lip["Shoulder"] * ease(noise(x, z, 12.0, seed + 6) * 2.4 - 0.9)
+            heave = lip["Shoulder"] * ease(noise(x, z, 12.0, seed + 6) * 2.4 - 0.9)
+            if self.beds:
+                best += cliffs.stepped(heave * ease((s - 2.0) / 5.0), lip["Beds"]["Step"], seed + 510, x, z)
+            else:
+                best += ease((s - 2.5) / 3.0) * heave
             best *= 1.0 - ease((s - ledge) / 6.0)
         angle = self.bearing(x, z)
         for i, ridge in enumerate(doc["Ridges"]):
@@ -324,11 +368,16 @@ class Bowl:
         worst, bar = (90.0, None, None), 1e9
         top, out, floor = self.top, self.out, math.floor
         rays = [(k, math.sin(math.radians(k)), -math.cos(math.radians(k))) for k in range(360)]
+        last = [1.0] * 360  # how far off the ray of this bearing cleared the lowest, from the cell before: most often there again
         for (x, z), s in out.items():
             if s > 0:
                 continue
             eye = top[(x, z)] + 1 + EYES
             for k, dx, dz in rays:
+                t = last[k]
+                h = top.get((floor(x + 0.5 + dx * t), floor(z + 0.5 + dz * t)))
+                if h is not None and h + 1 - eye >= bar * t:
+                    continue
                 best, t = -1e9, 1.0
                 while best < bar:  # a ray that clears the lowest found so far is done
                     cell = (floor(x + 0.5 + dx * t), floor(z + 0.5 + dz * t))
@@ -343,6 +392,7 @@ class Bowl:
                     slope = (h + 1 - eye) / t
                     if slope > best:
                         best = slope
+                        last[k] = t
                     t += 1.0
         return worst
 
@@ -376,6 +426,10 @@ class Bowl:
         """The block `depth` under the top of a column that stands `drop` over its lowest neighbour."""
         snow = self.doc["Floor"]["Snow"]
         seed = self.seed
+        if self.beds and self.rock[(x, z)] in (-1, 0):
+            if depth == 0 or drop < self.rock[(x, z)] + 3 or depth <= 3.2 * (noise(x, z, 5.0, seed + 91) - 0.55):
+                return snow
+            return self.beds.at(x, y, z)[3]
         if depth <= (-0.5 if bare else 0.0) + 2.6 * (noise(x, z, 4.0, seed + 91) - 0.45) or (depth == 0 and not bare):
             return snow
         if not bare and (drop <= 2 or depth <= 5):
@@ -423,15 +477,126 @@ class Bowl:
                     cells[(x, y, z)] = ice[int(noise(x * 1.9 + z * 1.9, y * 0.35, 3.0, self.seed + 95) * len(ice) * 0.999)]
                 else:
                     cells[(x, y, z)] = self._face(x, y, z, h - y, drop, rocks, bare)
+            if self.beds and self.rock[(x, z)] in (-1, 0) and not fall:
+                share = doc["Lip"]["Beds"]["Slots"]
+                self.cut.update((x, y, z) for y in range(max(bottom, min(around) + 1, 2), h)
+                                if self.beds.slot(x, y, z, share))
+        self._cut_back(cells)
         return cells
 
+    def _cut_back(self, cells):
+        """Takes the slots out of the rock, snow on the ledge under each, and closes the rock behind and round them."""
+        if not self.cut:
+            return
+        snow, drift = self.doc["Floor"]["Snow"], self.doc["Lip"]["Beds"]["Drift"]
+        for cell in self.cut:
+            cells[cell] = drift
+        for x, y, z in self.cut:
+            for dx, dy, dz in AROUND:
+                cell = (x + dx, y + dy, z + dz)
+                column = (cell[0], cell[2])
+                if cell[1] > 0 and cell not in cells and cell not in self.cut and self.out.get(column, 0) > 0 \
+                        and cell[1] <= self.top[column]:
+                    cells[cell] = self.beds.at(*cell)[3]
+            if (x, y - 1, z) in cells:
+                cells[(x, y - 1, z)] = snow
+
+    def overhang(self):
+        """{cell: entry} of the broken ledges: rock that stands out over the floor's edge as high as the lip, on a foot of
+        its own, cut right through by slots, ice in some. Nobody can stand under one, so none takes a player out of a
+        flier's sight."""
+        lean = self.doc["Lip"].get("Overhang")
+        cells = {}
+        if not lean:
+            return cells
+        snow, seed, share = self.doc["Floor"]["Snow"], self.seed, self.doc["Lip"]["Beds"]["Slots"]
+        drift = self.doc["Lip"]["Beds"]["Drift"]
+        for (x, z), s in self.out.items():
+            if not -1.6 < s <= 0 or (x, z) in self.by_tall or not self.clear_of_level(x, z) or self._fall(x, z):
+                continue
+            tops = [self.top[n] for n in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)) if self.out.get(n, 0) > 0]
+            if not tops or noise(x, z, lean["Grain"], seed + 530) > lean["Share"]:
+                continue
+            high, floor = min(tops), self.top[(x, z)]
+            self.leans[(x, z)] = high
+            gap = floor + 2 + int(noise(x, z, lean["Grain"], seed + 531) * (high - floor - 3))
+            for y in range(floor + 1, high + 1):
+                if y == gap:
+                    iced = roll(x, z, seed + 532) * lean["Ice one in"] < 1.0
+                    cells[(x, y, z)] = {"name": lean["Ice"], "rotation": HANGS} if iced else {"name": drift}
+                elif y == high or y == gap - 1:
+                    cells[(x, y, z)] = {"name": snow}
+                elif y in (gap + 1, floor + 1) or not self.beds.slot(x, y, z, share):
+                    cells[(x, y, z)] = {"name": self.beds.at(x, y, z)[3]}
+                else:
+                    cells[(x, y, z)] = {"name": drift}
+        return cells
+
+    def fallen(self, taken):
+        """{cell: block id} of the rock that has come off the lip and lies on the floor at its foot, never so high that a
+        player could jump from it past the edge."""
+        row, cells = self.doc["Lip"].get("Fallen"), {}
+        if not row:
+            return cells
+        air, seed, snow = self.doc["Fight"]["Air"][0], self.seed, self.doc["Floor"]["Snow"]
+        for (x, z), s in self.out.items():
+            if not -row["Within"] < s < -0.4 or noise(x, z, row["Grain"], seed + 540) > row["Share"] or \
+                    roll(x, z, seed + 541) * row["One in"] >= 1.0:
+                continue
+            rock = row["Rock"][int(roll(x, z, seed + 542) * len(row["Rock"]))]
+            for dx, dy, dz in cliffs.boulder(x, z, seed + 543, row["Size"]):
+                column = (x + dx, z + dz)
+                y = self.top[(x, z)] + 1 + dy
+                if self.out.get(column, 1) > 0 or math.hypot(column[0] - self.cx, column[1] - self.cz) <= air or \
+                        y > row["Top"] or not self.clear_of_level(*column) or not self._short_of_edge(*column, y + 1):
+                    continue
+                fill = {(column[0], up, column[1]): rock for up in range(self.top[column] + 1, y + 1)}
+                if not any(cell in taken for cell in fill):
+                    cells.update(fill)
+        for x, y, z in list(cells):
+            if y > 1 and (x, y + 1, z) not in cells and roll(x, z, seed + 544) < row["Snowed"]:
+                cells[(x, y, z)] = snow
+        return cells
+
+    def _short_of_edge(self, x, z, feet):
+        """Whether a player whose feet are at (x, feet, z) can jump to neither the lip nor what leans out from it, by
+        Fight.Climb."""
+        climb = self.doc["Fight"]["Climb"]
+        reach = climb["Across"] + 1
+        for dx in range(-reach, reach + 1):
+            for dz in range(-reach, reach + 1):
+                column = (x + dx, z + dz)
+                high = self.top[column] if self.out.get(column, 0) > 0 else self.leans.get(column)
+                if high is not None:
+                    up = high + 1 - feet
+                    if up <= climb["Up"] and math.hypot(dx, dz) <= reach - climb["Slope"] * up:
+                        return False
+        return True
+
     def _trodden(self, x, z):
-        for i, path in enumerate(self.doc["Floor"].get("Paths", [])):
+        for i, (path, through) in enumerate(self.tracks):
+            if "Runners" in path:
+                block = self._dragged(path, path_distance(through, x, z), x, z, self.seed + 70 + i)
+                if block:
+                    return block
+                continue
             wide = path["Width"] / 2.0 * (0.45 + 1.1 * noise(x, z, 5.0, self.seed + 70 + i))
-            if self.path_distance(path, x, z) <= wide:
+            if path_distance(through, x, z) <= wide:
                 blocks = path["Blocks"]
                 pick = noise(x, z, 3.5, self.seed + 75) * 0.7 + roll(x, z, self.seed + 76) * 0.3
                 return blocks[min(len(blocks) - 1, int(pick * len(blocks)))]
+        return None
+
+    @staticmethod
+    def _dragged(path, off, x, z, seed):
+        """The ground `off` blocks from the middle of a sleigh's track: two runners never broken, worn ground between."""
+        runners = path["Runners"]
+        if abs(off - runners["Apart"] / 2.0) <= runners["Width"] / 2.0:
+            blocks = runners["Blocks"]
+            return blocks[int(noise(x, z, 6.0, seed + 5) * len(blocks) * 0.999)]
+        if off <= path["Width"] / 2.0 * (0.8 + 0.4 * noise(x, z, 4.0, seed)):
+            blocks = path["Blocks"]
+            return blocks[int(noise(x, z, 3.0, seed + 6) * len(blocks) * 0.999)]
         return None
 
     def _bare(self, x, z):
@@ -461,6 +626,22 @@ class Bowl:
 # What stands in it
 
 
+def curve(points, steps=8):
+    """A line bent smoothly through every one of `points` (Catmull and Rom's), as many short straights."""
+    ends = [points[0]] + list(points) + [points[-1]]
+    line = []
+    for a, b, c, d in zip(ends, ends[1:], ends[2:], ends[3:]):
+        for k in range(steps):
+            t = k / steps
+            line.append([0.5 * (2 * b[i] + (c[i] - a[i]) * t + (2 * a[i] - 5 * b[i] + 4 * c[i] - d[i]) * t * t
+                                + (3 * b[i] - a[i] - 3 * c[i] + d[i]) * t ** 3) for i in (0, 1)])
+    return line + [list(points[-1])]
+
+
+def path_distance(through, x, z):
+    return min(segment_distance(x, z, a, b) for a, b in zip(through, through[1:]))
+
+
 def turn(x, z, turns):
     for _ in range(turns % 4):
         x, z = -z, x
@@ -468,12 +649,13 @@ def turn(x, z, turns):
 
 
 def piles(doc):
-    """{cell: block id} of every heap of presents."""
+    """{cell: entry} of every heap of presents."""
     cells = {}
     for place in doc.get("Places", []):
         for item in doc["Shapes"][place["Shape"]]:
             parcel = doc["Parcels"][item["Parcel"]]
             w, h, d = parcel.get("Size", (1, 1, 1))
+            lies = {"rotation": LIES[((w < d) + place.get("Turn", 0)) % 2]} if parcel.get("Lies") else {}
             for y in range(h):
                 for z in range(d):
                     for x in range(w):
@@ -481,7 +663,7 @@ def piles(doc):
                         if "Ribbon" in parcel and ((w % 2 and w > 1 and x == w // 2) or (d % 2 and d > 1 and z == d // 2)):
                             name = parcel["Ribbon"]
                         px, pz = turn(item["At"][0] + x, item["At"][2] + z, place.get("Turn", 0))
-                        cells[(place["At"][0] + px, item["At"][1] + y, place["At"][1] + pz)] = name
+                        cells[(place["At"][0] + px, item["At"][1] + y, place["At"][1] + pz)] = {"name": name, **lies}
     return cells
 
 
@@ -503,7 +685,7 @@ class Kit:
             self.docs[name] = [
                 ((b["x"] - ax, b["y"] - ay, b["z"] - az),
                  {k: b[k] for k in ("name", "rotation", "support", "filler") if k in b})
-                for b in doc["blocks"] if b["name"] != "Empty"]
+                for b in doc["blocks"] if b["name"] != "Empty" and "Spawner" not in b["name"]]
 
     def cells(self, name):
         return self.docs[name]
@@ -597,7 +779,7 @@ def leak(bowl, walls, starts):
             came[cell] = (x, y, z)
             todo.append(cell)
             column = (cell[0], cell[2])
-            if not bowl.inside(cell) or (bowl.out[column] > 0 and cell[1] <= bowl.top[column]):
+            if not bowl.inside(cell) or (bowl.out[column] > 0 and cell[1] <= bowl.top[column] and cell not in bowl.cut):
                 path = [cell]
                 while came[path[0]] and len(path) < 5:
                     path.insert(0, came[path[0]])
@@ -633,6 +815,13 @@ def walk(feet, start, out, up, across=0, slope=0):
                     if out[(there[0], there[2])] <= 0:
                         todo.append(there)
     return came
+
+
+def lid_over(fight, feet):
+    """How high Curtain.Top has to be for a player whose feet may be at `feet`: he jumps, the flier rises its Height over
+    him, for a strafe or a dive, overshoots that, and its body stands over its own feet."""
+    rise = fight["Rise"]
+    return feet + rise["Jump"] + max(fight["Strafe"]["Height"], fight["Dive"]["Height"]) + rise["Overshoot"] + fight["Dive"]["Body"][1]
 
 
 def check(bowl, cells, source, stand, cover, added, walls):
@@ -690,10 +879,10 @@ def check(bowl, cells, source, stand, cover, added, walls):
     way = leak(bowl, walls, on_floor)
     if way:
         problems.append(f"the camp is open at {way[-1]}: a player could be carried out by {way}")
-    tallest = max((c for c in built if bowl.inside(c)), key=lambda c: (c[1], c))
-    need = tallest[1] + 1 + fight["Fly"] + fight["Dive"]["Body"][1]
+    highest = max((c for c in reached if bowl.out[(c[0], c[2])] <= 0), key=lambda c: (c[1], c))
+    need = lid_over(fight, highest[1])
     if need > bowl.lid:
-        problems.append(f"the flier can rise to {need} over {tallest}, through Curtain.Top {bowl.lid}")
+        problems.append(f"the flier can rise to {need} over a player at {highest}, through Curtain.Top {bowl.lid}")
     strolled = walk(feet, (ax, ay, az), bowl.out, 1)
     for label, (x, y, z) in stand:
         if bowl.out.get((x, z), 99) > -1.5:
@@ -711,21 +900,45 @@ def check(bowl, cells, source, stand, cover, added, walls):
         raise ValueError("Bowl: " + "; ".join(problems))
 
 
-def dive_path(start, target, dive):
+def dive_path(start, target, dive, skip=0.0):
     """The points, half a block apart, of a dive from `start` at a player whose feet are at `target`: (still on the
-    level, x, y, z)."""
-    here = start
-    while True:
-        off = math.dist(here, target)
-        if off <= dive["Reach"]:
-            return
-        flat = off > dive["From"]
-        yield (flat, *here)
-        goal = (target[0], target[1] + (dive["Height"] if flat else 2), target[2])
-        left = math.dist(here, goal)
-        if left <= 0.5:
-            return
-        here = tuple(h + (g - h) * 0.5 / left for h, g in zip(here, goal))
+    level, x, y, z), leaving out those less than `skip` blocks along the ground from `start`."""
+    def leg(here, rise, near, flat, gone):
+        """From `here` straight at `rise` over the target until `near` blocks off it: its points, then where it ends."""
+        goal = (target[0], target[1] + rise, target[2])
+        long = math.dist(here, goal)
+        if long <= 0.5:
+            return None
+        step = [(g - h) * 0.5 / long for h, g in zip(here, goal)]
+        along = math.hypot(step[0], step[2])
+        n = max(0, math.ceil((skip - gone) / along)) if along else 0
+        # past this many steps the target is `near` off: the smaller root of |here + n * step - target| = near
+        off = [h - t for h, t in zip(here, target)]
+        b, c = sum(o * s for o, s in zip(off, step)) * 8.0, (sum(o * o for o in off) - near * near) * 4.0
+        root = b * b / 4.0 - c
+        ends = math.ceil((-b - 2.0 * math.sqrt(root)) / 2.0) if root > 0 else 1 << 30
+        stop = min(max(ends, 0), math.ceil((long - 0.5) / 0.5) + 1)
+        for k in range(n, stop):
+            yield flat, here[0] + step[0] * k, here[1] + step[1] * k, here[2] + step[2] * k
+        return tuple(h + s * stop for h, s in zip(here, step)), gone + along * stop
+
+    ended = yield from leg(start, dive["Height"], dive["From"], True, 0.0)
+    if ended and math.dist(ended[0], target) > dive["Reach"]:
+        yield from leg(ended[0], 2, dive["Reach"], False, ended[1])
+
+
+def way_out(start, target, cx, cz, round_):
+    """How far along the ground from `start` to `target` one is still within `round_` of the centre: 0 when `start` is
+    not, None when it is all the way."""
+    ax, az, bx, bz = start[0] - cx, start[2] - cz, target[0] - cx, target[2] - cz
+    if math.hypot(ax, az) >= round_:
+        return 0.0
+    if math.hypot(bx, bz) < round_:
+        return None
+    long = math.hypot(bx - ax, bz - az)
+    ux, uz = (bx - ax) / long, (bz - az) / long
+    b = ax * ux + az * uz
+    return -b + math.sqrt(b * b - ax * ax - az * az + round_ * round_)
 
 
 def flights(bowl, built, spots, cover, problems):
@@ -751,10 +964,15 @@ def flights(bowl, built, spots, cover, problems):
             problems.append(f"{len(found)} spots of the floor draw {what} {found[min(found)]}, first {min(found)}")
     side, tall = dive["Body"]
     wide = math.ceil(side + 0.5)
-    stop = {(x, y, z) for x, y, z in built if y > 0 and (x, y, z) not in cover}
+    across, up, along = dive["Swing"]
+    highest = max(1 + up, max(y for _, y, _ in spots) + dive["Height"]) + tall + 1
+    far = bowl.doc["Fight"]["Within"] + wide + 2
+    stop = {(x, y, z) for x, y, z in built if 0 < y <= highest and (x, y, z) not in cover
+            and math.hypot(x - bowl.cx, z - bowl.cz) <= far}
     shut = {(x + dx, y - dy, z + dz) for x, y, z in stop for dx in range(-wide, wide + 1)
             for dz in range(-wide, wide + 1) for dy in range(math.ceil(tall) + 1)}
-    across, up, along = dive["Swing"]
+    # this near the centre nothing is in a dive's way, and a dive keeps to one straight line over the ground
+    round_ = min((math.hypot(x - bowl.cx, z - bowl.cz) for x, _, z in shut), default=far) - 1.5
     starts = [(bowl.cx + across * math.sin(k * math.pi / 8), 1 + up, bowl.cz + along * math.cos(k * math.pi / 8))
               for k in range(16)]
 
@@ -770,7 +988,10 @@ def flights(bowl, built, spots, cover, problems):
     level, brushed = {}, {}
     for spot in spots:
         for start in starts:
-            for flat, x, y, z in dive_path(start, spot, dive):
+            skip = way_out(start, spot, bowl.cx, bowl.cz, round_)
+            if skip is None:
+                continue
+            for flat, x, y, z in dive_path(start, spot, dive, skip):
                 if (int(round(x)), int(math.floor(y)), int(round(z))) in shut:
                     met = touches(x, y, z)
                     if met:
@@ -814,12 +1035,16 @@ def grow(doc, seed_dir, source, stand, level, added):
     heaps = piles(doc.get("Piles", {}))
     level = level + [(p["At"][0], p["At"][1], 2.5) for p in doc.get("Piles", {}).get("Places", [])]
     level = level + [(s["At"][0], s["At"][2], 3.0) for s in doc.get("Stamps", [])]
-    bowl = Bowl(doc, level)
-    seen = bowl.seen()
-    cells = {cell: {"name": name} for cell, name in bowl.ground(seen).items()}
     placed = stamps(doc, kit)
     camp = set(placed)
-    placed.update((cell, {"name": name}) for cell, name in heaps.items())
+    pads = [(s["At"][0], s["At"][2], s["Pad"] + 6) for s in doc.get("Stamps", []) if "Pad" in s]
+    tall = {(x, z) for x, y, z in [*source, *camp] if y >= PERCH and all(math.hypot(x - px, z - pz) > r for px, pz, r in pads)}
+    bowl = Bowl(doc, level, tall)
+    seen = bowl.seen()
+    cells = {cell: {"name": name} for cell, name in bowl.ground(seen).items()}
+    placed.update(heaps)
+    cells.update(bowl.overhang())
+    cells.update((cell, {"name": name}) for cell, name in bowl.fallen(set(placed) | set(source)).items())
     trees = groves(bowl, kit, seen, placed)
     cells.update((cell, dict(entry)) for cell, entry in trees.items())
     cells.update(placed)
@@ -828,7 +1053,8 @@ def grow(doc, seed_dir, source, stand, level, added):
     for cell in source:
         cells.pop(cell, None)
     mountain = {doc["Floor"]["Snow"], doc["Floor"]["SnowHalf"], *doc.get("FallIce", []), *doc["Lip"]["Rock"],
-                *(name for ridge in doc["Ridges"] for name in ridge["Rock"]), *doc.get("PeakRock", [])}
+                *(name for ridge in doc["Ridges"] for name in ridge["Rock"]), *doc.get("PeakRock", []),
+                *doc["Lip"].get("Fallen", {}).get("Rock", [])}
     for entry in cells.values():
         if entry["name"] not in mountain:
             entry["support"] = STANDS
