@@ -13,9 +13,10 @@
     "1.0), to the Turkey Souls at its side (DamageToAdds), damage taken (DamageTaken) and every second in the",
     "fight (Presence), each times its weight. Change a weight in both rows together.",
     "",
-    "Scale holds only Companion, as on the normal row: where MMO Mob Scaling runs, it scales the Great Turkey",
-    "with the level its souls read in the hard graveyard, health and pecks both, read once as the fight",
-    "begins. Write no other Scale leaf (its hard fight scales its health with the party itself) and no Loot",
+    "Scale holds only Companion, as on the normal row: where Mob Scaling 2.0.0 or newer runs, it multiplies the",
+    "Great Turkey's health and pecks by the server's own Pace, read once as the fight begins. Mob Scaling ships",
+    "no world file for the hard graveyard either, so as shipped no land's match is added. Write no other Scale",
+    "leaf (its hard fight scales its health with the party itself) and no Loot",
     "(its hard script pays its two hard Claims). Switch the row off with Enabled false, or from",
     "mods/ziggfreedcommon/encounters.json under the key harvest_feast_great_turkey_encounter_hard."
   ],
