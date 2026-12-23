@@ -1,7 +1,9 @@
 {
   "$Comment": [
-    "Christmas on the temple hub's streets, laid while the calendar event Christmas runs: a lit fir by each of",
-    "the four squares round the Concourse and a wreath on each lamp of the streets beside it. Drawn from",
+    "Christmas on the temple hub's streets, laid while the calendar event Christmas runs: garlands, flags and",
+    "lights hung across the four broad streets, a wreath on about every second lamp there that is tall enough,",
+    "four lit firs beside the Concourse, and in each quarter a tree in its square and its lane's",
+    "own span dressed. Drawn from",
     "tools/hub/Christmas.json by CommonLib's tools/rooms/dress_hub.py. An owner switches it off by this id in",
     "mods/ziggfreedcommon/hub-districts.json."
   ],
