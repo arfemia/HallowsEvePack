@@ -69,8 +69,7 @@
       ]
     },
     {
-      "$Comment": "Quiet, and he is gone: the wreck goes too.",
-      "Continue": true,
+      "$Comment": "Quiet, and he is gone: the wreck goes too, and nothing below here runs. Take it away with a plain Despawn, which the game carries out between its turns. Remove on itself, or Despawn with Force, takes it away in the middle of its own turn, and that stops the whole world.",
       "Sensor": {
         "Type": "And",
         "Sensors": [
@@ -85,7 +84,7 @@
           "Actions": [
             { "Type": "Timeout", "Delay": [ 0.3, 0.3 ] },
             { "Type": "SpawnParticles", "PositionSource": "Sensor", "ParticleSystem": "Effect_Death_Medium", "Offset": [ 0, 1, 0 ] },
-            { "Type": "Remove", "UseTarget": false }
+            { "Type": "Despawn" }
           ]
         }
       ]

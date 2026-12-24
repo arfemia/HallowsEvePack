@@ -665,7 +665,7 @@ class SleighGuns(unittest.TestCase):
             self.assertIn("*" + role, [role for name in fight["SweepGroups"] for role in groups[name]], "a lost fight leaves it standing")
         parked = read(FLIGHT / (wreck + ".json"))
         self.assertEqual(parameters(parked)["BossGroup"], fight["BossGroups"], "the wreck leaves while the boss lives, or never")
-        self.assertTrue(list(found(parked, lambda o: o.get("Type") == "Remove")), "a won fight leaves the wreck, still firing")
+        self.assertTrue(list(found(parked, lambda o: o.get("Type") == "Despawn")), "a won fight leaves the wreck, still firing")
         macros = SERVER / "EncounterManager" / "Christmas" / "Macros"
         cleared = {o["Name"] for o in found(read(macros / "Macro_Christmas_Sleigh_Reset.json"), lambda o: o.get("Type") == "SetFlag")}
         raised = {value for slot in slots.values() for key, value in slot.items() if key.endswith("Flag") and value}
