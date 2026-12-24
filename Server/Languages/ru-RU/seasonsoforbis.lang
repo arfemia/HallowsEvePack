@@ -80,6 +80,7 @@ dungeon.seasons_of_orbis_restless_graveyard.cost_hint = Скелеты роня�
 dungeon.seasons_of_orbis_restless_graveyard.confirm = Сжечь кости
 notify.seasons_of_orbis_voidtaken_rides = Всадник, одержимый Пустотой, скачет!
 notify.seasons_of_orbis_voidtaken_rides.sub = Держитесь подальше от светящихся колец. С каждым разом он возвращается сильнее.
+effect.seasons_of_orbis_voidtaken_burn.name = Пламя Пустоты
 factor.seasons_of_orbis_restless_graveyard.best_wave = лучшая волна на Беспокойном кладбище
 achievement.category.seasons.restless_graveyard = Беспокойное кладбище
 achievement.seasons_of_orbis_restless_dead_10.title = Упокоены

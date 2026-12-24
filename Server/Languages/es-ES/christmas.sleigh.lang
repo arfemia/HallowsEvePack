@@ -30,8 +30,12 @@ dungeon.christmas_thieves_camp.chest = Tu recompensa te espera en el cofre donde
 # ---- The Thief Chief's fight ----
 notify.christmas_sleigh_engaged = ¡El Jefe de los Ladrones se lanza en picado con el trineo de Papá Noel!
 notify.christmas_sleigh_engaged.sub = Derríbalo y Papá Noel recuperará su trineo.
+notify.christmas_sleigh_snowballs = Los renos han soltado bolas de nieve. Guárdalas para el cañón del trineo.
 notify.christmas_sleigh_gun = ¡El regalo del trineo es un cañón! Cuando el trineo se quede sobre el campamento y se abra, métete bajo el trineo o detrás de una pila de regalos.
+notify.christmas_sleigh_open = ¡El regalo está abierto! Métete debajo del trineo, o lanza una bola de nieve al cañón.
+notify.christmas_sleigh_jammed = ¡El cañón se ha atascado! Golpea el trineo ahora.
 notify.christmas_sleigh_crashed = ¡El trineo se estrella! Acaba con el Jefe de los Ladrones a pie.
+notify.christmas_sleigh_wreck = ¡El cañón de los restos aún funciona! Lánzale una bola de nieve, o ponte detrás de un montón de regalos.
 notify.christmas_sleigh_defeated = El Jefe de los Ladrones se escabulle en la nieve. ¡El trineo de Papá Noel está a salvo!
 notify.christmas_sleigh_defeated.sub = Tu parte: {0}%, en {1, number} segundos.
 notify.christmas_sleigh_wiped = El Jefe de los Ladrones se queda con el trineo, por ahora.
