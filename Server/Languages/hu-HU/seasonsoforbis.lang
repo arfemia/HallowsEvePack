@@ -80,6 +80,7 @@ dungeon.seasons_of_orbis_restless_graveyard.cost_hint = A csontvázak csonttöre
 dungeon.seasons_of_orbis_restless_graveyard.confirm = Égesd el a csontokat
 notify.seasons_of_orbis_voidtaken_rides = Az Ürességmegszállta Lovas vágtat!
 notify.seasons_of_orbis_voidtaken_rides.sub = Maradj távol az izzó gyűrűktől. Minden alkalommal erősebben tér vissza.
+effect.seasons_of_orbis_voidtaken_burn.name = Ürességtűz
 factor.seasons_of_orbis_restless_graveyard.best_wave = a legjobb hullámod a Nyugtalan Temetőben:
 achievement.category.seasons.restless_graveyard = A Nyugtalan Temető
 achievement.seasons_of_orbis_restless_dead_10.title = Nyugalomra Helyezve

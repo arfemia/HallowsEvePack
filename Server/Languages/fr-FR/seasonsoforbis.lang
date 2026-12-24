@@ -80,6 +80,7 @@ dungeon.seasons_of_orbis_restless_graveyard.cost_hint = Les squelettes lâchent 
 dungeon.seasons_of_orbis_restless_graveyard.confirm = Brûler les ossements
 notify.seasons_of_orbis_voidtaken_rides = Le Cavalier du Néant chevauche !
 notify.seasons_of_orbis_voidtaken_rides.sub = Restez hors des anneaux lumineux. Il revient plus fort à chaque fois.
+effect.seasons_of_orbis_voidtaken_burn.name = Feu du Vide
 factor.seasons_of_orbis_restless_graveyard.best_wave = une meilleure vague dans le Cimetière agité de
 achievement.category.seasons.restless_graveyard = Le Cimetière agité
 achievement.seasons_of_orbis_restless_dead_10.title = Mis au repos

@@ -80,6 +80,7 @@ dungeon.seasons_of_orbis_restless_graveyard.cost_hint = Gli scheletri lasciano c
 dungeon.seasons_of_orbis_restless_graveyard.confirm = Brucia le Ossa
 notify.seasons_of_orbis_voidtaken_rides = Il Cavaliere Divorato dal Vuoto cavalca!
 notify.seasons_of_orbis_voidtaken_rides.sub = Stai lontano dagli anelli luminosi. Torna più forte ogni volta.
+effect.seasons_of_orbis_voidtaken_burn.name = Fuoco del Vuoto
 factor.seasons_of_orbis_restless_graveyard.best_wave = un'ondata migliore nel Cimitero Inquieto di
 achievement.category.seasons.restless_graveyard = Il Cimitero Inquieto
 achievement.seasons_of_orbis_restless_dead_10.title = Riposo Eterno
