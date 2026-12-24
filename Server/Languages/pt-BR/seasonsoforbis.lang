@@ -80,6 +80,7 @@ dungeon.seasons_of_orbis_restless_graveyard.cost_hint = Esqueletos largam fragme
 dungeon.seasons_of_orbis_restless_graveyard.confirm = Queimar os Ossos
 notify.seasons_of_orbis_voidtaken_rides = O Cavaleiro do Vazio cavalga!
 notify.seasons_of_orbis_voidtaken_rides.sub = Fique fora dos anéis brilhantes. Ele volta mais forte toda vez.
+effect.seasons_of_orbis_voidtaken_burn.name = Fogo do Vazio
 factor.seasons_of_orbis_restless_graveyard.best_wave = uma melhor onda no Cemitério Inquieto de
 achievement.category.seasons.restless_graveyard = O Cemitério Inquieto
 achievement.seasons_of_orbis_restless_dead_10.title = Deixados em Paz

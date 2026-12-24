@@ -80,6 +80,7 @@ dungeon.seasons_of_orbis_restless_graveyard.cost_hint = İskeletleri indirdiğin
 dungeon.seasons_of_orbis_restless_graveyard.confirm = Kemikleri Yak
 notify.seasons_of_orbis_voidtaken_rides = Boşluğa Kapılmış Süvari geliyor!
 notify.seasons_of_orbis_voidtaken_rides.sub = Parlayan halkalardan uzak dur. Her seferinde daha güçlü döner.
+effect.seasons_of_orbis_voidtaken_burn.name = Boşluk Ateşi
 factor.seasons_of_orbis_restless_graveyard.best_wave = Huzursuz Mezarlık'taki en iyi dalga:
 achievement.category.seasons.restless_graveyard = Huzursuz Mezarlık
 achievement.seasons_of_orbis_restless_dead_10.title = Huzura Kavuşturuldu

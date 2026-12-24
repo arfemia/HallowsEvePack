@@ -30,8 +30,12 @@ dungeon.christmas_thieves_camp.chest = La tua ricompensa ti aspetta nel forziere
 # ---- The Thief Chief's fight ----
 notify.christmas_sleigh_engaged = Il Capo dei Ladri piomba giù sulla slitta di Babbo Natale!
 notify.christmas_sleigh_engaged.sub = Abbattilo e Babbo Natale riavrà la sua slitta.
+notify.christmas_sleigh_snowballs = Le renne hanno lasciato cadere delle palle di neve. Conservale per il cannone della slitta.
 notify.christmas_sleigh_gun = Il regalo sulla slitta è un cannone! Quando la slitta si ferma sopra l'accampamento e si apre, mettiti sotto la slitta o dietro una pila di regali.
+notify.christmas_sleigh_open = Il regalo è aperto! Mettiti sotto la slitta, o tira una palla di neve al cannone.
+notify.christmas_sleigh_jammed = Il cannone è inceppato! Colpisci la slitta adesso.
 notify.christmas_sleigh_crashed = La slitta precipita! Finisci il Capo dei Ladri a piedi.
+notify.christmas_sleigh_wreck = Il cannone sul relitto funziona ancora! Tiragli una palla di neve, o riparati dietro un mucchio di regali.
 notify.christmas_sleigh_defeated = Il Capo dei Ladri scivola via nella neve. La slitta di Babbo Natale è salva!
 notify.christmas_sleigh_defeated.sub = La tua parte: {0}%, in {1, number} secondi.
 notify.christmas_sleigh_wiped = Il Capo dei Ladri si tiene la slitta, per ora.

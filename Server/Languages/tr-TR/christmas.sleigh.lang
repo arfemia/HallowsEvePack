@@ -30,8 +30,12 @@ dungeon.christmas_thieves_camp.chest = Ödülün, düştüğü yerdeki sandıkta
 # ---- The Thief Chief's fight ----
 notify.christmas_sleigh_engaged = Hırsız Başı Noel Baba'nın kızağıyla üstüne dalıyor!
 notify.christmas_sleigh_engaged.sub = Onu indir, Noel Baba kızağını geri alsın.
+notify.christmas_sleigh_snowballs = Ren geyikleri kartopu düşürdü. Onları kızağın topu için sakla.
 notify.christmas_sleigh_gun = Kızaktaki hediye bir silah! Kızak kampın üstünde asılı durup açıldığında kızağın altına ya da bir hediye yığınının arkasına geç.
+notify.christmas_sleigh_open = Hediye açıldı! Kızağın altına gir ya da topa kartopu at.
+notify.christmas_sleigh_jammed = Top tutukluk yaptı! Şimdi kızağa vur.
 notify.christmas_sleigh_crashed = Kızak düşüyor! Hırsız Başı'nı yaya bitir.
+notify.christmas_sleigh_wreck = Enkazdaki top hâlâ çalışıyor! Ona kartopu at ya da bir hediye yığınının arkasına geç.
 notify.christmas_sleigh_defeated = Hırsız Başı karların içinde kayboluyor. Noel Baba'nın kızağı güvende!
 notify.christmas_sleigh_defeated.sub = Payın: {0}%, {1, number} saniyede.
 notify.christmas_sleigh_wiped = Hırsız Başı kızağı şimdilik elinde tutuyor.

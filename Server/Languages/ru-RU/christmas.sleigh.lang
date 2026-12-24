@@ -30,8 +30,12 @@ dungeon.christmas_thieves_camp.chest = Твоя награда ждёт в су�
 # ---- The Thief Chief's fight ----
 notify.christmas_sleigh_engaged = Главарь похитителей налетает на санях Санта-Клауса!
 notify.christmas_sleigh_engaged.sub = Одолей его, и Санта-Клаус получит сани обратно.
+notify.christmas_sleigh_snowballs = Олени обронили снежки. Приберегите их для пушки на санях.
 notify.christmas_sleigh_gun = Подарок на санях - это пушка! Когда сани зависнут над лагерем и откроются, прячься под санями или за грудой подарков.
+notify.christmas_sleigh_open = Подарок открыт! Спрячьтесь под санями или бросьте снежок в пушку.
+notify.christmas_sleigh_jammed = Пушку заклинило! Бейте по саням сейчас.
 notify.christmas_sleigh_crashed = Сани падают! Добей Главаря похитителей пешим.
+notify.christmas_sleigh_wreck = Пушка на обломках всё ещё стреляет! Бросьте в неё снежок или спрячьтесь за горой подарков.
 notify.christmas_sleigh_defeated = Главарь похитителей скрывается в снегу. Сани Санта-Клауса спасены!
 notify.christmas_sleigh_defeated.sub = Твоя доля: {0}%, за {1, number} сек.
 notify.christmas_sleigh_wiped = Главарь похитителей пока оставляет сани себе.

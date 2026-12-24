@@ -30,8 +30,12 @@ dungeon.christmas_thieves_camp.chest = Sua recompensa espera no baú onde ele ca
 # ---- The Thief Chief's fight ----
 notify.christmas_sleigh_engaged = O Chefe dos Ladrões vem voando no trenó do Papai Noel!
 notify.christmas_sleigh_engaged.sub = Derrube-o e o Papai Noel recupera o trenó.
+notify.christmas_sleigh_snowballs = As renas deixaram cair bolas de neve. Guarde-as para o canhão do trenó.
 notify.christmas_sleigh_gun = O presente no trenó é uma arma! Quando o trenó pairar sobre o acampamento e se abrir, fique debaixo do trenó ou atrás de uma pilha de presentes.
+notify.christmas_sleigh_open = O presente está aberto! Fique debaixo do trenó, ou jogue uma bola de neve no canhão.
+notify.christmas_sleigh_jammed = O canhão travou! Bata no trenó agora.
 notify.christmas_sleigh_crashed = O trenó caiu! Acabe com o Chefe dos Ladrões a pé.
+notify.christmas_sleigh_wreck = O canhão do trenó destruído ainda funciona! Jogue uma bola de neve nele, ou fique atrás de uma pilha de presentes.
 notify.christmas_sleigh_defeated = O Chefe dos Ladrões some na neve. O trenó do Papai Noel está a salvo!
 notify.christmas_sleigh_defeated.sub = Sua parte: {0}%, em {1, number} segundos.
 notify.christmas_sleigh_wiped = O Chefe dos Ladrões fica com o trenó, por enquanto.

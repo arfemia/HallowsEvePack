@@ -30,8 +30,12 @@ dungeon.christmas_thieves_camp.chest = Deine Belohnung wartet in der Truhe, wo e
 # ---- The Thief Chief's fight ----
 notify.christmas_sleigh_engaged = Der Geschenkdieb-Chef stürzt im Schlitten des Weihnachtsmanns herab!
 notify.christmas_sleigh_engaged.sub = Bring ihn zu Fall, dann bekommt der Weihnachtsmann seinen Schlitten zurück.
+notify.christmas_sleigh_snowballs = Die Rentiere haben Schneebälle fallen lassen. Heb sie dir für die Kanone des Schlittens auf.
 notify.christmas_sleigh_gun = Das Geschenk auf dem Schlitten ist eine Kanone! Wenn der Schlitten über dem Lager schwebt und sich öffnet, geh unter den Schlitten oder hinter einen Geschenkestapel.
+notify.christmas_sleigh_open = Das Geschenk ist offen! Geh unter den Schlitten, oder wirf einen Schneeball auf die Kanone.
+notify.christmas_sleigh_jammed = Die Kanone klemmt! Triff jetzt den Schlitten.
 notify.christmas_sleigh_crashed = Der Schlitten stürzt ab! Erledige den Geschenkdieb-Chef zu Fuß.
+notify.christmas_sleigh_wreck = Die Kanone auf dem Wrack funktioniert noch! Wirf einen Schneeball auf sie, oder geh hinter einen Stapel Geschenke.
 notify.christmas_sleigh_defeated = Der Geschenkdieb-Chef verschwindet im Schnee. Der Schlitten des Weihnachtsmanns ist gerettet!
 notify.christmas_sleigh_defeated.sub = Dein Anteil: {0}%, in {1, number} Sekunden.
 notify.christmas_sleigh_wiped = Der Geschenkdieb-Chef behält den Schlitten, vorerst.
