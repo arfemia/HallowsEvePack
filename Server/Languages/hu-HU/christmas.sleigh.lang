@@ -30,7 +30,7 @@ dungeon.christmas_thieves_camp.chest = A jutalmad abban a ládában vár, ahol e
 # ---- The Thief Chief's fight ----
 notify.christmas_sleigh_engaged = Az Ajándéklopók Főnöke rárepül a Mikulás szánjával!
 notify.christmas_sleigh_engaged.sub = Győzd le, és a Mikulás visszakapja a szánját.
-notify.christmas_sleigh_snowballs = A rénszarvas hógolyókat ejtett el. Tedd el őket a szán ágyúja ellen.
+notify.christmas_sleigh_snowballs = A rénszarvasok hógolyókat ejtettek el. Tedd el őket a szán ágyúja ellen.
 notify.christmas_sleigh_gun = A szán hátulján az ajándék egy fegyver! Amikor a szán a tábor fölé lebeg, és kinyílik, bújj alá vagy egy ajándékhalom mögé.
 notify.christmas_sleigh_open = Nyitva az ajándék! Bújj a szán alá, vagy dobj hógolyót az ágyúra.
 notify.christmas_sleigh_jammed = Az ágyú beszorult! Most üsd a szánt.

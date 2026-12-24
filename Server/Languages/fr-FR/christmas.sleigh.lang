@@ -30,7 +30,7 @@ dungeon.christmas_thieves_camp.chest = Votre récompense vous attend dans le cof
 # ---- The Thief Chief's fight ----
 notify.christmas_sleigh_engaged = Le Chef des Voleurs fond sur vous dans le traîneau du Père Noël !
 notify.christmas_sleigh_engaged.sub = Terrassez-le et le Père Noël retrouve son traîneau.
-notify.christmas_sleigh_snowballs = Le renne a lâché des boules de neige. Gardez-les pour le canon du traîneau.
+notify.christmas_sleigh_snowballs = Les rennes ont lâché des boules de neige. Gardez-les pour le canon du traîneau.
 notify.christmas_sleigh_gun = Le cadeau sur le traîneau est un canon ! Quand le traîneau survole le camp et s'ouvre, mettez-vous sous le traîneau ou derrière un tas de cadeaux.
 notify.christmas_sleigh_open = Le cadeau est ouvert ! Mettez-vous sous le traîneau, ou lancez une boule de neige sur le canon.
 notify.christmas_sleigh_jammed = Le canon est enrayé ! Frappez le traîneau maintenant.
